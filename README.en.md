@@ -52,7 +52,7 @@ node runner/run.mjs --base http://127.0.0.1:8080 --model your-model --out out.js
 | Current paper, naked (2026-12-06 22:12, no contract) | **61/100 rows** | ability 51/84 + code 8/11 + speed 2/5 |
 | Current paper (2026-12-06 21:38, v1.2 contract) | **68/100 rows** | ability 55/84 + code 8/11 + speed 5/5 |
 | v0.1 old paper (2026-12-06, same v1.2 contract) | **64/100 rows** | ability 53/86 + code 6/9 + speed 5/5; see [`v0.1/`](./v0.1/) (pre-fix snapshot, superseded by the classic paper) |
-| v0.1 classic paper (ability 89 + code 11 + speed 5) | scoring in progress | same conditions; results go to `v0.1/results/` |
+| v0.1 classic paper (ability 89 + code 11 + speed 5) | historical data in OB | `AIout/Benchmarks/LLM-114/` + 2026-12-01 reports; same card 89-paper naked 59 -> with contract 87 |
 | With vs without | **+7** | ability +4, speed +3, code 0 |
 
 > The +7 has 17 items flipped to pass and 10 to fail (temp 1.0 noise); speed 2/5 -> 5/5 is a direct format effect, and gains concentrate in JSON-output items. The cleanest comparison is Ability 89's 66 -> 87 (+21), where 19 items died purely on fences.

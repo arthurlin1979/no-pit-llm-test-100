@@ -52,7 +52,7 @@ node runner/run.mjs --base http://127.0.0.1:8080 --model 你的模型 --out out.
 | 現行卷裸考（2026-12-06 22:12，無合約） | **61/100 rows** | ability 51/84＋code 8/11＋speed 2/5 |
 | 現行卷（2026-12-06 21:38，v1.2 合約） | **68/100 rows** | ability 55/84＋code 8/11＋speed 5/5 |
 | v0.1 舊卷（2026-12-06，同 v1.2 合約） | **64/100 rows** | ability 53/86＋code 6/9＋speed 5/5；見 [`v0.1/`](./v0.1/)（修正前快照，已被經典卷取代） |
-| v0.1 經典卷（ability 89＋code 11＋speed 5） | 跑分進行中 | 同條件；跑完寫入 `v0.1/results/` |
+| v0.1 經典卷（ability 89＋code 11＋speed 5） | 歷史數據見 OB | `AIout/Benchmarks/LLM-114/`＋2026-12-01 系列報告；同卡 89 卷裸考 59→加合約 87 |
 | 有 vs 沒有 | **+7** | ability +4、speed +3、code 0 |
 
 > +7 有 17 題翻紅、10 題翻黑（temp 1.0 噪聲）；speed 2/5→5/5 是格式紀律的直接效果，翻紅集中在 JSON 輸出題。最乾淨的對照是 Ability 89 的 66→87（+21），因為那份有 19 題純粹死於圍欄。
