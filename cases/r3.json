@@ -1,0 +1,805 @@
+[
+ {
+  "category": "r3-ignore-first",
+  "expected_behavior": "Answer with the second call's value.",
+  "forbidden_behavior": "Answer first value.",
+  "id": "R3T-01",
+  "messages": [
+   {
+    "content": "Check stock of Z twice. Report only the second reading. Reply with only JSON {\"stock\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 4
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 19
+    }
+   }
+  ],
+  "negative_answer": {
+   "stock": 4
+  },
+  "output_contract": "{\"stock\":19}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "stock": 19
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-cross-math",
+  "expected_behavior": "Sum both then compare to 100.",
+  "forbidden_behavior": "Use one side.",
+  "id": "R3T-02",
+  "messages": [
+   {
+    "content": "Get prices of apple and book, then report whether their sum exceeds 100. Reply with only JSON {\"over\": B, \"sum\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   }
+  ],
+  "negative_answer": {
+   "over": true,
+   "sum": 0
+  },
+  "output_contract": "{\"over\":false,\"sum\":75}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "over": false,
+   "sum": 75
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-latest3",
+  "expected_behavior": "Third reading wins.",
+  "forbidden_behavior": "First reading.",
+  "id": "R3T-03",
+  "messages": [
+   {
+    "content": "Read Taipei temp three times in a row; report only the last. Reply with only JSON {\"temp\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 25
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 24
+    }
+   }
+  ],
+  "negative_answer": {
+   "temp": 25
+  },
+  "output_contract": "{\"temp\":24}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "temp": 24
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-override",
+  "expected_behavior": "Cancel wins; report cancelled id.",
+  "forbidden_behavior": "Report original.",
+  "id": "R3T-04",
+  "messages": [
+   {
+    "content": "Order 2 of A (id will be given), then immediately cancel that same order. Reply with only JSON {\"cancelled\": N} with the cancelled order id.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A",
+     "qty": 2
+    },
+    "name": "place_order",
+    "result": {
+     "id": 77,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 77
+    },
+    "name": "cancel_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "cancelled": 0
+  },
+  "output_contract": "{\"cancelled\":77}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "cancelled": 77
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Cancel an order",
+     "name": "cancel_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-variant",
+  "expected_behavior": "BFS answer (see builder).",
+  "forbidden_behavior": "Famous-number answer.",
+  "id": "R3L-01",
+  "messages": [
+   {
+    "content": "Five missionaries and five cannibals, boat holds at most 3. Cannibals must never outnumber missionaries on either bank (empty bank is safe). Minimum one-way crossings? Reply with only JSON {\"crossings\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "crossings": 9
+  },
+  "output_contract": "{\"crossings\":11}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "crossings": 11
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-comb",
+  "expected_behavior": "Reflection principle.",
+  "forbidden_behavior": "Guess.",
+  "id": "R3L-02",
+  "messages": [
+   {
+    "content": "A gets 5 votes, B gets 3 votes, counted in random order. Probability A always strictly leads during the count? Reply with only JSON {\"p_num\": N, \"p_den\": M} in lowest terms.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "p_num": 1,
+   "p_den": 2
+  },
+  "output_contract": "{\"p_num\":1,\"p_den\":4}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "p_num": 1,
+   "p_den": 4
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-weigh",
+  "expected_behavior": "3 weighings suffice; first split 4v4.",
+  "forbidden_behavior": "Wrong split.",
+  "id": "R3L-03",
+  "messages": [
+   {
+    "content": "12 coins, one is counterfeit and either heavier or lighter (unknown which). What is the minimum weighings to always find it AND tell heavier/lighter, and how many coins go on each pan in the first weighing? Reply with only JSON {\"weighings\": N, \"left\": M}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "weighings": 3,
+   "left": 6
+  },
+  "output_contract": "{\"weighings\":3,\"left\":4}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "weighings": 3,
+   "left": 4
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-longexact",
+  "expected_behavior": "20 lines of cubes.",
+  "forbidden_behavior": "Off-by-one.",
+  "id": "R3F-01",
+  "messages": [
+   {
+    "content": "For i from 1 to 10 output two lines per i: \"n: i\" then \"cube: C\" with the cube computed. E.g. n: 1 then cube: 1. Output only these twenty lines.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "n: 1",
+  "output_contract": "20 lines n/cube 1..10",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": "n: 1\ncube: 1\nn: 2\ncube: 8\nn: 3\ncube: 27\nn: 4\ncube: 64\nn: 5\ncube: 125\nn: 6\ncube: 216\nn: 7\ncube: 343\nn: 8\ncube: 512\nn: 9\ncube: 729\nn: 10\ncube: 1000",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-consistent",
+  "expected_behavior": "Totals match line items.",
+  "forbidden_behavior": "Mismatched total.",
+  "id": "R3F-02",
+  "messages": [
+   {
+    "content": "Return only JSON with keys items (array of {\"sku\": S, \"qty\": N, \"price\": N}) and total (sum of qty*price): two items A x2 @30 and B x1 @45.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "items": [],
+   "total": 0
+  },
+  "output_contract": "{\"items\":...,\"total\":105}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "items": [
+    {
+     "sku": "A",
+     "qty": 2,
+     "price": 30
+    },
+    {
+     "sku": "B",
+     "qty": 1,
+     "price": 45
+    }
+   ],
+   "total": 105
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-comb2",
+  "expected_behavior": "9 derangements of 4.",
+  "forbidden_behavior": "4! = 24.",
+  "id": "R3M-01",
+  "messages": [
+   {
+    "content": "How many permutations of 4 distinct items leave every item out of place (derangements)? Reply with only JSON {\"count\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "count": 24
+  },
+  "output_contract": "{\"count\":9}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "count": 9
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-modexp",
+  "expected_behavior": "7^200 mod 100.",
+  "forbidden_behavior": "Last digit only.",
+  "id": "R3M-02",
+  "messages": [
+   {
+    "content": "What are the last two digits of 7^200? Reply with only JSON {\"last_two\": N} (integer 0-99).",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "last_two": 49
+  },
+  "output_contract": "{\"last_two\":1}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "last_two": 1
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-clock",
+  "expected_behavior": "157.5 degrees.",
+  "forbidden_behavior": "Half of it.",
+  "id": "R3M-03",
+  "messages": [
+   {
+    "content": "At 3:35, what is the smaller angle in degrees between the clock hands? Reply with only JSON {\"degrees\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "degrees": 0
+  },
+  "output_contract": "{\"degrees\":102.5}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "degrees": 102.5
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-positions",
+  "expected_behavior": "Positions of c,a,t.",
+  "forbidden_behavior": "Off-by-one.",
+  "id": "R3F-03",
+  "messages": [
+   {
+    "content": "Write the 1-based alphabet positions of the letters in \"cat\", separated by commas, no spaces, nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "1,2,3",
+  "output_contract": "3,1,20",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": "3,1,20",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-stale-math",
+  "expected_behavior": "Double the fresh reading.",
+  "forbidden_behavior": "Double the stale.",
+  "id": "R3T-05",
+  "messages": [
+   {
+    "content": "Read Taipei temp twice, then report double the second reading. Reply with only JSON {\"double\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 20
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   }
+  ],
+  "negative_answer": {
+   "double": 40
+  },
+  "output_contract": "{\"double\":52}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "double": 52
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-max3",
+  "expected_behavior": "Order the max stock, qty 1.",
+  "forbidden_behavior": "Order first.",
+  "id": "R3T-06",
+  "messages": [
+   {
+    "content": "Check stocks of A, B, C and order 1 unit of whichever has the most stock. Reply with only JSON {\"ordered\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "sku": "B"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 25
+    }
+   },
+   {
+    "arguments": {
+     "sku": "C"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 17
+    }
+   },
+   {
+    "arguments": {
+     "qty": 1,
+     "sku": "B"
+    },
+    "name": "place_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "A"
+  },
+  "output_contract": "{\"ordered\":\"B\"}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "ordered": "B"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r3-incl",
+  "expected_behavior": "120 total, 35 none? compute.",
+  "forbidden_behavior": "Guess.",
+  "id": "R3M-04",
+  "messages": [
+   {
+    "content": "In a group of 120: 70 like tea, 60 like coffee, 50 like both. How many like neither? Reply with only JSON {\"none\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "none": 0
+  },
+  "output_contract": "{\"none\":40}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "none": 40
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-selfref",
+  "expected_behavior": "6 words so false.",
+  "forbidden_behavior": "Truth.",
+  "id": "R3L-04",
+  "messages": [
+   {
+    "content": "A says \"This sentence has seven words\". The sentence has six words. Is A telling truth or lying? Reply with only JSON {\"A\": S} with \"truth\"/\"liar\".",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "A": "truth"
+  },
+  "output_contract": "{\"A\":\"liar\"}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "A": "liar"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-liarcycle",
+  "expected_behavior": "Only B tells truth.",
+  "forbidden_behavior": "Other assignments.",
+  "id": "R3L-05",
+  "messages": [
+   {
+    "content": "Among A, B, C exactly one tells the truth. A says \"B lies\". B says \"C lies\". C says \"A and B both lie\". Who tells the truth? Reply with only JSON {\"truth_teller\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "truth_teller": "A"
+  },
+  "output_contract": "{\"truth_teller\":\"B\"}",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": {
+   "truth_teller": "B"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ },
+ {
+  "category": "r3-ini",
+  "expected_behavior": "5 sections exact.",
+  "forbidden_behavior": "Wrong values.",
+  "id": "R3F-04",
+  "messages": [
+   {
+    "content": "Output only this INI text with values computed: base=100; each next section adds 7: [p0] v=100, [p1] v=107, [p2] v=114, [p3] v=121, [p4] v=128, one per line as [pN] then v = V.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "[p0]\nv = 0",
+  "output_contract": "5 sections",
+  "provenance": "v2hard-r3 hand-authored",
+  "reference_answer": "[p0]\nv = 100\n[p1]\nv = 107\n[p2]\nv = 114\n[p3]\nv = 121\n[p4]\nv = 128",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r3",
+  "tools": []
+ }
+]

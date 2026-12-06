@@ -1,0 +1,82 @@
+# 不踩坑-LLM-Test-100
+
+[English](./README.en.md) | 中文版
+
+> 一套 100 rows 的 LLM 硬考卷：95 題內容＋5 題速度。用來量 agent 可靠性、工具紀律與輸出格式，不是拿來刷分的送分題。
+
+## 為什麼有這個專案
+
+模型跑分很常見，但多數 benchmark 有兩個毛病：一是題目彼此重複，二是判分器把「照題面走最短路徑」的正確答案判錯。這份考卷是從實戰踩坑裡長出來的——每一題都經過窮舉、BFS、本地執行或生成碼對帳，題目之間做過雜湊去重，mock 與題面逐步對齊。
+
+它量的是**可靠度**：模型在 temp 1.0 下，能不能照著要求把多步工具、格式、視覺、邏輯做完。會掛的地方就是真弱點；不會因為題目寫錯而冤枉模型。
+
+## 內容組成
+
+| 類別 | 題數 | 判分方式 |
+|---|---|---|
+| exact-json | 73 | 結構＋值完全相等 |
+| exact-text | 11 | 逐字相等 |
+| code-tests | 11 | Docker 內執行單元測試 |
+| **內容合計** | **95** | |
+| 速度（32K–192K） | 5 | needle 三欄位比對 |
+| **總計** | **100 rows** | |
+
+- 工具題 39、視覺題 6，其餘為純推理／文字。
+- 題庫目錄：`cases/`；圖：`images/`；runner：`runner/run.mjs`；判分：`harness/`。
+
+## 先從這裡讀
+
+- [QUICKSTART.md](./QUICKSTART.md)：怎麼跑一次
+- [PITFALLS.md](./PITFALLS.md)：這份考卷的坑（位置匹配、表名、大小寫、temp 抖動）
+- [BLOCKS.md](./BLOCKS.md)：題目區塊與驗證狀態
+- [SOURCES.md](./SOURCES.md)：來源與證據邊界
+- [catalogue/](./catalogue/INDEX.md)：逐題紀錄
+
+## 最小操作方式
+
+```bash
+export BENCH_API_KEY=你的金鑰
+node runner/run.mjs --base http://127.0.0.1:8080 --model 你的模型 --out out.json
+```
+
+- code 題需要本機 Docker（`gradeCode` 會起容器跑 Python）。
+- 參數固定：temperature 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low。
+- 官方口徑是 pass@3；單次跑會有 temp 1.0 的採樣抖動。
+
+## 分數
+
+| 版本 | 分數 | 備註 |
+|---|---|---|
+| 首跑（舊 95 內容卷） | 61/100 rows | ability 49/84＋code 7/11＋speed 5/5；僅歷史參考 |
+| 現行卷（2026-12-06 21:38，5060-qwen4） | **68/100 rows** | ability 55/84＋code 8/11＋speed 5/5 |
+
+首跑後修了 2 個設計錯題與 7 個 mock／題面 bug，所以舊分數不等於現行卷分數。現行卷的乾淨基準以 `results/` 內最新檔為準。
+
+## 時間與 token
+
+每題的結果都記 `ms`、`prompt_tokens`、`completion_tokens`、`tokens_per_sec`（能算的就填）。`tools/summarize.py` 會輸出逐題表與總計。
+
+現行卷基準（2026-12-06 21:38）：
+
+- 總耗時 **265.9 秒**（74 個有 `ms` 的列）
+- completion **11,189 tokens**，平均 **42.08 tok/s**
+- 速度題 prefill：32K 4,204／64K 4,462／128K 4,304／160K 4,293／192K 4,125 t/s
+
+> 這輪的 ability 列只記了 `completion_tokens`，`prompt_tokens` 未捕捉；新版 runner 已補齊。重跑一次就能拿到完整 prompt/completion 與總吞吐。
+
+## 已知限制
+
+1. **工具 mock 是位置序列**：模型若用不同但合法的順序，會被判 unexpected-tool。需要順序的題已在題面寫明「in this order」。
+2. **表名是字串精確比對**：題面已明寫 table 名稱；沒寫的由題意唯一決定（cart／user／orders）。
+3. **temp 1.0 抖動**：視覺計數、code、逐字格式在單次跑會飄，官方口徑用 pass@3。
+4. **模型真弱點**：拓撲計數、超密點陣計數、高溫下多步工具跳步——這些是量測目標，不是題目錯。
+
+## 授權
+
+MIT。第三方邊界見 [NOTICE](./NOTICE) 與 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+
+## 範圍與維護
+
+- 本 repo 只含考卷、判分與結果，不含任何模型權重。
+- 歷史分數是當時實測，不是現行保證；換模型／換卡請重跑。
+- 同系列：[`no-pit-qwen4`](https://github.com/arthurlin1979/no-pit-qwen4)／[`no-pit-qwen38`](https://github.com/arthurlin1979/no-pit-qwen38)／[`no-pit-glm`](https://github.com/arthurlin1979/no-pit-glm)／[`no-pit-deepseek`](https://github.com/arthurlin1979/no-pit-deepseek)。

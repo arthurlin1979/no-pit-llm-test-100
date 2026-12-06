@@ -1,0 +1,82 @@
+# no-pit LLM-Test-100
+
+[中文版](./README.md) | English
+
+> A 100-row hard exam for LLMs: 95 content questions + 5 speed checks. It measures agent reliability, tool discipline and output format — not a free-points quiz.
+
+## Why this exists
+
+Most model benchmarks have two flaws: questions duplicate each other, and the scorer marks a correct shortest-path answer as wrong. This exam grew out of real field notes. Every answer is verified by brute force, BFS, local execution or against the generator that produced the image; questions are hash-deduplicated; mocks are aligned with the prompt step by step.
+
+It measures **reliability**: whether a model at temp 1.0 can finish multi-step tools, format, vision and logic as asked. Where it fails is a real weakness; it does not punish a model for a badly written question.
+
+## Composition
+
+| Category | Items | Scoring |
+|---|---|---|
+| exact-json | 73 | structural + value equality |
+| exact-text | 11 | character-exact |
+| code-tests | 11 | unit tests in Docker |
+| **content total** | **95** | |
+| speed (32K–192K) | 5 | needle three-field match |
+| **total** | **100 rows** | |
+
+- 39 tool items, 6 vision items, the rest pure reasoning/text.
+- Layout: `cases/`, `images/`, `runner/run.mjs`, `harness/`.
+
+## Start here
+
+- [QUICKSTART.md](./QUICKSTART.md)
+- [PITFALLS.md](./PITFALLS.md)
+- [BLOCKS.md](./BLOCKS.md)
+- [SOURCES.md](./SOURCES.md)
+- [catalogue/](./catalogue/INDEX.md)
+
+## Minimal usage
+
+```bash
+export BENCH_API_KEY=your-key
+node runner/run.mjs --base http://127.0.0.1:8080 --model your-model --out out.json
+```
+
+- Code items need local Docker (`gradeCode` starts a container).
+- Fixed params: temperature 1.0, top_p 0.95, top_k 20, seed 42, reasoning_effort low.
+- Official metric is pass@3; a single run carries temp 1.0 sampling noise.
+
+## Scores
+
+| Version | Score | Note |
+|---|---|---|
+| First run (old 95-content paper) | 61/100 rows | ability 49/84 + code 7/11 + speed 5/5; historical only |
+| Current paper (2026-12-06 21:38, 5060-qwen4) | **68/100 rows** | ability 55/84 + code 8/11 + speed 5/5 |
+
+After the first run, 2 design bugs and 7 mock/prompt bugs were fixed, so the old score is not the current paper's score. Use the newest file in `results/`.
+
+## Time and tokens
+
+Each row records `ms`, `prompt_tokens`, `completion_tokens` and `tokens_per_sec` where available. `tools/summarize.py` prints a per-question table plus totals.
+
+Current-paper baseline (2026-12-06 21:38):
+
+- Total time **265.9 s** over 74 rows with `ms`
+- completion **11,189 tokens**, average **42.08 tok/s**
+- Speed prefill: 32K 4,204 / 64K 4,462 / 128K 4,304 / 160K 4,293 / 192K 4,125 t/s
+
+> This run captured `completion_tokens` only for ability rows; `prompt_tokens` was not recorded. The current runner captures both, so one re-run yields full prompt/completion and overall throughput.
+
+## Known limits
+
+1. **Tool mocks are positional.** A different but legal order is marked unexpected-tool. Items that need order say "in this order".
+2. **Table names are exact strings.** Prompts state them; otherwise the intent is unique (cart/user/orders).
+3. **temp 1.0 noise.** Vision counting, code and exact-text can drift on a single run; use pass@3.
+4. **Real model weaknesses.** Topological counting, very dense point counting, multi-step tool skipping at high temperature — these are what the exam measures.
+
+## License
+
+MIT. Third-party boundaries: [NOTICE](./NOTICE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
+## Scope and maintenance
+
+- This repo holds the paper, scorer and results only; no model weights.
+- Historical scores are as-measured, not a guarantee; re-run when the model or GPU changes.
+- Sibling repos: [`no-pit-qwen4`](https://github.com/arthurlin1979/no-pit-qwen4) / [`no-pit-qwen38`](https://github.com/arthurlin1979/no-pit-qwen38) / [`no-pit-glm`](https://github.com/arthurlin1979/no-pit-glm) / [`no-pit-deepseek`](https://github.com/arthurlin1979/no-pit-deepseek).

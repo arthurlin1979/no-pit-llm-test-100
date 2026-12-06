@@ -1,0 +1,13 @@
+no-pit-llm-test-100
+Copyright (c) 2026 Arthur Lin (arthurlin1979)
+SPDX-License-Identifier: MIT
+
+本專案為獨立作品，非任何上游專案的 fork。
+
+- 考卷題目：本專案自行編寫／改寫；經典謎題（騎士與間諜、過河、稱幣、Cheryl 生日等）屬公有領域，表述為本專案改寫。
+- 視覺題底圖：由本專案 matplotlib 腳本生成，為本專案產物。
+- 程式題 reference：本專案實作，MIT。
+- runner／harness：本專案與協作 agent 編寫，MIT。
+- 未包含任何模型權重、推論引擎或客戶資料。
+
+第三方元件與其授權見 THIRD_PARTY_NOTICES.md。

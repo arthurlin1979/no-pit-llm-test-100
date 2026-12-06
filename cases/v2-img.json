@@ -1,0 +1,354 @@
+[
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-001",
+  "images": [
+   "img01_bars.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the bar chart. Which region has the highest sales, which has the lowest, and what is the difference? Reply with only JSON {\"max\": S, \"min\": S, \"diff\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "max": "C",
+   "min": "C",
+   "diff": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "max": "D",
+   "min": "C",
+   "diff": 36
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-002",
+  "images": [
+   "img02_lines.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the line chart. At which x does Alpha first exceed Beta? What is Alpha at x=8 and Beta at x=1? Reply with only JSON {\"first_exceed_x\": N, \"alpha_8\": N, \"beta_1\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "first_exceed_x": 5,
+   "alpha_8": 0,
+   "beta_1": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "first_exceed_x": 4,
+   "alpha_8": 47,
+   "beta_1": 40
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-003",
+  "images": [
+   "img03_table.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the table. Report row sums and column sums. Reply with only JSON {\"row_sums\": [...], \"col_sums\": [...]}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "row_sums": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "col_sums": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "row_sums": [
+    60,
+    78,
+    63,
+    116
+   ],
+   "col_sums": [
+    76,
+    65,
+    88,
+    88
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-004",
+  "images": [
+   "img04_ocr.png"
+  ],
+  "messages": [
+   {
+    "content": "Transcribe the amount and the datetime shown in the image exactly. Reply with only JSON {\"amount\": S, \"datetime\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "amount": "0",
+   "datetime": "0"
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "amount": "NT$ 12,480",
+   "datetime": "2026-12-06 13:30"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-005",
+  "images": [
+   "img05_donut.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the donut chart. Which slice is largest and which is smallest? Reply with only JSON {\"largest\": S, \"smallest\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "largest": "blue",
+   "smallest": "red"
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "largest": "red",
+   "smallest": "yellow"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-006",
+  "images": [
+   "img06_scatter.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the scatter plot (x: hour, y: value). How many points are there in total? Give the (x, y) of the red outlier. Reply with only JSON {\"total\": N, \"outlier\": [N, N]}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "total": 0,
+   "outlier": [
+    0,
+    0
+   ]
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "total": 21,
+   "outlier": [
+    2,
+    18
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-007",
+  "images": [
+   "img07_receipt.png"
+  ],
+  "messages": [
+   {
+    "content": "Read the receipt. Report invoice number, date and total. Reply with only JSON {\"invoice\": S, \"date\": S, \"total\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "invoice": "X",
+   "date": "X",
+   "total": "X"
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "invoice": "AB-2026-0917",
+   "date": "2026-11-28",
+   "total": "$3,580"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-008",
+  "images": [
+   "img08_flow.png"
+  ],
+  "messages": [
+   {
+    "content": "Follow the flowchart starting at n=17. Which edge label (\"yes\" or \"no\") is taken, and what is the result? Reply with only JSON {\"edge\": S, \"result\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "edge": "no",
+   "result": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "edge": "yes",
+   "result": 34
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-009",
+  "images": [
+   "img09_stacked.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the stacked bar chart (revenue by channel, k). Report monthly totals and the busiest month. Reply with only JSON {\"totals\": [...], \"max_month\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "totals": [
+    0,
+    0,
+    0
+   ],
+   "max_month": "Jan"
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "totals": [
+    45,
+    50,
+    70
+   ],
+   "max_month": "Mar"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ },
+ {
+  "category": "image-reading",
+  "expected_behavior": "",
+  "forbidden_behavior": "",
+  "id": "IMG-010",
+  "images": [
+   "img10_week.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the bar chart. Which day is busiest with how many visitors? What is the weekend (Sat+Sun) total? Reply with only JSON {\"busiest\": S, \"busiest_value\": N, \"weekend_total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "busiest": "Mon",
+   "busiest_value": 0,
+   "weekend_total": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2 generated+hand-authored",
+  "reference_answer": {
+   "busiest": "Thu",
+   "busiest_value": 300,
+   "weekend_total": 150
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-image",
+  "tools": []
+ }
+]
