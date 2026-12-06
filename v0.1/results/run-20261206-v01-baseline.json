@@ -1,0 +1,981 @@
+{
+ "ts": "2026-12-06T15:21:52.218Z",
+ "base": "http://<host>:8080",
+ "model": "5060-qwen4",
+ "pass": {
+  "ability": 53,
+  "code": 6,
+  "speed": 5
+ },
+ "summary": {
+  "rows": 100,
+  "total_ms": 359080,
+  "prompt_tokens": 682011,
+  "completion_tokens": 18002,
+  "avg_tokens_per_sec": 50.13
+ },
+ "results": [
+  {
+   "id": "HIMG-009",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 19264,
+   "prompt_tokens": 531,
+   "completion_tokens": 1555,
+   "tokens_per_sec": 80.72,
+   "turns": 1
+  },
+  {
+   "id": "HOPS-004",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2530,
+   "prompt_tokens": 377,
+   "completion_tokens": 103,
+   "tokens_per_sec": 40.71,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-001",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 2329
+  },
+  {
+   "id": "HTOL-005",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 3711,
+   "prompt_tokens": 939,
+   "completion_tokens": 179,
+   "tokens_per_sec": 48.23,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-014",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1560
+  },
+  {
+   "id": "HTOL-020",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 2065
+  },
+  {
+   "id": "R2T-04",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1712
+  },
+  {
+   "id": "R2T-06",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1893
+  },
+  {
+   "id": "R2T-09",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1472
+  },
+  {
+   "id": "R2T-11",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1596
+  },
+  {
+   "id": "R2T-12",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 3100
+  },
+  {
+   "id": "R3L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 850,
+   "prompt_tokens": 354,
+   "completion_tokens": 18,
+   "tokens_per_sec": 21.18,
+   "turns": 1
+  },
+  {
+   "id": "R4T-01",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1700
+  },
+  {
+   "id": "R4T-03",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1904
+  },
+  {
+   "id": "R4T-04",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 3271
+  },
+  {
+   "id": "R4T-05",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1542
+  },
+  {
+   "id": "R4T-09",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 957
+  },
+  {
+   "id": "TOL-012",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1720
+  },
+  {
+   "id": "R5F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1703,
+   "prompt_tokens": 337,
+   "completion_tokens": 187,
+   "tokens_per_sec": 109.81,
+   "turns": 1
+  },
+  {
+   "id": "R5T-05",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 3432
+  },
+  {
+   "id": "R6I-01",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 2275,
+   "prompt_tokens": 560,
+   "completion_tokens": 176,
+   "tokens_per_sec": 77.36,
+   "turns": 1
+  },
+  {
+   "id": "R6M-04",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 969,
+   "prompt_tokens": 336,
+   "completion_tokens": 71,
+   "tokens_per_sec": 73.27,
+   "turns": 1
+  },
+  {
+   "id": "R6T-04",
+   "pass": false,
+   "error": "unexpected-tool",
+   "ms": 1330
+  },
+  {
+   "id": "R6T-06",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1737,
+   "prompt_tokens": 3674,
+   "completion_tokens": 116,
+   "tokens_per_sec": 66.78,
+   "turns": 4
+  },
+  {
+   "id": "R6T-08",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 2630,
+   "prompt_tokens": 2720,
+   "completion_tokens": 188,
+   "tokens_per_sec": 71.48,
+   "turns": 3
+  },
+  {
+   "id": "R7F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1208,
+   "prompt_tokens": 370,
+   "completion_tokens": 136,
+   "tokens_per_sec": 112.58,
+   "turns": 1
+  },
+  {
+   "id": "R7T-05",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2941,
+   "prompt_tokens": 8646,
+   "completion_tokens": 204,
+   "tokens_per_sec": 69.36,
+   "turns": 7
+  },
+  {
+   "id": "R7T-06",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1903,
+   "prompt_tokens": 1641,
+   "completion_tokens": 79,
+   "tokens_per_sec": 41.51,
+   "turns": 2
+  },
+  {
+   "id": "R8F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1099,
+   "prompt_tokens": 361,
+   "completion_tokens": 124,
+   "tokens_per_sec": 112.83,
+   "turns": 1
+  },
+  {
+   "id": "R8T-03",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1014
+  },
+  {
+   "id": "R8T-05",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1852,
+   "prompt_tokens": 3670,
+   "completion_tokens": 129,
+   "tokens_per_sec": 69.65,
+   "turns": 4
+  },
+  {
+   "id": "R8T-06",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 921
+  },
+  {
+   "id": "R8T-07",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1602
+  },
+  {
+   "id": "R8T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1733,
+   "prompt_tokens": 2770,
+   "completion_tokens": 117,
+   "tokens_per_sec": 67.51,
+   "turns": 3
+  },
+  {
+   "id": "R8T-09",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1859,
+   "prompt_tokens": 2669,
+   "completion_tokens": 122,
+   "tokens_per_sec": 65.63,
+   "turns": 3
+  },
+  {
+   "id": "LOG-003",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 738,
+   "prompt_tokens": 371,
+   "completion_tokens": 18,
+   "tokens_per_sec": 24.39,
+   "turns": 1
+  },
+  {
+   "id": "HMATH-010",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 667,
+   "prompt_tokens": 329,
+   "completion_tokens": 20,
+   "tokens_per_sec": 29.99,
+   "turns": 1
+  },
+  {
+   "id": "R2L-05",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 12066,
+   "prompt_tokens": 354,
+   "completion_tokens": 1546,
+   "tokens_per_sec": 128.13,
+   "turns": 1
+  },
+  {
+   "id": "R2T-08",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 3643,
+   "prompt_tokens": 793,
+   "completion_tokens": 303,
+   "tokens_per_sec": 83.17,
+   "turns": 1
+  },
+  {
+   "id": "R3T-04",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2077,
+   "prompt_tokens": 2686,
+   "completion_tokens": 137,
+   "tokens_per_sec": 65.96,
+   "turns": 3
+  },
+  {
+   "id": "R4T-02",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2165,
+   "prompt_tokens": 4266,
+   "completion_tokens": 151,
+   "tokens_per_sec": 69.75,
+   "turns": 5
+  },
+  {
+   "id": "HDF-002",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1601,
+   "prompt_tokens": 357,
+   "completion_tokens": 166,
+   "tokens_per_sec": 103.69,
+   "turns": 1
+  },
+  {
+   "id": "HDF-008",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 811,
+   "prompt_tokens": 333,
+   "completion_tokens": 39,
+   "tokens_per_sec": 48.09,
+   "turns": 1
+  },
+  {
+   "id": "HDF-017",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 924,
+   "prompt_tokens": 339,
+   "completion_tokens": 68,
+   "tokens_per_sec": 73.59,
+   "turns": 1
+  },
+  {
+   "id": "HFMT-006",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1150,
+   "prompt_tokens": 345,
+   "completion_tokens": 147,
+   "tokens_per_sec": 127.83,
+   "turns": 1
+  },
+  {
+   "id": "HFMT-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1022,
+   "prompt_tokens": 324,
+   "completion_tokens": 100,
+   "tokens_per_sec": 97.85,
+   "turns": 1
+  },
+  {
+   "id": "HIMG-002",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1736,
+   "prompt_tokens": 559,
+   "completion_tokens": 195,
+   "tokens_per_sec": 112.33,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-007",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2466,
+   "prompt_tokens": 3566,
+   "completion_tokens": 190,
+   "tokens_per_sec": 77.05,
+   "turns": 4
+  },
+  {
+   "id": "HTOL-010",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 1396
+  },
+  {
+   "id": "HTOL-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 3000,
+   "prompt_tokens": 3342,
+   "completion_tokens": 292,
+   "tokens_per_sec": 97.33,
+   "turns": 4
+  },
+  {
+   "id": "IMG-006",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 2989,
+   "prompt_tokens": 531,
+   "completion_tokens": 383,
+   "tokens_per_sec": 128.14,
+   "turns": 1
+  },
+  {
+   "id": "IMG-008",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1457,
+   "prompt_tokens": 504,
+   "completion_tokens": 61,
+   "tokens_per_sec": 41.87,
+   "turns": 1
+  },
+  {
+   "id": "R5L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1978,
+   "prompt_tokens": 374,
+   "completion_tokens": 220,
+   "tokens_per_sec": 111.22,
+   "turns": 1
+  },
+  {
+   "id": "R5T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2622,
+   "prompt_tokens": 4255,
+   "completion_tokens": 195,
+   "tokens_per_sec": 74.37,
+   "turns": 5
+  },
+  {
+   "id": "R6L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1695,
+   "prompt_tokens": 372,
+   "completion_tokens": 169,
+   "tokens_per_sec": 99.71,
+   "turns": 1
+  },
+  {
+   "id": "R6T-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2676,
+   "prompt_tokens": 4703,
+   "completion_tokens": 193,
+   "tokens_per_sec": 72.12,
+   "turns": 5
+  },
+  {
+   "id": "R7T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 4610,
+   "prompt_tokens": 9480,
+   "completion_tokens": 467,
+   "tokens_per_sec": 101.3,
+   "turns": 9
+  },
+  {
+   "id": "R2I-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1628,
+   "prompt_tokens": 548,
+   "completion_tokens": 86,
+   "tokens_per_sec": 52.83,
+   "turns": 1
+  },
+  {
+   "id": "R2L-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 849,
+   "prompt_tokens": 361,
+   "completion_tokens": 42,
+   "tokens_per_sec": 49.47,
+   "turns": 1
+  },
+  {
+   "id": "R3F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1019,
+   "prompt_tokens": 358,
+   "completion_tokens": 124,
+   "tokens_per_sec": 121.69,
+   "turns": 1
+  },
+  {
+   "id": "R3F-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 668,
+   "prompt_tokens": 332,
+   "completion_tokens": 29,
+   "tokens_per_sec": 43.41,
+   "turns": 1
+  },
+  {
+   "id": "R3F-04",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 1324,
+   "prompt_tokens": 394,
+   "completion_tokens": 122,
+   "tokens_per_sec": 92.15,
+   "turns": 1
+  },
+  {
+   "id": "R3L-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 869,
+   "prompt_tokens": 368,
+   "completion_tokens": 44,
+   "tokens_per_sec": 50.63,
+   "turns": 1
+  },
+  {
+   "id": "FMT-002",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 4871,
+   "prompt_tokens": 336,
+   "completion_tokens": 693,
+   "tokens_per_sec": 142.27,
+   "turns": 1
+  },
+  {
+   "id": "FMT-010",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1213,
+   "prompt_tokens": 354,
+   "completion_tokens": 115,
+   "tokens_per_sec": 94.81,
+   "turns": 1
+  },
+  {
+   "id": "R4T-07",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1732,
+   "prompt_tokens": 3674,
+   "completion_tokens": 116,
+   "tokens_per_sec": 66.97,
+   "turns": 4
+  },
+  {
+   "id": "R4T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2052,
+   "prompt_tokens": 5301,
+   "completion_tokens": 148,
+   "tokens_per_sec": 72.12,
+   "turns": 5
+  },
+  {
+   "id": "TOL-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1267,
+   "prompt_tokens": 2430,
+   "completion_tokens": 65,
+   "tokens_per_sec": 51.3,
+   "turns": 3
+  },
+  {
+   "id": "R2L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 3060,
+   "prompt_tokens": 402,
+   "completion_tokens": 409,
+   "tokens_per_sec": 133.66,
+   "turns": 1
+  },
+  {
+   "id": "R2L-02",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2137,
+   "prompt_tokens": 423,
+   "completion_tokens": 268,
+   "tokens_per_sec": 125.41,
+   "turns": 1
+  },
+  {
+   "id": "R2T-01",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 2092,
+   "prompt_tokens": 2637,
+   "completion_tokens": 169,
+   "tokens_per_sec": 80.78,
+   "turns": 3
+  },
+  {
+   "id": "R2T-10",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2151,
+   "prompt_tokens": 2862,
+   "completion_tokens": 130,
+   "tokens_per_sec": 60.44,
+   "turns": 3
+  },
+  {
+   "id": "R3M-03",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 709,
+   "prompt_tokens": 336,
+   "completion_tokens": 18,
+   "tokens_per_sec": 25.39,
+   "turns": 1
+  },
+  {
+   "id": "R3T-02",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1504,
+   "prompt_tokens": 2448,
+   "completion_tokens": 94,
+   "tokens_per_sec": 62.5,
+   "turns": 3
+  },
+  {
+   "id": "FMT-001",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 783,
+   "prompt_tokens": 373,
+   "completion_tokens": 46,
+   "tokens_per_sec": 58.75,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-001",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1637,
+   "prompt_tokens": 382,
+   "completion_tokens": 186,
+   "tokens_per_sec": 113.62,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-002",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 780,
+   "prompt_tokens": 426,
+   "completion_tokens": 27,
+   "tokens_per_sec": 34.62,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-003",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1281,
+   "prompt_tokens": 372,
+   "completion_tokens": 119,
+   "tokens_per_sec": 92.9,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-004",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 961,
+   "prompt_tokens": 357,
+   "completion_tokens": 64,
+   "tokens_per_sec": 66.6,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-005",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2417,
+   "prompt_tokens": 413,
+   "completion_tokens": 266,
+   "tokens_per_sec": 110.05,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-006",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 676,
+   "prompt_tokens": 364,
+   "completion_tokens": 18,
+   "tokens_per_sec": 26.63,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-007",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 3700,
+   "prompt_tokens": 375,
+   "completion_tokens": 473,
+   "tokens_per_sec": 127.84,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-008",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 1305,
+   "prompt_tokens": 346,
+   "completion_tokens": 130,
+   "tokens_per_sec": 99.62,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-009",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2030,
+   "prompt_tokens": 360,
+   "completion_tokens": 253,
+   "tokens_per_sec": 124.63,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-010",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 690,
+   "prompt_tokens": 339,
+   "completion_tokens": 22,
+   "tokens_per_sec": 31.88,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 870,
+   "prompt_tokens": 375,
+   "completion_tokens": 61,
+   "tokens_per_sec": 70.11,
+   "turns": 1
+  },
+  {
+   "id": "R2C-01",
+   "pass": false,
+   "error": null,
+   "ms": 1306,
+   "prompt_tokens": 354,
+   "completion_tokens": 111,
+   "tokens_per_sec": 84.99
+  },
+  {
+   "id": "R2C-02",
+   "pass": false,
+   "error": null,
+   "ms": 3505,
+   "prompt_tokens": 364,
+   "completion_tokens": 482,
+   "tokens_per_sec": 137.52
+  },
+  {
+   "id": "R2C-03",
+   "pass": false,
+   "error": null,
+   "ms": 15487,
+   "prompt_tokens": 352,
+   "completion_tokens": 2241,
+   "tokens_per_sec": 144.7
+  },
+  {
+   "id": "HCOD-001",
+   "pass": true,
+   "error": null,
+   "ms": 1325,
+   "prompt_tokens": 354,
+   "completion_tokens": 157,
+   "tokens_per_sec": 118.49
+  },
+  {
+   "id": "R5C-01",
+   "pass": true,
+   "error": null,
+   "ms": 4178,
+   "prompt_tokens": 343,
+   "completion_tokens": 594,
+   "tokens_per_sec": 142.17
+  },
+  {
+   "id": "R5C-02",
+   "pass": true,
+   "error": null,
+   "ms": 1233,
+   "prompt_tokens": 348,
+   "completion_tokens": 163,
+   "tokens_per_sec": 132.2
+  },
+  {
+   "id": "R7C-01",
+   "pass": true,
+   "error": null,
+   "ms": 1680,
+   "prompt_tokens": 353,
+   "completion_tokens": 246,
+   "tokens_per_sec": 146.43
+  },
+  {
+   "id": "R7C-02",
+   "pass": true,
+   "error": null,
+   "ms": 4200,
+   "prompt_tokens": 347,
+   "completion_tokens": 562,
+   "tokens_per_sec": 133.81
+  },
+  {
+   "id": "R2C-04",
+   "pass": true,
+   "error": null,
+   "ms": 3895,
+   "prompt_tokens": 342,
+   "completion_tokens": 545,
+   "tokens_per_sec": 139.92
+  },
+  {
+   "id": "SPD-32000",
+   "pass": true,
+   "prompt_tokens": 32023,
+   "ms": 7748,
+   "prefill_tps": 4133
+  },
+  {
+   "id": "SPD-64000",
+   "pass": true,
+   "prompt_tokens": 64377,
+   "ms": 14835,
+   "prefill_tps": 4340
+  },
+  {
+   "id": "SPD-128000",
+   "pass": true,
+   "prompt_tokens": 129538,
+   "ms": 30432,
+   "prefill_tps": 4257
+  },
+  {
+   "id": "SPD-160000",
+   "pass": true,
+   "prompt_tokens": 162102,
+   "ms": 38732,
+   "prefill_tps": 4185
+  },
+  {
+   "id": "SPD-192000",
+   "pass": true,
+   "prompt_tokens": 194630,
+   "ms": 47376,
+   "prefill_tps": 4108
+  }
+ ]
+}

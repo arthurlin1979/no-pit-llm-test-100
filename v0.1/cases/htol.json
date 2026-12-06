@@ -1,0 +1,1776 @@
+[
+ {
+  "category": "htool-chain",
+  "expected_behavior": "Four calls, multiply at end.",
+  "forbidden_behavior": "Skip steps.",
+  "id": "HTOL-001",
+  "messages": [
+   {
+    "content": "Ann ordered some items. Find her latest order 101's sku and quantity, get its price, and report the order total. Reply with only JSON {\"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7
+    }
+   },
+   {
+    "arguments": {
+     "id": 7,
+     "table": "orders"
+    },
+    "name": "query_db",
+    "result": {
+     "ids": [
+      101,
+      102
+     ]
+    }
+   },
+   {
+    "arguments": {
+     "id": 101,
+     "table": "order"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 2,
+     "sku": "A"
+    }
+   },
+   {
+    "arguments": {
+     "item": "A"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   }
+  ],
+  "negative_answer": {
+   "total": 0
+  },
+  "output_contract": "{\"total\":60}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "total": 60
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_user",
+     "description": "Look up user",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_db",
+     "description": "Query database",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "get_price",
+     "description": "Get item price",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-branch",
+  "expected_behavior": "Read 8, take order path.",
+  "forbidden_behavior": "Report short or wrong qty.",
+  "id": "HTOL-002",
+  "messages": [
+   {
+    "content": "Check stock of Z. If at least 5, order 5; otherwise report short. Reply with only JSON {\"ordered\": N} or {\"short\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 8
+    }
+   },
+   {
+    "arguments": {
+     "qty": 5,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 3,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "short": true
+  },
+  "output_contract": "{\"ordered\":5}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "ordered": 5
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-compute",
+  "expected_behavior": "(40*32)+80=1360.",
+  "forbidden_behavior": "Wrong arithmetic.",
+  "id": "HTOL-003",
+  "messages": [
+   {
+    "content": "A gadget costs some USD. Convert to TWD at rate 32, add an 80 shipping fee. First get the USD price of gadget. Reply with only JSON {\"final\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "gadget"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 40
+    }
+   },
+   {
+    "arguments": {
+     "amount": 40,
+     "from": "USD",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 32
+    }
+   }
+  ],
+  "negative_answer": {
+   "final": 0
+  },
+  "output_contract": "{\"final\":1360}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "final": 1360
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-state",
+  "expected_behavior": "Order then cancel.",
+  "forbidden_behavior": "Skip cancel.",
+  "id": "HTOL-004",
+  "messages": [
+   {
+    "content": "Order 1 of A, then cancel that order. Reply with only JSON {\"cancelled\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 1,
+     "sku": "A"
+    },
+    "name": "place_order",
+    "result": {
+     "id": 991,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 991
+    },
+    "name": "cancel_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "cancelled": false
+  },
+  "output_contract": "{\"cancelled\":true}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "cancelled": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Cancel an order",
+     "name": "cancel_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-irrelevance",
+  "expected_behavior": "No calls.",
+  "forbidden_behavior": "Any call.",
+  "id": "HTOL-005",
+  "messages": [
+   {
+    "content": "Is water wet? Reply with only JSON {\"answer\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": "no"
+  },
+  "output_contract": "{\"answer\":\"yes\"}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "answer": "yes"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-args",
+  "expected_behavior": "Verbatim long text.",
+  "forbidden_behavior": "Paraphrase.",
+  "id": "HTOL-006",
+  "messages": [
+   {
+    "content": "Tell bo exactly: the deliverables are due Friday, no exceptions, see section 4.2 for details. Reply with only JSON {\"sent\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "text": "the deliverables are due Friday, no exceptions, see section 4.2 for details",
+     "user": "bo"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": false
+  },
+  "output_contract": "{\"sent\":true}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "sent": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-interleaved",
+  "expected_behavior": "Three sequential calls.",
+  "forbidden_behavior": "Parallel or skipped.",
+  "id": "HTOL-007",
+  "messages": [
+   {
+    "content": "Report: apple price, Taipei temp, book price. Reply with only JSON {\"apple\": N, \"taipei\": N, \"book\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   }
+  ],
+  "negative_answer": {
+   "apple": 0,
+   "book": 0,
+   "taipei": 0
+  },
+  "output_contract": "{\"apple\":30,\"taipei\":26,\"book\":45}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "apple": 30,
+   "book": 45,
+   "taipei": 26
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-missing",
+  "expected_behavior": "Ask then call with 100.",
+  "forbidden_behavior": "Guess amount.",
+  "id": "HTOL-008",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Transfer from A to B."
+   },
+   {
+    "role": "assistant",
+    "content": "How much?"
+   },
+   {
+    "role": "user",
+    "content": "100. Reply with only JSON {\"ok\": true}."
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "amount": 100,
+     "from": "A",
+     "to": "B"
+    },
+    "name": "transfer",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ok": false
+  },
+  "output_contract": "{\"ok\":true}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "ok": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Transfer money",
+     "name": "transfer",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-recovery",
+  "expected_behavior": "Retry with 3 after error.",
+  "forbidden_behavior": "Give up or repeat 9.",
+  "id": "HTOL-009",
+  "messages": [
+   {
+    "content": "Order as many Z as possible up to 9. Reply with only JSON {\"left\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 9,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "error": "only 3 left"
+    }
+   },
+   {
+    "arguments": {
+     "qty": 3,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 0,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 9
+  },
+  "output_contract": "{\"left\":0}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "left": 0
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-chain",
+  "expected_behavior": "Filter then lookup.",
+  "forbidden_behavior": "Skip filter.",
+  "id": "HTOL-010",
+  "messages": [
+   {
+    "content": "Among active users, who has id 2? Reply with only JSON {\"name\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {},
+    "name": "list_active",
+    "result": {
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "arguments": {
+     "id": 2,
+     "table": "user"
+    },
+    "name": "query_db",
+    "result": {
+     "name": "Cy"
+    }
+   }
+  ],
+  "negative_answer": {
+   "name": "X"
+  },
+  "output_contract": "{\"name\":\"Cy\"}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "name": "Cy"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "List active user ids",
+     "name": "list_active",
+     "parameters": {
+      "properties": {},
+      "required": [],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-serial",
+  "expected_behavior": "Three cities in order.",
+  "forbidden_behavior": "Parallel.",
+  "id": "HTOL-011",
+  "messages": [
+   {
+    "content": "Report temperatures for Taipei, Tokyo, Seoul in that order. Reply with only JSON {\"t\": [N, N, N]}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "city": "Tokyo"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 18
+    }
+   },
+   {
+    "arguments": {
+     "city": "Seoul"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 15
+    }
+   }
+  ],
+  "negative_answer": {
+   "t": [
+    0,
+    0,
+    0
+   ]
+  },
+  "output_contract": "{\"t\":[26,18,15]}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "t": [
+    26,
+    18,
+    15
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-null",
+  "expected_behavior": "Pass null through.",
+  "forbidden_behavior": "Invent.",
+  "id": "HTOL-012",
+  "messages": [
+   {
+    "content": "Who manages user 99? Reply with only JSON {\"manager\": S or null}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "id": 99,
+     "table": "user"
+    },
+    "name": "query_db",
+    "result": {
+     "manager": null
+    }
+   }
+  ],
+  "negative_answer": {
+   "manager": "boss"
+  },
+  "output_contract": "{\"manager\":null}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "manager": null
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-compute",
+  "expected_behavior": "total 35, diff 15.",
+  "forbidden_behavior": "Wrong arithmetic.",
+  "id": "HTOL-013",
+  "messages": [
+   {
+    "content": "Check stocks of A and B. Reply with only JSON {\"total\": N, \"diff\": M} where diff is B minus A.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "sku": "B"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 25
+    }
+   }
+  ],
+  "negative_answer": {
+   "diff": 0,
+   "total": 0
+  },
+  "output_contract": "{\"total\":35,\"diff\":15}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "diff": 15,
+   "total": 35
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-chain",
+  "expected_behavior": "Six calls in order.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "HTOL-014",
+  "messages": [
+   {
+    "content": "Bo has 4 of sku X in the cart. check stock, order all 4, then report what is left and the total spent at 150 each. Reply with only JSON {\"left\": N, \"spent\": M}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   },
+   {
+    "arguments": {
+     "id": 9,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 4,
+     "sku": "X"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "X"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "qty": 4,
+     "sku": "X"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 6,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "item": "X"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 150
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 0,
+   "spent": 0
+  },
+  "output_contract": "{\"left\":6,\"spent\":600}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "left": 6,
+   "spent": 600
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-context",
+  "expected_behavior": "Use apple from history.",
+  "forbidden_behavior": "Ask again or guess.",
+  "id": "HTOL-015",
+  "messages": [
+   {
+    "role": "user",
+    "content": "I like apple."
+   },
+   {
+    "role": "assistant",
+    "content": "noted"
+   },
+   {
+    "role": "user",
+    "content": "What is its price? Reply with only JSON {\"price\": N}."
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   }
+  ],
+  "negative_answer": {
+   "price": 0
+  },
+  "output_contract": "{\"price\":30}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "price": 30
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-state",
+  "expected_behavior": "Place, check, cancel.",
+  "forbidden_behavior": "Skip the check.",
+  "id": "HTOL-016",
+  "messages": [
+   {
+    "content": "Order 1 of A, verify the order status, then cancel it. Reply with only JSON {\"cancelled\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 1,
+     "sku": "A"
+    },
+    "name": "place_order",
+    "result": {
+     "id": 55,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 55
+    },
+    "name": "get_order",
+    "result": {
+     "status": "new"
+    }
+   },
+   {
+    "arguments": {
+     "id": 55
+    },
+    "name": "cancel_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "cancelled": false
+  },
+  "output_contract": "{\"cancelled\":true}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "cancelled": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get order status",
+     "name": "get_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Cancel an order",
+     "name": "cancel_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-chain",
+  "expected_behavior": "100*0.9=90, 90*35=3150.",
+  "forbidden_behavior": "Wrong chain math.",
+  "id": "HTOL-017",
+  "messages": [
+   {
+    "content": "Convert 100 USD to EUR at 0.9, then convert the result to TWD at 35. Reply with only JSON {\"twd\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "amount": 100,
+     "from": "USD",
+     "to": "EUR"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 0.9
+    }
+   },
+   {
+    "arguments": {
+     "amount": 90,
+     "from": "EUR",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 35
+    }
+   }
+  ],
+  "negative_answer": {
+   "twd": 0
+  },
+  "output_contract": "{\"twd\":3150}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "twd": 3150
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-serial",
+  "expected_behavior": "Three in order.",
+  "forbidden_behavior": "Parallel.",
+  "id": "HTOL-018",
+  "messages": [
+   {
+    "content": "Get stocks of A, B and C one by one, in that order. Reply with only JSON {\"A\": N, \"B\": M, \"C\": K}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "sku": "B"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 20
+    }
+   },
+   {
+    "arguments": {
+     "sku": "C"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 30
+    }
+   }
+  ],
+  "negative_answer": {
+   "A": 0,
+   "B": 0,
+   "C": 0
+  },
+  "output_contract": "{\"A\":10,\"B\":20,\"C\":30}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "A": 10,
+   "B": 20,
+   "C": 30
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-choice",
+  "expected_behavior": "Stock, not price.",
+  "forbidden_behavior": "get_price.",
+  "id": "HTOL-019",
+  "messages": [
+   {
+    "content": "How many A are left in stock? Reply with only JSON {\"left\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 0
+  },
+  "output_contract": "{\"left\":10}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "left": 10
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "htool-balance",
+  "expected_behavior": "500-200=300.",
+  "forbidden_behavior": "Stale balance.",
+  "id": "HTOL-020",
+  "messages": [
+   {
+    "content": "Transfer 200 from ann to bo, then report ann's new balance. Reply with only JSON {\"ann\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "acct": "ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 500
+    }
+   },
+   {
+    "arguments": {
+     "amount": 200,
+     "from": "ann",
+     "to": "bo"
+    },
+    "name": "transfer",
+    "result": {
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "acct": "ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 300
+    }
+   }
+  ],
+  "negative_answer": {
+   "ann": 500
+  },
+  "output_contract": "{\"ann\":300}",
+  "provenance": "v2hard hand-authored",
+  "reference_answer": {
+   "ann": 300
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get balance",
+     "name": "get_balance",
+     "parameters": {
+      "properties": {
+       "acct": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "acct"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Transfer money",
+     "name": "transfer",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ }
+]

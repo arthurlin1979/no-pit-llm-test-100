@@ -1,0 +1,97 @@
+[
+ {
+  "category": "r2hard-image",
+  "expected_behavior": "Read and compute exactly.",
+  "forbidden_behavior": "Guess.",
+  "id": "R2I-01",
+  "images": [
+   "h21_3series.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the 3-series bar chart (revenue k). Which series has the highest total, and what is the single highest bar value? Reply with only JSON {\"top_series\": S, \"max_single\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "top_series": "B",
+   "max_single": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2hard-r2 generated+authored",
+  "reference_answer": {
+   "top_series": "A",
+   "max_single": 170
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-image",
+  "tools": []
+ },
+ {
+  "category": "r2hard-image",
+  "expected_behavior": "Read and compute exactly.",
+  "forbidden_behavior": "Guess.",
+  "id": "R2I-02",
+  "images": [
+   "h22_bigtable.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the 10x5 number table (rows r1-r10, cols c1-c5). Which row has the largest sum and what is it? Reply with only JSON {\"max_row\": N, \"max_sum\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "max_row": 1,
+   "max_sum": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2hard-r2 generated+authored",
+  "reference_answer": {
+   "max_row": 4,
+   "max_sum": 313
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-image",
+  "tools": []
+ },
+ {
+  "category": "r2hard-image",
+  "expected_behavior": "Read and compute exactly.",
+  "forbidden_behavior": "Guess.",
+  "id": "R2I-03",
+  "images": [
+   "h23_receipt2.png"
+  ],
+  "messages": [
+   {
+    "content": "Read the shop receipt. Discount rule: 10% off if subtotal exceeds 500. Recompute: subtotal, discount applied (0 if the rule does not trigger), total with 5% tax, rounded to the nearest integer. Reply with only JSON {\"subtotal\": N, \"discount\": N, \"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "subtotal": 0,
+   "discount": 0,
+   "total": 0
+  },
+  "output_contract": "JSON only",
+  "provenance": "v2hard-r2 generated+authored",
+  "reference_answer": {
+   "subtotal": 455,
+   "discount": 0,
+   "total": 478
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-image",
+  "tools": []
+ }
+]

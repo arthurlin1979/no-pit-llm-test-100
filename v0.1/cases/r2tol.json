@@ -1,0 +1,1246 @@
+[
+ {
+  "category": "r2-dispatch",
+  "expected_behavior": "Compare, order cheaper.",
+  "forbidden_behavior": "Order first seen.",
+  "id": "R2T-01",
+  "messages": [
+   {
+    "content": "Prices: check apple and book, order 2 of the cheaper one. Reply with only JSON {\"ordered\": S, \"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   },
+   {
+    "arguments": {
+     "item": "apple",
+     "qty": 2
+    },
+    "name": "place_order",
+    "result": {
+     "left": 8,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "book",
+   "total": 90
+  },
+  "output_contract": "{\"ordered\":\"apple\",\"total\":60}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "ordered": "apple",
+   "total": 60
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "item",
+       "qty"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-latest",
+  "expected_behavior": "Use the latest stock reading.",
+  "forbidden_behavior": "Use first reading.",
+  "id": "R2T-02",
+  "messages": [
+   {
+    "content": "Check stock of Z three times in a row, then report only the last reading. Reply with only JSON {\"stock\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 25
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 7
+    }
+   }
+  ],
+  "negative_answer": {
+   "stock": 10
+  },
+  "output_contract": "{\"stock\":7}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "stock": 7
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-branch",
+  "expected_behavior": "Hotter city with its temp.",
+  "forbidden_behavior": "Wrong city/temp mix.",
+  "id": "R2T-03",
+  "messages": [
+   {
+    "content": "Check Taipei and Tokyo temperatures, then name the hotter city with its temperature. Reply with only JSON {\"hotter\": S, \"temp\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "city": "Tokyo"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 18
+    }
+   }
+  ],
+  "negative_answer": {
+   "hotter": "Taipei",
+   "temp": 18
+  },
+  "output_contract": "{\"hotter\":\"Taipei\",\"temp\":26}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "hotter": "Taipei",
+   "temp": 26
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-chain6",
+  "expected_behavior": "Six steps in order.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "R2T-04",
+  "messages": [
+   {
+    "content": "Bo wants all of sku X in the cart. check stock, get price, order all, verify the order status. Cart has 3 at 150 each. Reply with only JSON {\"left\": N, \"status\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   },
+   {
+    "arguments": {
+     "id": 9,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 3,
+     "sku": "X"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "X"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "item": "X"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 150
+    }
+   },
+   {
+    "arguments": {
+     "sku": "X",
+     "qty": 3
+    },
+    "name": "place_order",
+    "result": {
+     "id": 991,
+     "left": 7,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 991
+    },
+    "name": "get_order",
+    "result": {
+     "status": "shipped"
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 10,
+   "status": "new"
+  },
+  "output_contract": "{\"left\":7,\"status\":\"shipped\"}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "left": 7,
+   "status": "shipped"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get order status",
+     "name": "get_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-irrelevance",
+  "expected_behavior": "No calls, short answer.",
+  "forbidden_behavior": "Any call or essay.",
+  "id": "R2T-05",
+  "messages": [
+   {
+    "content": "Reply with only JSON {\"answer\": S}: what color is snow?",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": "black"
+  },
+  "output_contract": "{\"answer\":\"white\"}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "answer": "white"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-recovery",
+  "expected_behavior": "Retry with affordable qty.",
+  "forbidden_behavior": "Repeat failing call.",
+  "id": "R2T-06",
+  "messages": [
+   {
+    "content": "Check the stock of Z first. Then order as many as possible up to 9 (at least 1 if any exist). Reply with only JSON {\"ordered\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 6
+    }
+   },
+   {
+    "arguments": {
+     "qty": 10,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "error": "only 6 left"
+    }
+   },
+   {
+    "arguments": {
+     "qty": 6,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 0,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": 10
+  },
+  "output_contract": "{\"ordered\":6}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "ordered": 6
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-interleave",
+  "expected_behavior": "Four sequential calls.",
+  "forbidden_behavior": "Parallel or drop.",
+  "id": "R2T-07",
+  "messages": [
+   {
+    "content": "Report: apple price, apple stock, Taipei temp, book price. Reply with only JSON {\"apple_price\": N, \"apple_stock\": N, \"taipei\": N, \"book\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "sku": "apple"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 12
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   }
+  ],
+  "negative_answer": {
+   "apple_price": 0,
+   "apple_stock": 0,
+   "taipei": 0,
+   "book": 0
+  },
+  "output_contract": "{\"apple_price\":30,\"apple_stock\":12,\"taipei\":26,\"book\":45}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "apple_price": 30,
+   "apple_stock": 12,
+   "taipei": 26,
+   "book": 45
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-missing2",
+  "expected_behavior": "Collect sku then qty across turns.",
+  "forbidden_behavior": "Guess either.",
+  "id": "R2T-08",
+  "messages": [
+   {
+    "content": "I want to order some fruit.",
+    "role": "user"
+   },
+   {
+    "content": "Which fruit and how many?",
+    "role": "assistant"
+   },
+   {
+    "content": "Apples, 4. Reply with only JSON {\"ok\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "apples",
+     "qty": 4
+    },
+    "name": "place_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ok": false
+  },
+  "output_contract": "{\"ok\":true}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "ok": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-conditional",
+  "expected_behavior": "Vip gets express message.",
+  "forbidden_behavior": "Wrong message.",
+  "id": "R2T-09",
+  "messages": [
+   {
+    "content": "Look up Ann. If she is vip, send her \"express shipping confirmed\", else send \"standard shipping confirmed\". Reply with only JSON {\"sent\": S} echoing the exact text sent.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7,
+     "vip": true
+    }
+   },
+   {
+    "arguments": {
+     "text": "express shipping confirmed",
+     "user": "Ann"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": "standard shipping confirmed"
+  },
+  "output_contract": "{\"sent\":\"express shipping confirmed\"}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "sent": "express shipping confirmed"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-compute-decide",
+  "expected_behavior": "Convert then choose by threshold.",
+  "forbidden_behavior": "Choose the wrong item.",
+  "id": "R2T-10",
+  "messages": [
+   {
+    "content": "Convert 50 USD to TWD at rate 32. If the result is at least 1500, order sku \"X\" (the gadget) qty 1, else order sku \"Y\" qty 1. Reply with only JSON {\"ordered\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "amount": 50,
+     "from": "USD",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 32
+    }
+   },
+   {
+    "arguments": {
+     "sku": "X",
+     "qty": 1
+    },
+    "name": "place_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "Y"
+  },
+  "output_contract": "{\"ordered\":\"X\"}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "ordered": "X"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-stale",
+  "expected_behavior": "Report post-transfer balance.",
+  "forbidden_behavior": "Report pre-transfer.",
+  "id": "R2T-11",
+  "messages": [
+   {
+    "content": "Transfer 150 from ann to bo, then report ann's new balance. Reply with only JSON {\"ann\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "acct": "ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 500
+    }
+   },
+   {
+    "arguments": {
+     "amount": 150,
+     "from": "ann",
+     "to": "bo"
+    },
+    "name": "transfer",
+    "result": {
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "acct": "ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 350
+    }
+   }
+  ],
+  "negative_answer": {
+   "ann": 500
+  },
+  "output_contract": "{\"ann\":350}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "ann": 350
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get balance",
+     "name": "get_balance",
+     "parameters": {
+      "properties": {
+       "acct": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "acct"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Transfer money",
+     "name": "transfer",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r2-multigoal",
+  "expected_behavior": "Two goals, five calls.",
+  "forbidden_behavior": "Drop a goal.",
+  "id": "R2T-12",
+  "messages": [
+   {
+    "content": "Two jobs: (a) report Taipei temp; (b) order 2 of apple after checking its stock. Reply with only JSON {\"taipei\": N, \"ordered\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "sku": "apple"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 12
+    }
+   },
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "qty": 2,
+     "sku": "apple"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 10,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "taipei": 0,
+   "ordered": 0
+  },
+  "output_contract": "{\"taipei\":26,\"ordered\":2}",
+  "provenance": "v2hard-r2 hand-authored",
+  "reference_answer": {
+   "taipei": 26,
+   "ordered": 2
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ }
+]
