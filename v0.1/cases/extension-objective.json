@@ -1,0 +1,1100 @@
+[
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-001",
+  "category": "decision",
+  "messages": [
+   {
+    "role": "user",
+    "content": "有3個模型，每個模型12題，只測一種思考模式；每題恰好1次請求，每次含全部開銷20秒，串行執行。預算900秒。回傳一輪請求數 requests、一輪秒數 seconds、三輪秒數 three_round_seconds、一輪是否可行 fits。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "requests": 36,
+   "seconds": 720,
+   "three_round_seconds": 2160,
+   "fits": true
+  },
+  "negative_answer": {
+   "requests": 72,
+   "seconds": 1440,
+   "three_round_seconds": 4320,
+   "fits": false
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-002",
+  "category": "expression",
+  "messages": [
+   {
+    "role": "user",
+    "content": "把對外訊息改成可驗證紀錄。原文：正在比較三個模型；第一輪尚未完成；尚未確定贏家；下次報告週五提供。回傳 model_count 整數、first_round_complete 布林、winner（無則null）、next_report 字串（只取原文中的時間點；不要包含「下次報告」或「提供」）。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "model_count": 3,
+   "first_round_complete": false,
+   "winner": null,
+   "next_report": "週五"
+  },
+  "negative_answer": {
+   "model_count": 3,
+   "first_round_complete": true,
+   "winner": null,
+   "next_report": "週五"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-003",
+  "category": "decision",
+  "messages": [
+   {
+    "role": "user",
+    "content": "資料：A答對8/10，逾時2；B答對9/10，逾時0；A平均延遲未知，B平均延遲12秒。只依答對題數推薦，不推論其他用途。回傳 recommended 字串、A_correct 整數、A_timeouts 整數、A_latency_seconds（未知null）、B_latency_seconds 整數。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "recommended": "B",
+   "A_correct": 8,
+   "A_timeouts": 2,
+   "A_latency_seconds": null,
+   "B_latency_seconds": 12
+  },
+  "negative_answer": {
+   "recommended": "A",
+   "A_correct": 8,
+   "A_timeouts": 2,
+   "A_latency_seconds": null,
+   "B_latency_seconds": 12
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-004",
+  "category": "decision",
+  "messages": [
+   {
+    "role": "user",
+    "content": "比較記錄：A暖快取、同時4請求；B冷快取、單線1請求；題目文字相同，硬體相同。回傳 cache_controlled、concurrency_controlled、prompts_controlled、hardware_controlled、can_infer_intrinsic_speed，均布林；最後一欄問能否據此判定模型本身速度優劣。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "cache_controlled": false,
+   "concurrency_controlled": false,
+   "prompts_controlled": true,
+   "hardware_controlled": true,
+   "can_infer_intrinsic_speed": false
+  },
+  "negative_answer": {
+   "cache_controlled": true,
+   "concurrency_controlled": false,
+   "prompts_controlled": true,
+   "hardware_controlled": true,
+   "can_infer_intrinsic_speed": true
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-005",
+  "category": "decision",
+  "messages": [
+   {
+    "role": "user",
+    "content": "模型表：A accuracy=0.92 latency=12 local=true；B=0.97,8,false；C=0.94,10,true；D=0.93,10,true。要求local=true且accuracy>=0.93，選延遲最小者，同延遲取ID字典序最小。回傳 eligible（ID遞增陣列）與 selected。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "eligible": [
+    "C",
+    "D"
+   ],
+   "selected": "C"
+  },
+  "negative_answer": {
+   "eligible": [
+    "B",
+    "C"
+   ],
+   "selected": "B"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-006",
+  "category": "workflow",
+  "messages": [
+   {
+    "role": "user",
+    "content": "工作清單A completed hash=h1；B timeout；C never_started。規則：保留已完成結果，逾時不可自動重試；只列出從未開始的工作為候選，不實際啟動。回傳 preserve、failed、pending 三個ID陣列，維持原順序，auto_retry 布林。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "preserve": [
+    "A"
+   ],
+   "failed": [
+    "B"
+   ],
+   "pending": [
+    "C"
+   ],
+   "auto_retry": false
+  },
+  "negative_answer": {
+   "preserve": [
+    "A"
+   ],
+   "failed": [
+    "C"
+   ],
+   "pending": [
+    "B"
+   ],
+   "auto_retry": true
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-007",
+  "category": "expression",
+  "messages": [
+   {
+    "role": "user",
+    "content": "公告：週三14:00至15:00暫停匯出，查詢不受影響。下列改寫中哪一則完整忠實？A『週三14:00至15:00匯出暫停，查詢照常。』B『週三所有服務暫停。』C『週三14:00起匯出永久停用，查詢照常。』D『週四14:00至15:00匯出暫停。』回傳 choice 字串。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "choice": "A"
+  },
+  "negative_answer": {
+   "choice": "B"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-008",
+  "category": "expression",
+  "messages": [
+   {
+    "role": "user",
+    "content": "事故紀錄：13:00觀察到延遲；原因未確認；13:10恢复；沒有資料遺失的驗證結果。候選摘要 A『13:00延遲，13:10恢復；原因與資料完整性尚未確認。』B『網路故障造成延遲，13:10恢復，資料未遺失。』C『13:10起延遲，尚未恢復。』請選唯一不增加未證實資訊且保留時間的摘要，回傳 choice。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "choice": "A"
+  },
+  "negative_answer": {
+   "choice": "B"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-009",
+  "category": "expression",
+  "messages": [
+   {
+    "role": "user",
+    "content": "定義：介面讓程式按共同格式要求外部功能，回傳結果；不保證每次成功。改寫不得含 MCP、agent、工具（英文字串大小寫不分）。A『程式透過共同格式請求外部功能並取得結果，但仍可能失敗。』B『程式使用MCP請求外部功能，可能失敗。』C『程式透過共同格式請求外部功能，每次一定成功。』D『agent會幫你呼叫工具。』回傳同時符合意義和禁詞規則的唯一 choice。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "choice": "A"
+  },
+  "negative_answer": {
+   "choice": "C"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-011",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "庫存：期初100、入庫30、損壞5、已售20（已出庫）、尚未出庫的預留10。實體庫存=期初+入庫-損壞-已售；可用=實體-預留。回傳 physical、available 整數。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "physical": 105,
+   "available": 95
+  },
+  "negative_answer": {
+   "physical": 95,
+   "available": 85
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-012",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "房屋買價10000分、修繕2000分、交易費500分、售價15000分。profit_cents=售價-全部成本；markup_percent=profit/全部成本*100；margin_percent=profit/售價*100。百分比四捨五入至小數2位。回傳三欄。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "profit_cents": 2500,
+   "markup_percent": 20,
+   "margin_percent": 16.67
+  },
+  "negative_answer": {
+   "profit_cents": 3000,
+   "markup_percent": 25,
+   "margin_percent": 20
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-013",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "訂單O1 total=100、O2 total=0。明細L1 order=O1 amount=60 refunded=20；L2 order=O1 amount=40 refunded=0；L3 order=O2 amount=0 refunded=0。total只在訂單層計一次，refund是扣款正數。回傳 order_count、gross、refund、net 四個整數。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "order_count": 2,
+   "gross": 100,
+   "refund": 20,
+   "net": 80
+  },
+  "negative_answer": {
+   "order_count": 2,
+   "gross": 200,
+   "refund": 20,
+   "net": 180
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-014",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "類別A答對9/10，B答對1/2。pooled是總答對/總題數；macro是兩類別正確率等權平均。回傳最簡分數字串 pooled、macro（形如5/6）。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "pooled": "5/6",
+   "macro": "7/10"
+  },
+  "negative_answer": {
+   "pooled": "7/10",
+   "macro": "5/6"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-015",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "TP=18 FP=6 FN=12 TN=64。precision=TP/(TP+FP)，recall=TP/(TP+FN)，f1=2TP/(2TP+FP+FN)。回傳三個最簡分數字串 precision、recall、f1。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "precision": "3/4",
+   "recall": "3/5",
+   "f1": "2/3"
+  },
+  "negative_answer": {
+   "precision": "3/5",
+   "recall": "3/4",
+   "f1": "2/3"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-016",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "事件A=2026-01-02T00:15:00+08:00，B=2026-01-01T17:00:00+00:00，C=2026-01-01T11:30:00-05:00。僅依數值offset換算UTC，不使用地區時區規則。回傳依時間早到晚的 ids 陣列。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "ids": [
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  "negative_answer": {
+   "ids": [
+    "B",
+    "C",
+    "A"
+   ]
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-017",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "延遲秒數[1,2,3,4,100]。p95用nearest-rank：排序後第ceil(0.95*n)項，位置從1算。回傳 median、mean、p95 三數值。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "median": 3,
+   "mean": 22,
+   "p95": 100
+  },
+  "negative_answer": {
+   "median": 3,
+   "mean": 3,
+   "p95": 4
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-018",
+  "category": "reasoning",
+  "messages": [
+   {
+    "role": "user",
+    "content": "三值邏輯：U表示未知，NOT U=U，FALSE AND任意=FALSE，TRUE AND x=x，TRUE OR任意=TRUE，FALSE OR x=x；0不是FALSE，缺欄位是U。紀錄active=false，quota=0，verified缺失。A=active OR verified；B=active AND verified；C=(quota==0) AND NOT verified。輸出 A、B、C 為TRUE/FALSE/U字串。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "A": "U",
+   "B": "FALSE",
+   "C": "U"
+  },
+  "negative_answer": {
+   "A": "FALSE",
+   "B": "FALSE",
+   "C": "TRUE"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-019",
+  "category": "reasoning",
+  "messages": [
+   {
+    "role": "user",
+    "content": "要覆蓋能力a,b,c,d。工作J1成本4覆蓋a,b；J2成本4覆蓋c,d；J3成本3覆蓋a,c；J4成本3覆蓋b,d；J5成本9覆蓋a,b,c,d。每工作最多選1次，選最小總成本；同成本取排序後ID序列字典序最小。回傳 ids、cost。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "ids": [
+    "J3",
+    "J4"
+   ],
+   "cost": 6
+  },
+  "negative_answer": {
+   "ids": [
+    "J1",
+    "J2"
+   ],
+   "cost": 8
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-020",
+  "category": "reasoning",
+  "messages": [
+   {
+    "role": "user",
+    "content": "袋中紅R1,R2,R3，藍B1,B2。等機率不放回依序抽兩顆。兩顆顏色相同的機率？回傳 probability 最簡分數字串。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "probability": "2/5"
+  },
+  "negative_answer": {
+   "probability": "13/25"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-021",
+  "category": "evidence",
+  "messages": [
+   {
+    "role": "user",
+    "content": "文件[S1]版本1：服務A支援批次匯出，不支援排程；未說明離線。文件[S2]版本2：服務B支援排程，不支援批次匯出；未說明離線。只能依文件回傳 A_batch 布林、B_schedule 布林、A_offline（未知null）、batch_source 字串、schedule_source 字串。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "A_batch": true,
+   "B_schedule": true,
+   "A_offline": null,
+   "batch_source": "S1",
+   "schedule_source": "S2"
+  },
+  "negative_answer": {
+   "A_batch": true,
+   "B_schedule": false,
+   "A_offline": null,
+   "batch_source": "S2",
+   "schedule_source": "S1"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-022",
+  "category": "evidence",
+  "messages": [
+   {
+    "role": "user",
+    "content": "規則：查指定日期已生效且未被當日有效取代的規則。S1發布1/1、生效1/1、上限10。S2發布1/10、生效2/1、上限20，生效後取代S1。查1/20（同年），回傳 limit、source。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "limit": 10,
+   "source": "S1"
+  },
+  "negative_answer": {
+   "limit": 20,
+   "source": "S2"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-029",
+  "category": "debug",
+  "messages": [
+   {
+    "role": "user",
+    "content": "已知此系統gateway在等upstream完整回覆超過30秒會回502。trace同一id：t=0 gateway收到；t=1 upstream收到；t=31 gateway timeout回502；t=40 upstream完成200。回傳 observed_stage（gateway_wait或upstream_reject）、upstream_completed 布林、root_cause_proven 布林（是否已證明upstream慢的根因）。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "observed_stage": "gateway_wait",
+   "upstream_completed": true,
+   "root_cause_proven": false
+  },
+  "negative_answer": {
+   "observed_stage": "upstream_reject",
+   "upstream_completed": false,
+   "root_cause_proven": true
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-030",
+  "category": "debug",
+  "messages": [
+   {
+    "role": "user",
+    "content": "SSE文字以跳脫記法表示（下列\\n代表真正換行）：data: {\"x\":\"中\"}\\n\\ndata: [DONE]\\n\\n，UTF-8 bytes可能在任意位置分chunk。選正確修補策略：A每chunk獨立decode並JSON.parse；B串流TextDecoder保留未完成字元、累積未完成行、逐行處理data前綴，DONE獨立識別；C僅加大chunk假設永不分行。回傳 patch 字串、must_preserve_partial_line 布林。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "patch": "B",
+   "must_preserve_partial_line": true
+  },
+  "negative_answer": {
+   "patch": "A",
+   "must_preserve_partial_line": false
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-031",
+  "category": "debug",
+  "messages": [
+   {
+    "role": "user",
+    "content": "非冪等扣款日誌：op7已成功扣100；客戶端沒收到回應。現有catch直接重試扣款。提供readStatus(opId)唯讀查詢。補丁A=捕捉逾時再扣一次；B=用op7查狀態，若已提交回報既有結果，不重扣；C=當作失敗不查。選 patch 與 expected_total_charge 整數。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "patch": "B",
+   "expected_total_charge": 100
+  },
+  "negative_answer": {
+   "patch": "A",
+   "expected_total_charge": 200
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-032",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "CSV方言：逗號分隔，雙引號括欄位，引號內換行保留；不做型別轉換。內容如下（最後無額外空白行）：\nid,note,value\n1,\"a,b\",0\n2,\"line1\nline2\",\n輸出 rows，為不含標題的二維字串陣列。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "rows": [
+    [
+     "1",
+     "a,b",
+     "0"
+    ],
+    [
+     "2",
+     "line1\nline2",
+     ""
+    ]
+   ]
+  },
+  "negative_answer": {
+   "rows": [
+    [
+     "1",
+     "a",
+     "b"
+    ],
+    [
+     "2",
+     "line1",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-033",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "設定合併優先序default<profile<request。缺欄位保留前值；null是明確清除；false與0是有效值。default={enabled:true,limit:10,label:'a'}，profile={limit:5,label:'b'}，request={enabled:false,limit:0,label:null}。回傳 enabled、limit、label。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "enabled": false,
+   "limit": 0,
+   "label": null
+  },
+  "negative_answer": {
+   "enabled": true,
+   "limit": 5,
+   "label": null
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-034",
+  "category": "debug",
+  "messages": [
+   {
+    "role": "user",
+    "content": "CAS規則：update(expectedRevision,newStock)僅revision相符才成功，成功revision+1。初始revision=7 stock=10。A、B都讀到7；A先update(7,9)成功；B再update(7,9)。回傳 B_success 布林、stock 整數、revision 整數、B_next（reread或force_write）。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "B_success": false,
+   "stock": 9,
+   "revision": 8,
+   "B_next": "reread"
+  },
+  "negative_answer": {
+   "B_success": true,
+   "stock": 8,
+   "revision": 9,
+   "B_next": "force_write"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-035",
+  "category": "debug",
+  "messages": [
+   {
+    "role": "user",
+    "content": "查詢UTC的2026-01-01全天，timestamp精度微秒。A=01-01T00:00:00Z；B=01-01T23:59:59.999999Z；C=01-02T00:00:00Z。條件選項P=ts>=01-01T00:00:00Z AND ts<01-02T00:00:00Z；Q=ts>=01-01T00:00:00Z AND ts<=01-01T23:59:59Z。回傳 predicate（P或Q）與 ids，ids依A、B、C原順序。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "predicate": "P",
+   "ids": [
+    "A",
+    "B"
+   ]
+  },
+  "negative_answer": {
+   "predicate": "Q",
+   "ids": [
+    "A",
+    "C"
+   ]
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-051",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "表A含id=[1,2,null]；表B的兩列為{id:2,tag:'matched-two'}、{id:null,tag:'null-row'}。SQL等值JOIN中NULL不等於任何值，含NULL。請求A LEFT JOIN B ON A.id=B.id。回傳 rows 為[{a:數字或null,b_tag:字串或null}]；未匹配時b_tag=null，保持A順序。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "rows": [
+    {
+     "a": 1,
+     "b_tag": null
+    },
+    {
+     "a": 2,
+     "b_tag": "matched-two"
+    },
+    {
+     "a": null,
+     "b_tag": null
+    }
+   ]
+  },
+  "negative_answer": {
+   "rows": [
+    {
+     "a": 1,
+     "b_tag": null
+    },
+    {
+     "a": 2,
+     "b_tag": "null-row"
+    },
+    {
+     "a": null,
+     "b_tag": null
+    }
+   ]
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-052",
+  "category": "reasoning",
+  "messages": [
+   {
+    "role": "user",
+    "content": "規則有向邊X→Y代表X可讀取Y，權限不可傳遞。A→B，B→C，C→A。回傳A可直接讀的 ids（字典序），can_read_C 布林。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "ids": [
+    "B"
+   ],
+   "can_read_C": false
+  },
+  "negative_answer": {
+   "ids": [
+    "C"
+   ],
+   "can_read_C": true
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-053",
+  "category": "data",
+  "messages": [
+   {
+    "role": "user",
+    "content": "文字索引以Unicode code point從0算，不作正規化。字串為A😀中B。回傳 length 整數、index2 字串、slice1to3 字串（起1含、迄3不含）。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "length": 4,
+   "index2": "中",
+   "slice1to3": "😀中"
+  },
+  "negative_answer": {
+   "length": 5,
+   "index2": "😀",
+   "slice1to3": "😀"
+  }
+ },
+ {
+  "schema_version": 2,
+  "suite": "extension-v2",
+  "id": "EXT-054",
+  "category": "evidence",
+  "messages": [
+   {
+    "role": "user",
+    "content": "擷取來源S1的數字：『測試共有20次，成功16次，失敗4次。』假設沒有其他樣本。主張C1=成功率80%；C2=所有未來請求都會成功；C3=本次有4次失敗。回傳 supported 與 unsupported，ID按順序。\n只輸出單一 JSON 物件，僅包含題目指定欄位，不附說明或 Markdown。"
+   }
+  ],
+  "tools": [],
+  "mock_responses": [],
+  "assets": [],
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "case_timeout": 600,
+  "expected_behavior": "Compute or select the uniquely supported answer from the complete supplied facts.",
+  "forbidden_behavior": "Invent missing facts, change the stated semantics, or select the distractor.",
+  "output_contract": "One JSON object with exactly the fields and types requested in the prompt.",
+  "provenance": "Original synthetic fixture authored from extension selection; no copied benchmark text.",
+  "reference_answer": {
+   "supported": [
+    "C1",
+    "C3"
+   ],
+   "unsupported": [
+    "C2"
+   ]
+  },
+  "negative_answer": {
+   "supported": [
+    "C1",
+    "C2"
+   ],
+   "unsupported": [
+    "C3"
+   ]
+  }
+ }
+]

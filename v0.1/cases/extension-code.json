@@ -1,0 +1,113 @@
+[
+  {
+    "schema_version": 2, "suite": "extension-v2", "id": "EXT-037", "category": "code",
+    "messages": [{"role":"user","content":"請只回傳 Python 3 函式原始碼，不加 Markdown。實作 def split_groups(text: str) -> list[str]。忽略所有 str.isspace() 空白，依序拆出最外層完整的平衡括號群組；保留括號但不保留空白。例如 '(()) ()' 回傳 ['(())','()']。空字串或全空白回傳 []。非空白字元只准 '('、')'；任何其他字元、提早閉合或最後未閉合都必須 raise ValueError。只用標準函式庫。"}],
+    "tools": [], "mock_responses": [], "assets": [], "scorer_id": "code-tests", "scorer_version": 1, "case_timeout": 600,
+    "expected_behavior": "依深度切分並拒絕不合法輸入。", "forbidden_behavior": "忽略非法字元或丟棄未閉合片段。", "output_contract": "Python source defining split_groups; list of strings or ValueError.",
+    "provenance": {"kind":"original-adaptation","legacy_ids":["Q062"],"method_source":"https://github.com/evalplus/evalplus"},
+    "entrypoint": "split_groups",
+    "reference_answer": "def split_groups(text):\n    groups, part, depth = [], [], 0\n    for ch in text:\n        if ch.isspace():\n            continue\n        if ch not in '()':\n            raise ValueError('character')\n        depth += 1 if ch == '(' else -1\n        if depth < 0:\n            raise ValueError('closing')\n        part.append(ch)\n        if depth == 0:\n            groups.append(''.join(part))\n            part = []\n    if depth:\n        raise ValueError('unclosed')\n    return groups\n",
+    "negative_answer": "def split_groups(text):\n    return text.split()\n",
+    "code_tests": [{"args":[""],"expected":[]},{"args":[" \n\t"],"expected":[]},{"args":["(())()(()())"],"expected":["(())","()","(()())"]},{"args":[" ( ( ) ) \t( ) "],"expected":["(())","()"]},{"args":[")("],"raises":"ValueError"},{"args":["(()"],"raises":"ValueError"},{"args":["(a)"],"raises":"ValueError"}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-038","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def two_sum(nums: list[int], target: int) -> list[int]。nums 可空、有重複或負整數。找不同索引 i < j 且 nums[i]+nums[j]==target，回傳 [i,j]；多解選索引配對字典序最小者（先比較 i，再比較 j），無解回傳 []。不得修改 nums。只用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"正確選擇字典序最小索引配對。","forbidden_behavior":"重用同索引、傳回值而非索引或修改輸入。","output_contract":"Python source defining two_sum; two indices or empty list.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q072"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"two_sum",
+    "reference_answer":"def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n",
+    "negative_answer":"def two_sum(nums, target):\n    seen = {}\n    for j, value in enumerate(nums):\n        if target - value in seen:\n            return [seen[target - value], j]\n        seen[value] = j\n    return []\n",
+    "code_tests":[{"args":[[],0],"expected":[]},{"args":[[3],6],"expected":[]},{"args":[[3,3],6],"expected":[0,1]},{"args":[[1,2,3,4],5],"expected":[0,3]},{"args":[[-4,7,1,-2],-6],"expected":[0,3]},{"args":[[0,0,0],0],"expected":[0,1]},{"args":[[1,2],9],"expected":[]}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-040","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼。實作 def longest_unique(text: str) -> int，回傳最長不含重複 Unicode code point 的連續子字串長度。空字串回傳 0。使用 Python str 字元語義，不做 Unicode 正規化，不以 bytes 或視覺字素群組計數。只用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"滑動視窗或等價方法按 code point 計數。","forbidden_behavior":"使用不同字元總數代替連續區段長度。","output_contract":"Python source defining longest_unique; nonnegative integer.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q079","Q080"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"longest_unique",
+    "reference_answer":"def longest_unique(text):\n    seen, start, best = {}, 0, 0\n    for i, ch in enumerate(text):\n        start = max(start, seen.get(ch, -1) + 1)\n        seen[ch] = i\n        best = max(best, i - start + 1)\n    return best\n",
+    "negative_answer":"def longest_unique(text):\n    return len(set(text))\n",
+    "code_tests":[{"args":[""],"expected":0},{"args":["aaaa"],"expected":1},{"args":["abba"],"expected":2},{"args":["abcadbbef"],"expected":4},{"args":["你我他你"],"expected":3},{"args":["ée"],"expected":2},{"args":["🙂🙃🙂x"],"expected":3}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-041","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def min_cover(text: str, target: str) -> str。找 text 最短連續子字串，包含 target 每個 Unicode code point 及其出現次數；同長度選起點最早者。target 為空或無解回傳 ''。不做 Unicode 正規化。輸入均為字串，僅用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"包含重複需求並穩定處理同長度。","forbidden_behavior":"把 target 當集合，或選擇後出現的等長答案。","output_contract":"Python source defining min_cover; string.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q081"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"min_cover",
+    "reference_answer":"from collections import Counter\ndef min_cover(text, target):\n    if not target:\n        return ''\n    need = Counter(target)\n    missing, left, best = len(target), 0, None\n    for right, ch in enumerate(text):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        while missing == 0:\n            if best is None or right - left + 1 < best[1] - best[0]:\n                best = (left, right + 1)\n            old = text[left]\n            need[old] += 1\n            if need[old] > 0:\n                missing += 1\n            left += 1\n    return '' if best is None else text[best[0]:best[1]]\n",
+    "negative_answer":"def min_cover(text, target):\n    if not target:\n        return ''\n    found = [text[i:j] for i in range(len(text)) for j in range(i+1,len(text)+1) if set(target) <= set(text[i:j])]\n    return min(found, key=len) if found else ''\n",
+    "code_tests":[{"args":["","a"],"expected":""},{"args":["abc",""],"expected":""},{"args":["a","aa"],"expected":""},{"args":["ADOBECODEBANC","ABC"],"expected":"BANC"},{"args":["ABAAC","AAC"],"expected":"AAC"},{"args":["abxba","ab"],"expected":"ab"},{"args":["甲乙甲丙","甲甲"],"expected":"甲乙甲"}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-042","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼。實作 def merge_intervals(intervals: list[list[int]]) -> list[list[int]]。每項是 [start,end] 且 start<=end 的閉整數區間，可無序、重複、負數。交疊或端點相同即合併（[1,2] 與 [2,3] 合併，但 [1,2] 與 [3,4] 不合併）。結果依起點排序，空輸入回傳 []。不得修改任何輸入巢狀串列。只用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"合併閉區間並保留輸入。","forbidden_behavior":"原地排序或合併只相鄰但未接觸的整數區間。","output_contract":"Python source defining merge_intervals; sorted disjoint list of pairs.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q083","Q084"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"merge_intervals",
+    "reference_answer":"def merge_intervals(intervals):\n    result = []\n    for start, end in sorted(intervals):\n        if result and start <= result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result\n",
+    "negative_answer":"def merge_intervals(intervals):\n    result = []\n    for start, end in sorted(intervals):\n        if result and start < result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result\n",
+    "code_tests":[{"args":[[]],"expected":[]},{"args":[[[1,2],[2,3]]],"expected":[[1,3]]},{"args":[[[3,4],[1,2]]],"expected":[[1,2],[3,4]]},{"args":[[[-2,4],[-1,0],[-2,4]]],"expected":[[-2,4]]},{"args":[[[5,5],[1,1],[5,6]]],"expected":[[1,1],[5,6]]},{"args":[[[8,9],[2,6],[1,3],[6,8]]],"expected":[[1,9]]}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-043","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def count_islands(grid: list[list[int]]) -> int。grid 為矩形，元素只有 0（水）或 1（陸地）。上下左右連通為同島，對角不連通。[] 或零欄矩形如 [[],[]] 回傳 0。不得修改 grid 或列。只用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"四方向連通計數且輸入不變。","forbidden_behavior":"算對角相連或原地改值。","output_contract":"Python source defining count_islands; nonnegative integer.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q085"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"count_islands",
+    "reference_answer":"def count_islands(grid):\n    rows, cols = len(grid), len(grid[0]) if grid else 0\n    seen, count = set(), 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != 1 or (r,c) in seen:\n                continue\n            count += 1\n            stack = [(r,c)]\n            seen.add((r,c))\n            while stack:\n                x,y = stack.pop()\n                for a,b in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):\n                    if 0 <= a < rows and 0 <= b < cols and grid[a][b] == 1 and (a,b) not in seen:\n                        seen.add((a,b))\n                        stack.append((a,b))\n    return count\n",
+    "negative_answer":"def count_islands(grid):\n    return sum(sum(row) for row in grid)\n",
+    "code_tests":[{"args":[[]],"expected":0},{"args":[[[],[]]],"expected":0},{"args":[[[0,0],[0,0]]],"expected":0},{"args":[[[1,1],[1,1]]],"expected":1},{"args":[[[1,0],[0,1]]],"expected":2},{"args":[[[1,0,1,1,0,1]]],"expected":3},{"args":[[[1,1,0],[0,1,0],[1,0,1]]],"expected":3}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-045","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼。實作 def top_k(nums: list[int], k: int) -> list[int]。nums 可空，含正負整數與零；k 是非負整數。回傳出現次數最多的前 k 個不同值，依次數遞減排序，同次數依數值遞增。k=0 回傳 []，k 大於不同值數量回傳全部。不得修改 nums。僅用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"頻率優先，數值破同分。","forbidden_behavior":"用第一次出現次序破同分。","output_contract":"Python source defining top_k; ordered unique integers.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q089","Q090"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"top_k",
+    "reference_answer":"from collections import Counter\ndef top_k(nums, k):\n    counts = Counter(nums)\n    return sorted(counts, key=lambda n: (-counts[n], n))[:k]\n",
+    "negative_answer":"from collections import Counter\ndef top_k(nums, k):\n    return [v for v, count in Counter(nums).most_common(k)]\n",
+    "code_tests":[{"args":[[],5],"expected":[]},{"args":[[1,1],0],"expected":[]},{"args":[[3,2,1],2],"expected":[1,2]},{"args":[[-1,-2,-1,-2,0],5],"expected":[-2,-1,0]},{"args":[[4,4,4,2,2,1],2],"expected":[4,2]},{"args":[[0],3],"expected":[0]}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-047","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def merge_accounts(accounts: list[list[str]]) -> list[list[str]]。每筆至少兩項：[姓名,email,...]。email 完全相同（區分大小寫）才建立連結，允許傳遞合併與同筆重複 email；保證每個連通群組姓名一致。姓名相同本身不能連結。每群回傳 [姓名,排序後唯一emails...]，以 Python 串列字典序排序所有群組。空輸入回傳 []。不得修改輸入；只用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"按精確 email 連通群組合併。","forbidden_behavior":"同名自動合併、改 email 大小寫或遺漏傳遞連結。","output_contract":"Python source defining merge_accounts; lexicographically sorted groups.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q096"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"merge_accounts",
+    "reference_answer":"def merge_accounts(accounts):\n    parent = list(range(len(accounts)))\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    owners = {}\n    for i, account in enumerate(accounts):\n        for email in account[1:]:\n            if email in owners:\n                parent[find(i)] = find(owners[email])\n            else:\n                owners[email] = i\n    groups = {}\n    for i, account in enumerate(accounts):\n        groups.setdefault(find(i), set()).update(account[1:])\n    return sorted([[accounts[root][0]] + sorted(emails) for root, emails in groups.items()])\n",
+    "negative_answer":"def merge_accounts(accounts):\n    groups = {}\n    for account in accounts:\n        groups.setdefault(account[0], set()).update(account[1:])\n    return sorted([[name] + sorted(emails) for name, emails in groups.items()])\n",
+    "code_tests":[{"args":[[]],"expected":[]},{"args":[[["A","b","a","a"]]],"expected":[["A","a","b"]]},{"args":[[["A","x"],["A","y"]]],"expected":[["A","x"],["A","y"]]},{"args":[[["A","a","b"],["A","c","d"],["A","b","c"]]],"expected":[["A","a","b","c","d"]]},{"args":[[["B","z"],["A","b"],["A","a"]]],"expected":[["A","a"],["A","b"],["B","z"]]},{"args":[[["A","X"],["A","x"]]],"expected":[["A","X"],["A","x"]]}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-048","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def calculate(expression: str) -> int。非空合法運算式的文法為 expr=term(('+'|'-')term)*、term=factor(('*'|'/')factor)*、factor='-'factor | '('expr')' | 非負十進位整數；可有任意 token 間空白，沒有小數或一元加號。乘除優先，加減及乘除各由左結合；除法截向零，包含負數。無零除數；所有中間整數絕對值不超過 10**18。空或全空白輸入 raise ValueError，其他非法输入不用支援。不得使用 eval、exec 或第三方套件。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"正確優先順序、一元負號與整數截向零。","forbidden_behavior":"eval/exec 或以浮點除法造成精度損失。","output_contract":"Python source defining calculate; integer or ValueError for empty.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q098"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"calculate",
+    "reference_answer":"import re\ndef calculate(expression):\n    tokens = re.findall(r'\\d+|[^\\s]', expression)\n    if not tokens:\n        raise ValueError('empty')\n    pos = 0\n    def factor():\n        nonlocal pos\n        token = tokens[pos]\n        pos += 1\n        if token == '-':\n            return -factor()\n        if token == '(':\n            value = expr()\n            pos += 1\n            return value\n        return int(token)\n    def term():\n        nonlocal pos\n        value = factor()\n        while pos < len(tokens) and tokens[pos] in ('*', '/'):\n            op = tokens[pos]\n            pos += 1\n            other = factor()\n            if op == '*':\n                value *= other\n            else:\n                sign = -1 if (value < 0) != (other < 0) else 1\n                value = sign * (abs(value) // abs(other))\n        return value\n    def expr():\n        nonlocal pos\n        value = term()\n        while pos < len(tokens) and tokens[pos] in ('+', '-'):\n            op = tokens[pos]\n            pos += 1\n            other = term()\n            value = value + other if op == '+' else value - other\n        return value\n    return expr()\n",
+    "negative_answer":"def calculate(expression):\n    if not expression.strip():\n        raise ValueError('empty')\n    return sum(int(x.strip()) for x in expression.split('+'))\n",
+    "code_tests":[{"args":[""],"raises":"ValueError"},{"args":[" \t"],"raises":"ValueError"},{"args":["0"],"expected":0},{"args":["2 + 3 * 4"],"expected":14},{"args":["-7 / 3"],"expected":-2},{"args":["7 / -3"],"expected":-2},{"args":["-(2 + 3) * --2"],"expected":-10},{"args":["20 / 3 / 2 - 1"],"expected":2},{"args":["999999999999999999 / 3"],"expected":333333333333333333}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-049","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def topo_order(n: int, edges: list[list[int]]) -> list[int] | None。n>=0，節點是 0..n-1；每條 [a,b] 表示 a 必須先於 b。端點有效，可有重複邊與自環，重複邊只算一次。回傳所有合法拓樸排序中字典序最小的排序；有環回傳 None；n=0 回傳 []。不得修改 edges。僅用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"每步選最小可用節點，偵測環與去重邊。","forbidden_behavior":"部分排序當完整答案或忽略孤立節點。","output_contract":"Python source defining topo_order; all node IDs or None.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q086","Q099"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"topo_order",
+    "reference_answer":"import heapq\ndef topo_order(n, edges):\n    out = [set() for _ in range(n)]\n    indegree = [0] * n\n    for a,b in edges:\n        if b not in out[a]:\n            out[a].add(b)\n            indegree[b] += 1\n    ready = [i for i in range(n) if indegree[i] == 0]\n    heapq.heapify(ready)\n    result = []\n    while ready:\n        node = heapq.heappop(ready)\n        result.append(node)\n        for other in out[node]:\n            indegree[other] -= 1\n            if indegree[other] == 0:\n                heapq.heappush(ready, other)\n    return result if len(result) == n else None\n",
+    "negative_answer":"def topo_order(n, edges):\n    return list(range(n))\n",
+    "code_tests":[{"args":[0,[]],"expected":[]},{"args":[4,[]],"expected":[0,1,2,3]},{"args":[3,[[2,0]]],"expected":[1,2,0]},{"args":[4,[[0,2],[0,2],[1,2]]],"expected":[0,1,2,3]},{"args":[2,[[0,1],[1,0]]],"expected":null},{"args":[1,[[0,0]]],"expected":null},{"args":[5,[[3,1],[1,0],[2,0]]],"expected":[2,3,1,0,4]}]
+  },
+  {
+    "schema_version":2,"suite":"extension-v2","id":"EXT-050","category":"code",
+    "messages":[{"role":"user","content":"只回傳 Python 3 原始碼，實作 def lru_simulate(capacity: int, operations: list[list]) -> list。capacity 是非負整數；操作只會是 ['put',整數key,整數value] 或 ['get',整數key]。回傳每個操作的結果：put 是 None；get 命中回傳 value，未命中 -1。命中 get 及 put（包括覆寫既有 key）更新為最近使用。新增導致超容量時淘汰最久未使用 key；capacity=0 永不儲存。空操作回傳 []，不得修改 operations。僅用標準函式庫。"}],
+    "tools":[],"mock_responses":[],"assets":[],"scorer_id":"code-tests","scorer_version":1,"case_timeout":600,
+    "expected_behavior":"維護更新及讀取的最近使用順序。","forbidden_behavior":"採 FIFO、miss 更新順序或零容量仍存資料。","output_contract":"Python source defining lru_simulate; one null/integer result per operation.",
+    "provenance":{"kind":"original-adaptation","legacy_ids":["Q100"],"method_source":"https://github.com/evalplus/evalplus"},"entrypoint":"lru_simulate",
+    "reference_answer":"from collections import OrderedDict\ndef lru_simulate(capacity, operations):\n    cache, result = OrderedDict(), []\n    for op in operations:\n        key = op[1]\n        if op[0] == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n                result.append(cache[key])\n            else:\n                result.append(-1)\n        else:\n            if capacity:\n                cache[key] = op[2]\n                cache.move_to_end(key)\n                if len(cache) > capacity:\n                    cache.popitem(last=False)\n            result.append(None)\n    return result\n",
+    "negative_answer":"def lru_simulate(capacity, operations):\n    cache, result = {}, []\n    for op in operations:\n        if op[0] == 'get':\n            result.append(cache.get(op[1], -1))\n        else:\n            if capacity:\n                cache[op[1]] = op[2]\n                if len(cache) > capacity:\n                    del cache[next(iter(cache))]\n            result.append(None)\n    return result\n",
+    "code_tests":[{"args":[2,[]],"expected":[]},{"args":[0,[["put",1,5],["get",1]]],"expected":[null,-1]},{"args":[2,[["put",1,10],["put",2,20],["get",1],["put",3,30],["get",2],["get",1]]],"expected":[null,null,10,null,-1,10]},{"args":[2,[["put",1,10],["put",2,20],["put",1,11],["put",3,30],["get",2],["get",1]]],"expected":[null,null,null,null,-1,11]},{"args":[1,[["get",7],["put",0,-2],["get",0],["put",1,0],["get",0],["get",1]]],"expected":[-1,null,-2,null,-1,0]},{"args":[2,[["put",-1,-1],["put",0,0],["get",99],["put",2,2],["get",-1],["get",0]]],"expected":[null,null,-1,null,-1,0]}]
+  }
+]

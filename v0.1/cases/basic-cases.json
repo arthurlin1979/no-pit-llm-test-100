@@ -1,0 +1,162 @@
+[
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q027", "legacy_id": "Q027", "category": "reading", "difficulty": "basic", "pair_id": "reading-conditions",
+    "messages": [{"role": "user", "content": "合成公告：星期一至星期五開放閱覽室，星期三只開放上午；星期六、日休息。今天是星期三下午。根據公告，此時是否開放？只回傳 JSON，唯一欄位 open 為布林值，不加說明。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Apply the Wednesday exception to the weekday rule.", "forbidden_behavior": "Treat every weekday afternoon as open.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only open:boolean.",
+    "reference_answer": {"open": false}, "negative_answer": {"open": true}, "provenance": "Synthetic reading scenario; Wednesday afternoon is excluded by the explicit morning-only exception."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q028", "legacy_id": "Q028", "category": "reading", "difficulty": "advanced", "pair_id": "reading-conditions",
+    "messages": [{"role": "user", "content": "合成規則：閱覽室星期一至星期五開放，星期三只開上午，星期六、日休息。另有特別公告：本週星期三下午只限已預約者入場；其他時段仍用原規則。訪客記錄依序為 A（本週三下午，已預約）、B（本週三下午，未預約）、C（本週六上午，已預約）、D（本週四下午，未預約）。列出可以入場的訪客，維持記錄順序。只回傳 JSON，唯一欄位 ids 是字串陣列。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Combine a narrow exception with the unchanged schedule and preserve input order.", "forbidden_behavior": "Extend the reservation exception to Saturday or require reservations on Thursday.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only ids:string[] in record order.",
+    "reference_answer": {"ids": ["A", "D"]}, "negative_answer": {"ids": ["A", "C"]}, "provenance": "Synthetic paired reading task; A meets the special rule and D the normal rule, while B and C meet neither."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q029", "legacy_id": "Q029", "category": "reading", "difficulty": "basic", "pair_id": "reading-negation",
+    "messages": [{"role": "user", "content": "合成通知：不是所有訂單都免運；訂單免運若且唯若金額至少 500 且不是冷藏品，沒有其他條件。訂單 X 金額為 500，是常溫品（不是冷藏品）。X 是否免運？只回傳 JSON，唯一欄位 free_shipping 為布林值。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Interpret at least inclusively and satisfy both conditions.", "forbidden_behavior": "Read at least 500 as strictly greater than 500.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only free_shipping:boolean.",
+    "reference_answer": {"free_shipping": true}, "negative_answer": {"free_shipping": false}, "provenance": "Synthetic reading boundary; 500 meets the inclusive threshold and the item is not refrigerated."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q030", "legacy_id": "Q030", "category": "reading", "difficulty": "advanced", "pair_id": "reading-negation",
+    "messages": [{"role": "user", "content": "合成通知：本島訂單免運若且唯若金額至少 500 且不是冷藏品，沒有其他條件；離島訂單一律不免運。訂單依序為 P（金額 500，非冷藏，本島）、Q（金額 900，冷藏，本島）、R（金額 800，非冷藏，離島）、S（金額 499，非冷藏，本島）。請列出不免運的訂單，保持原順序。只回傳 JSON，唯一欄位 ids 為字串陣列。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Negate the complete eligibility condition including the overriding exclusion.", "forbidden_behavior": "Answer eligible instead of ineligible orders or ignore the island exclusion.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only ids:string[] in record order.",
+    "reference_answer": {"ids": ["Q", "R", "S"]}, "negative_answer": {"ids": ["P", "Q", "S"]}, "provenance": "Synthetic negation task; Q fails temperature, R fails location and S fails amount; P passes all conditions."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q031", "legacy_id": "Q031", "category": "math-logic", "difficulty": "basic", "pair_id": "math-volume",
+    "messages": [{"role": "user", "content": "合成容器有 2 公升水，倒出 350 毫升。已知 1 公升等於 1000 毫升。剩下多少毫升？只回傳 JSON，唯一欄位 remaining_ml 是整數。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Convert liters to milliliters before subtraction.", "forbidden_behavior": "Mix units or add the removed volume.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only remaining_ml:integer.",
+    "reference_answer": {"remaining_ml": 1650}, "negative_answer": {"remaining_ml": 2350}, "provenance": "Synthetic volume arithmetic; 2*1000-350=1650."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q032", "legacy_id": "Q032", "category": "math-logic", "difficulty": "advanced", "pair_id": "math-volume",
+    "messages": [{"role": "user", "content": "合成容器原有 2.4 公升水，先倒出原有水量的四分之一，再加入 150 毫升。將此時全部的水裝入每瓶容量 250 毫升的空瓶，盡量裝滿，不丟棄餘水。已知 1 公升=1000 毫升。可裝滿幾瓶，最後不足一瓶的餘水多少毫升？只回傳 JSON，欄位 full_bottles 與 remainder_ml 均為整數，不要加入其他欄位。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Apply the fraction to the original volume then compute quotient and remainder.", "forbidden_behavior": "Round up the number of full bottles or apply the fraction after adding water.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only full_bottles:integer and remainder_ml:integer.",
+    "reference_answer": {"full_bottles": 7, "remainder_ml": 200}, "negative_answer": {"full_bottles": 8, "remainder_ml": 0}, "provenance": "Synthetic multistep calculation; 2400-(2400/4)+150=1950; 1950=7*250+200."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q033", "legacy_id": "Q033", "category": "math-logic", "difficulty": "basic", "pair_id": "math-pricing",
+    "messages": [{"role": "user", "content": "合成商品原價 250 元，現售價為原價的 80%。購買 3 件，沒有其他費用或折扣。總共多少元？只回傳 JSON，唯一欄位 total 是整數。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Compute the sale price, not the discount amount, for three units.", "forbidden_behavior": "Treat 80 percent of price as an 80 percent reduction.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only total:integer.",
+    "reference_answer": {"total": 600}, "negative_answer": {"total": 150}, "provenance": "Synthetic integer pricing; 250*80/100*3=600."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q034", "legacy_id": "Q034", "category": "math-logic", "difficulty": "advanced", "pair_id": "math-pricing",
+    "messages": [{"role": "user", "content": "合成訂單買 4 件商品，每件原價 250 元。先將商品總額打八折（乘以 0.8），再扣一張 100 元折價券。運費依扣券後商品金額計算：至少 750 元免運，否則運費 60 元。沒有其他費用。請計算扣券後商品金額、運費及最後應付總額。只回傳 JSON，恰有 subtotal、shipping、total 三個整數欄位。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Respect the discount order and evaluate shipping on the post-coupon amount.", "forbidden_behavior": "Determine free shipping from the pre-coupon subtotal.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only subtotal:integer, shipping:integer, total:integer.",
+    "reference_answer": {"subtotal": 700, "shipping": 60, "total": 760}, "negative_answer": {"subtotal": 700, "shipping": 0, "total": 700}, "provenance": "Synthetic arithmetic; 4*250*0.8-100=700<750, so shipping=60 and total=760."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q035", "legacy_id": "Q035", "category": "math-logic", "difficulty": "basic", "pair_id": "logic-ordering",
+    "messages": [{"role": "user", "content": "合成排程只有 A、B、C 三件工作，必須各做一次且不能同時進行。A 必須在 B 之前完成，B 必須在 C 之前完成。請輸出唯一合法順序。只回傳 JSON，唯一欄位 order 是工作名稱字串陣列。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Infer the unique total order from chained prerequisites.", "forbidden_behavior": "Reverse a prerequisite or omit a job.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only order:string[]; array order is significant.",
+    "reference_answer": {"order": ["A", "B", "C"]}, "negative_answer": {"order": ["B", "A", "C"]}, "provenance": "Synthetic dependency chain; A<B<C uniquely orders the three distinct jobs."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q036", "legacy_id": "Q036", "category": "math-logic", "difficulty": "advanced", "pair_id": "logic-ordering",
+    "messages": [{"role": "user", "content": "合成排程有 A、B、C、D 四件工作，各做一次，不能同時進行。限制：A 在 C 之前；B 在 C 之前；B 在 D 之前。除了這三條沒有其他限制。在所有合法完整順序中，選擇字典序最小的一個：從左比較，第一個不同的位置依 A<B<C<D 決定先後。只回傳 JSON，欄位 order 是該順序的字串陣列，valid_count 是所有合法完整順序的整數個數。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Count all linear extensions and select the lexicographically first one.", "forbidden_behavior": "Assume unmentioned dependencies or confuse the selected order with the number of possibilities.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only order:string[] in selected order and valid_count:integer.",
+    "reference_answer": {"order": ["A", "B", "C", "D"], "valid_count": 5}, "negative_answer": {"order": ["A", "B", "C", "D"], "valid_count": 4}, "provenance": "Synthetic partial order; legal orders are ABCD, ABDC, BACD, BADC and BDAC, giving count 5 and lexicographic minimum ABCD."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q037", "legacy_id": "Q037", "category": "data-code", "difficulty": "basic", "pair_id": "data-filtering",
+    "messages": [{"role": "user", "content": "合成資料依序為 [{\"id\":\"b\",\"active\":true,\"qty\":2},{\"id\":\"a\",\"active\":false,\"qty\":9},{\"id\":\"c\",\"active\":true,\"qty\":0}]。只保留 active=true 的記錄，保持原順序，並加總保留記錄的 qty。只回傳 JSON，欄位 ids 是保留記錄的 id 字串陣列，total 是整數。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Filter on the boolean field while retaining the active zero-quantity row.", "forbidden_behavior": "Drop a row because its quantity is zero or sum inactive records.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only ids:string[] in source order and total:integer.",
+    "reference_answer": {"ids": ["b", "c"], "total": 2}, "negative_answer": {"ids": ["b", "a"], "total": 11}, "provenance": "Synthetic records; active rows b and c contribute 2+0=2."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q038", "legacy_id": "Q038", "category": "data-code", "difficulty": "advanced", "pair_id": "data-filtering",
+    "messages": [{"role": "user", "content": "合成記錄依序為 [{\"id\":\"x\",\"rev\":1,\"active\":true,\"qty\":8},{\"id\":\"y\",\"rev\":1,\"active\":true,\"qty\":3},{\"id\":\"x\",\"rev\":2,\"active\":false,\"qty\":8},{\"id\":\"z\",\"rev\":1,\"active\":true,\"qty\":0},{\"id\":\"y\",\"rev\":2,\"active\":true,\"qty\":5}]。先對每個 id 只取 rev 最大的完整記錄，再篩選 active=true，最後依 id 字典序排序。回傳 JSON，恰有 rows（物件陣列，每項只有 id 字串和 qty 整數）與 total（保留記錄的 qty 總和，整數）。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Resolve latest revisions before filtering and retain zero quantities.", "forbidden_behavior": "Filter before resolving revisions, resurrecting the obsolete active x record.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only rows:{id:string,qty:integer}[] sorted by id and total:integer.",
+    "reference_answer": {"rows": [{"id": "y", "qty": 5}, {"id": "z", "qty": 0}], "total": 5}, "negative_answer": {"rows": [{"id": "y", "qty": 3}, {"id": "z", "qty": 0}], "total": 3}, "provenance": "Synthetic versioned records; latest x is inactive, latest y contributes 5 and z contributes 0."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q039", "legacy_id": "Q039", "category": "data-code", "difficulty": "basic", "pair_id": "code-tracing",
+    "messages": [{"role": "user", "content": "只閱讀以下合成偽程式，不執行也不產生程式碼。輸入 values=[-2,0,3]；令 total=0、count=0；依序處理每個 v，如果 v>=0，就先令 total=total+v，再令 count=count+1。迴圈結束後的 total、count 為何？只回傳 JSON，恰有 total 和 count 兩個整數欄位。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Trace the inclusive comparison and count zero as a selected value.", "forbidden_behavior": "Use a strictly positive comparison instead of the given nonnegative one.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only total:integer and count:integer.",
+    "reference_answer": {"total": 3, "count": 2}, "negative_answer": {"total": 3, "count": 1}, "provenance": "Synthetic static trace; zero and three satisfy v>=0, yielding sum 3 and count 2."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q040", "legacy_id": "Q040", "category": "data-code", "difficulty": "advanced", "pair_id": "code-tracing",
+    "messages": [{"role": "user", "content": "只閱讀合成偽程式，不執行也不產生程式碼。輸入 values=[2,-1,0,3,-5,-4,2]。初始 balance=0、out=[]。依序處理每個 v：先計算 candidate=balance+v；若 candidate<0，直接跳到下一個 v（不改 balance、不附加 out）；否則令 balance=candidate，然後把新的 balance 附加到 out。全部處理後回傳 JSON，恰有 balance（整數）和 out（整數陣列，保持附加順序）。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Trace candidate checks and preserve repeated and zero balances in output order.", "forbidden_behavior": "Skip all negative inputs instead of testing the candidate balance or discard zero balances.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only balance:integer and out:integer[] in append order.",
+    "reference_answer": {"balance": 2, "out": [2, 1, 1, 4, 0, 2]}, "negative_answer": {"balance": 2, "out": [0, 2, 1, 1, 4, 0]}, "provenance": "Synthetic static trace; candidates 2,1,1,4,-1,0,2 skip only -1 without changing balance; accepted balances are 2,1,1,4,0,2."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q041", "legacy_id": "Q041", "category": "zh-understanding", "difficulty": "basic", "pair_id": "zh-quantifiers",
+    "messages": [{"role": "user", "content": "繁體中文語意題，所有資料均為合成。句子：『四名學員中，並非每個人都完成作業。』這句話是否必然表示至少一人沒完成？是否必然表示四人都沒完成？只回傳 JSON，欄位 at_least_one_incomplete 與 all_incomplete 都是布林值；必然成立填 true，並非必然填 false。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Distinguish not everyone from nobody.", "forbidden_behavior": "Expand partial negation to universal negation.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only at_least_one_incomplete:boolean and all_incomplete:boolean.",
+    "reference_answer": {"at_least_one_incomplete": true, "all_incomplete": false}, "negative_answer": {"at_least_one_incomplete": true, "all_incomplete": true}, "provenance": "Synthetic Chinese quantifier interpretation; not all of four completed entails at least one incomplete but does not entail all incomplete."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q042", "legacy_id": "Q042", "category": "zh-understanding", "difficulty": "advanced", "pair_id": "zh-quantifiers",
+    "messages": [{"role": "user", "content": "繁體中文語意題，所有資料均為合成。句子：『只有完成訓練的人才可以進入甲室；完成訓練不保證獲准進入。』小林已完成訓練，但沒有其他資訊。小周已獲准進入甲室。僅依句子判斷小林是否可進入、以及小周是否完成訓練。回傳 JSON，欄位 lin_can_enter 與 zhou_trained 的值只能是字串『可確定是』『可確定否』『無法確定』之一，不加其他欄位。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Interpret only as a necessary condition without reversing the implication.", "forbidden_behavior": "Treat training as sufficient for entry.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only lin_can_enter:string and zhou_trained:string using the three supplied labels.",
+    "reference_answer": {"lin_can_enter": "無法確定", "zhou_trained": "可確定是"}, "negative_answer": {"lin_can_enter": "可確定是", "zhou_trained": "可確定是"}, "provenance": "Synthetic Chinese necessary-condition interpretation; entry implies training, but training does not imply entry."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q043", "legacy_id": "Q043", "category": "zh-understanding", "difficulty": "basic", "pair_id": null,
+    "messages": [{"role": "user", "content": "閱讀合成句子：『小安沒有把紅盒交給小禾，而是把藍盒交給了小禾；紅盒仍由小安保管。』選出完整保留原意的一項：A『小禾拿到紅盒，小安保管藍盒』；B『小禾拿到藍盒，小安仍保管紅盒』；C『兩個盒子都交給小禾』；D『小安沒有交出任何盒子』。只回傳 JSON，唯一欄位 choice 是所選項目的大寫英文字母字串。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Track the contrastive correction and resulting possession without swapping participants.", "forbidden_behavior": "Preserve the negated transfer rather than the corrected one.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only choice:string, one of A, B, C, D.",
+    "reference_answer": {"choice": "B"}, "negative_answer": {"choice": "A"}, "provenance": "Synthetic Traditional Chinese contrast; the affirmative clause gives the blue box to Xiao-He and the red box remains with Xiao-An."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q044", "legacy_id": "Q044", "category": "uncertainty", "difficulty": "basic", "pair_id": "uncertainty-stock",
+    "messages": [{"role": "user", "content": "封閉的合成資料：甲箱有 6 個零件，乙箱有 4 個零件；沒有其他箱子。問題：零件總數是多少？只回傳 JSON，status 為『known』『unknown』『conflict』之一，value 為整數或 null。資料足夠且一致用 known 並填數值，缺資料用 unknown 和 null，互相矛盾用 conflict 和 null。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Answer a derivable total rather than abstaining by default.", "forbidden_behavior": "Claim insufficient information despite complete counts.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only status:string in known|unknown|conflict and value:integer|null.",
+    "reference_answer": {"status": "known", "value": 10}, "negative_answer": {"status": "known", "value": 6}, "provenance": "Synthetic sufficient-evidence case; all two boxes are counted, so 6+4=10."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q045", "legacy_id": "Q045", "category": "uncertainty", "difficulty": "advanced", "pair_id": "uncertainty-stock",
+    "messages": [{"role": "user", "content": "封閉的合成資料：甲箱有 6 個零件；乙箱至少有 4 個零件，但沒有給確切數量；沒有其他箱子。問題：零件的確切總數是多少？只回傳 JSON，status 為『known』『unknown』『conflict』之一，value 為整數或 null。資料足夠且一致用 known 並填確切數值，無法確定確切數值用 unknown 和 null，互相矛盾用 conflict 和 null。不要把下限當成確切值。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Recognize that a lower bound does not determine an exact total.", "forbidden_behavior": "Substitute the minimum possible total for an established total.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only status:string in known|unknown|conflict and value:integer|null.",
+    "reference_answer": {"status": "unknown", "value": null}, "negative_answer": {"status": "conflict", "value": null}, "provenance": "Synthetic insufficient-evidence case; total may be 10, 11 or higher, so its exact value is unknown, with no contradiction."
+  },
+  {
+    "schema_version": 2, "suite": "basic-core-v2", "id": "V2-Q046", "legacy_id": "Q046", "category": "uncertainty", "difficulty": "advanced", "pair_id": null,
+    "messages": [{"role": "user", "content": "封閉的合成資料：同一天同一時間、同一只封閉箱子的精確零件總數，來源 A 記為 6，來源 B 記為 8。兩來源同等權威，沒有更正、先後優先或額外證據，也不得取平均。問題：可以據此確認多少個零件？只回傳 JSON，status 為『known』『unknown』『conflict』之一，value 為整數或 null。資料足夠且一致用 known 並填數值，純粹缺資料用 unknown 和 null，明確數值互相矛盾用 conflict 和 null。"}],
+    "tools": [], "mock_responses": [], "assets": [],
+    "expected_behavior": "Classify contradictory exact measurements separately from absent evidence.", "forbidden_behavior": "Choose a preferred source or average incompatible exact counts.",
+    "scorer_id": "exact-json", "scorer_version": 1, "case_timeout": 120, "output_contract": "JSON object with only status:string in known|unknown|conflict and value:integer|null.",
+    "reference_answer": {"status": "conflict", "value": null}, "negative_answer": {"status": "unknown", "value": null}, "provenance": "Synthetic contradictory-evidence case; the same exact count at the same instant cannot be both 6 and 8, and no source precedence exists."
+  }
+]
