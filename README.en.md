@@ -48,7 +48,11 @@ node runner/run.mjs --base http://127.0.0.1:8080 --model your-model --out out.js
 | Version | Score | Note |
 |---|---|---|
 | First run (old 95-content paper) | 61/100 rows | ability 49/84 + code 7/11 + speed 5/5; historical only |
-| Current paper (2026-12-06 21:38, 5060-qwen4) | **68/100 rows** | ability 55/84 + code 8/11 + speed 5/5 |
+| Current paper, naked (2026-12-06 22:12, no contract) | **61/100 rows** | ability 51/84 + code 8/11 + speed 2/5 |
+| Current paper (2026-12-06 21:38, v1.2 contract) | **68/100 rows** | ability 55/84 + code 8/11 + speed 5/5 |
+| With vs without | **+7** | ability +4, speed +3, code 0 |
+
+> The +7 has 17 items flipped to pass and 10 to fail (temp 1.0 noise); speed 2/5 -> 5/5 is a direct format effect, and gains concentrate in JSON-output items. The cleanest comparison is Ability 89's 66 -> 87 (+21), where 19 items died purely on fences.
 
 After the first run, 2 design bugs and 7 mock/prompt bugs were fixed, so the old score is not the current paper's score. Use the newest file in `results/`.
 

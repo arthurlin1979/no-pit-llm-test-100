@@ -15,6 +15,15 @@
   - 語意／格式 17：HIMG-009、HOPS-004、R6I-01、LOG-003、HMATH-010、R2L-05、R3T-04、HDF-017、HFMT-011、IMG-006、R5L-01、R3F-04、R9T-02、R9I-01、R2C-01、R2C-02、R9C-02。
 - 備註：本輪 ability 列只記 completion tokens，prompt tokens 未捕捉；新版 runner 已補齊。
 
+## 2026-12-06 22:12 — 5060-qwen4（同卷裸考，無合約，pass@1）
+
+- 環境：同上一輪，但 encoder 還原成無合約（git HEAD），重啟後跑同一份 100 題。
+- 分數：**61/100 rows**（ability 51/84＋code 8/11＋speed 2/5）。
+- 耗時：266.1 秒；completion 13,251 tokens；平均 49.8 tok/s。
+- 對照：有合約 68/100 → 裸考 61/100，差 **+7**；17 題翻紅、10 題翻黑。
+- 直接效果：speed 2/5→5/5（無合約時 JSON 被包或加前言，needle 比對失敗）。
+- 備註：跑完已把 v1.2 貼回 5060 並重啟，伺服器未留在裸考狀態。
+
 ## 歷史：2026-12-06 首跑（舊 95 內容卷）
 
 - 分數：61/100 rows（ability 49/84＋code 7/11＋speed 5/5）。
