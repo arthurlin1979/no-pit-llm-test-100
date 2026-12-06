@@ -22,10 +22,5 @@ node runner/run.mjs --base http://127.0.0.1:8080 --model 你的模型 --out resu
 
 ## 分數
 
-本卷不再重跑。舊數據在 Obsidian vault 已有完整存檔：
-
-- `AIout/Benchmarks/LLM-114/`：歷代 114 卷跑分（含各機各模型）。
-- `OpenClaw/Reports/2026-12-01-5060-basalt-89-ability-final.md`：同一張 5060 卡、同級 89 卷——裸考 59/89 → 加合約 87/89（+28 裡有 19 題純圍欄分）。
-- `OpenClaw/Reports/` 內 2026-12-01 系列：併發、調參與 ctx 對齊的完整紀錄。
-
-要拿舊卷重跑時，用本目錄自帶的 `runner/`＋`harness/` 即可（`BENCH_API_KEY` 自備），跑完把 JSON 放 `results/`。
+- **v0.1 經典卷實跑**（2026-12-06 23:35，同 5060-qwen4＋v1.2，pass@1）：**98/105 rows**（ability 85/89＋code 9/11＋speed 4/5），見 `results/run-20261206-v01-classic.json`。
+- 舊數據另可參考 Obsidian：`AIout/Benchmarks/LLM-114/` 歷代跑分、`OpenClaw/Reports/2026-12-01-5060-basalt-89-ability-final.md`（同卡 89 卷裸考 59→加合約 87）。
