@@ -25,6 +25,8 @@
 - 跨引擎實測：[`reports/2026-12-07-strata-uncensored-5060.md`](./reports/2026-12-07-strata-uncensored-5060.md)（Strata uncensored 57/100 vs basalt 68/100）
 - 速度與 Loop 支援：[`reports/2026-12-07-strata-qwen4-loop-and-speed.md`](./reports/2026-12-07-strata-qwen4-loop-and-speed.md)（prefill 2.8–3.2K、decode ~125 tok/s）
 - Loop A/B：[`reports/2026-12-07-strata-loop-ab.md`](./reports/2026-12-07-strata-loop-ab.md)（v0.1 62→62、v1.2 57→59；速度 −33%）
+- 官方包 8 場矩陣：[`reports/2026-12-07-official-compact-8group.md`](./reports/2026-12-07-official-compact-8group.md)（模型＝官方 Compact.strata／引擎＝Strata／內容＝現行困難卷＋v0.1 基礎卷／狀況＝原始・Loop・v1.3・v1.3+Loop：v1.3 +14／+17，Loop 四組零差異，圖形 invalid）
+- 破解版最佳配置：[`reports/2026-12-07-uncensored-best-config-speed.md`](./reports/2026-12-07-uncensored-best-config-speed.md)（模型＝Jimesarrice uncensored／引擎＝Strata／狀況＝原始・Loop・v1.3：79／95，Loop +38～47% 耗時零實益，v1.3 速度同檔）
 - 題庫目錄：`cases/`；圖：`images/`；runner：`runner/run.mjs`；判分：`harness/`。
 - **版本**：[`v0.1/`](./v0.1/) 是修正前的舊卷快照（95 內容、含已知 bug）；根目錄是現行版。
 

@@ -25,6 +25,8 @@ It measures **reliability**: whether a model at temp 1.0 can finish multi-step t
 - Cross-engine run: [`reports/2026-12-07-strata-uncensored-5060.md`](./reports/2026-12-07-strata-uncensored-5060.md) (Strata uncensored 57/100 vs basalt 68/100)
 - Speed and Loop support: [`reports/2026-12-07-strata-qwen4-loop-and-speed.md`](./reports/2026-12-07-strata-qwen4-loop-and-speed.md) (prefill 2.8-3.2K, decode ~125 tok/s)
 - Loop A/B: [`reports/2026-12-07-strata-loop-ab.md`](./reports/2026-12-07-strata-loop-ab.md) (v0.1 62->62, v1.2 57->59; speed -33%)
+- Official 8-group matrix: [`reports/2026-12-07-official-compact-8group.md`](./reports/2026-12-07-official-compact-8group.md) (model = official Compact.strata / engine = Strata / papers = current strict + v0.1 basic / conditions = raw, Loop, v1.3, v1.3+Loop: v1.3 +14/+17, Loop zero effect in all 4, vision invalid)
+- Uncensored best config: [`reports/2026-12-07-uncensored-best-config-speed.md`](./reports/2026-12-07-uncensored-best-config-speed.md) (model = Jimesarrice uncensored / engine = Strata / conditions = raw, Loop, v1.3: 79/95, Loop +38-47% wall time for nothing, v1.3 same speed band)
 - Layout: `cases/`, `images/`, `runner/run.mjs`, `harness/`.
 - **Versions**: [`v0.1/`](./v0.1/) is the pre-fix snapshot (95 content, with known bugs); the root is the current paper.
 
