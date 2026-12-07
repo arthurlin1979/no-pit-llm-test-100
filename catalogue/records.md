@@ -43,3 +43,11 @@
 - 單次 FAIL 不等於能力不足；temp 1.0 會飄，官方口徑 pass@3。
 - code 題失敗先看是不是包了 Markdown 圍欄（extractCode fallback 已處理）。
 - 工具題失敗先看 mock 位置與題面順序是否一致（見 PITFALLS LLM100-001～005）。
+
+## 2026-12-07 — Strata uncensored（跨引擎對照，非本 repo 常駐模型）
+
+- 受測 `qwen4-35b-a3b-uncensored-ad-iq4_xs`（Jimesarrice IQ4_XS），Strata 0.2.28／engine 0.1.75.1，5060 Ti 16G，ctx 524288。
+- v0.1 經典卷：**62/105**（ability 52/89＋code 6/11＋speed 4/5）；LLM-Test-100：**57/100**（45/84＋8/11＋4/5）。
+- 43 個 FAIL 中 22 個為 `turn-limit`（一輪多個 tool call，實測 HTOL-014 吐 lookup_user＋get_stock）。
+- 判分器修正：Docker 映像 `node:24.18.0-bookworm` 補回；`__future__` 加入 import 白名單（僅增不減）。
+- 完整報告：`reports/2026-12-07-strata-uncensored-5060.md`。

@@ -22,6 +22,7 @@ It measures **reliability**: whether a model at temp 1.0 can finish multi-step t
 | **total** | **100 rows** | |
 
 - 39 tool items, 6 vision items, the rest pure reasoning/text.
+- Cross-engine run: [`reports/2026-12-07-strata-uncensored-5060.md`](./reports/2026-12-07-strata-uncensored-5060.md) (Strata uncensored 57/100 vs basalt 68/100)
 - Layout: `cases/`, `images/`, `runner/run.mjs`, `harness/`.
 - **Versions**: [`v0.1/`](./v0.1/) is the pre-fix snapshot (95 content, with known bugs); the root is the current paper.
 
