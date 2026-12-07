@@ -70,3 +70,18 @@
 
 結果檔：`results/run-20261207-v12-strata-unc{,-loop}.json`、`v0.1/results/run-20261207-v01-strata-unc{,-loop}.json`
 報告：`reports/2026-12-07-strata-loop-ab.md`
+
+## 2026-12-07 — 破解版（uncensored）在 Strata 的三組觀察
+
+三組設定 × 兩份卷，全部同一顆 `qwen4-35b-a3b-uncensored-ad-iq4_xs`：
+
+| 設定 | v0.1（105） | v1.2（100） |
+|---|---|---|
+| ① 原始（無合約、Loop 關） | 62（ability 52/89） | 57（ability 45/84） |
+| ② 開 Loop | 62（52/89） | 59（47/84） |
+| ③ v1.3 模板（Loop 關） | **95（85/89）** | **79（66/84）** |
+
+- v1.3 翻紅／翻黑：基本版 36／3、困難版 24／2。
+- 失敗結構：基本版語意錯 39→7；困難版 turn-limit 22→1。
+- Loop：分數不動、prefill −34%、decode −33%、耗時 +38~47% → 對 abliterated 重打包無效。
+- 報告：`reports/2026-12-07-uncensored-strata-observation.md`
