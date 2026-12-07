@@ -24,6 +24,7 @@
 - 工具題 39、視覺題 6，其餘為純推理／文字。
 - 跨引擎實測：[`reports/2026-12-07-strata-uncensored-5060.md`](./reports/2026-12-07-strata-uncensored-5060.md)（Strata uncensored 57/100 vs basalt 68/100）
 - 速度與 Loop 支援：[`reports/2026-12-07-strata-qwen4-loop-and-speed.md`](./reports/2026-12-07-strata-qwen4-loop-and-speed.md)（prefill 2.8–3.2K、decode ~125 tok/s）
+- Loop A/B：[`reports/2026-12-07-strata-loop-ab.md`](./reports/2026-12-07-strata-loop-ab.md)（v0.1 62→62、v1.2 57→59；速度 −33%）
 - 題庫目錄：`cases/`；圖：`images/`；runner：`runner/run.mjs`；判分：`harness/`。
 - **版本**：[`v0.1/`](./v0.1/) 是修正前的舊卷快照（95 內容、含已知 bug）；根目錄是現行版。
 

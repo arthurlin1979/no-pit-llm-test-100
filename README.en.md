@@ -24,6 +24,7 @@ It measures **reliability**: whether a model at temp 1.0 can finish multi-step t
 - 39 tool items, 6 vision items, the rest pure reasoning/text.
 - Cross-engine run: [`reports/2026-12-07-strata-uncensored-5060.md`](./reports/2026-12-07-strata-uncensored-5060.md) (Strata uncensored 57/100 vs basalt 68/100)
 - Speed and Loop support: [`reports/2026-12-07-strata-qwen4-loop-and-speed.md`](./reports/2026-12-07-strata-qwen4-loop-and-speed.md) (prefill 2.8-3.2K, decode ~125 tok/s)
+- Loop A/B: [`reports/2026-12-07-strata-loop-ab.md`](./reports/2026-12-07-strata-loop-ab.md) (v0.1 62->62, v1.2 57->59; speed -33%)
 - Layout: `cases/`, `images/`, `runner/run.mjs`, `harness/`.
 - **Versions**: [`v0.1/`](./v0.1/) is the pre-fix snapshot (95 content, with known bugs); the root is the current paper.
 
