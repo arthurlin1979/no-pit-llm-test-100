@@ -51,3 +51,22 @@
 - 43 個 FAIL 中 22 個為 `turn-limit`（一輪多個 tool call，實測 HTOL-014 吐 lookup_user＋get_stock）。
 - 判分器修正：Docker 映像 `node:24.18.0-bookworm` 補回；`__future__` 加入 import 白名單（僅增不減）。
 - 完整報告：`reports/2026-12-07-strata-uncensored-5060.md`。
+
+## 2026-12-07 — Strata Loop 開／關 A/B（四場）
+
+同一顆 uncensored（Jimesarrice IQ4_XS）、同參數，只差 `--loop-adapter Qwen4-35B-A3B-Loop.safetensors --loop-passes 2 --loop-coda universal`。
+
+| 卷 | Loop 關 | Loop 開 | 差異 |
+|---|---|---|---|
+| v0.1 經典（89＋11＋5） | 62/105（52/89＋6/11＋4/5） | 62/105（52/89＋6/11＋4/5） | 0 |
+| v1.2（95＋5） | 57/100（45/84＋8/11＋4/5） | 59/100（47/84＋7/11＋5/5） | +2（翻紅 9／翻黑 7＝噪聲） |
+
+速度：
+- prefill 3.17–3.21K → 1.93–2.21K t/s（−34%）
+- decode 125.0–126.1 → 83.4–87.2 tok/s（−33%）
+- 整場耗時 +38%（v0.1）／+47%（v1.2）
+
+結論：Loop 在這顆 abliterated 重打包上純虧（速度 1/3、分數不動）。adapter 對官方模型訓練，34 個投影已被 Heretic 改動，配對不上。建議保持關；要驗 Loop 真價值需官方包。
+
+結果檔：`results/run-20261207-v12-strata-unc{,-loop}.json`、`v0.1/results/run-20261207-v01-strata-unc{,-loop}.json`
+報告：`reports/2026-12-07-strata-loop-ab.md`
