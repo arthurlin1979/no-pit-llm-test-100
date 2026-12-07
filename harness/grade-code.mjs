@@ -18,7 +18,7 @@ def encode(value):
     if isinstance(value, (list, tuple)): return [encode(x) for x in value]
     if isinstance(value, dict): return {k:encode(v) for k,v in value.items()}
     return value
-allowed = {'collections', 'heapq', 'bisect', 'math', 're', 'itertools', 'functools', 'typing'}
+allowed = {'collections', 'heapq', 'bisect', 'math', 're', 'itertools', 'functools', 'typing', '__future__'}
 tree = ast.parse(p['code'])
 for node in ast.walk(tree):
     if isinstance(node, ast.Import) and any(x.name not in allowed for x in node.names):
