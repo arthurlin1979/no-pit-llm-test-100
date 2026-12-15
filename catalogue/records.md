@@ -85,3 +85,12 @@
 - 失敗結構：基本版語意錯 39→7；困難版 turn-limit 22→1。
 - Loop：分數不動、prefill −34%、decode −33%、耗時 +38~47% → 對 abliterated 重打包無效。
 - 報告：`reports/2026-12-07-uncensored-strata-observation.md`
+
+## 2026-12-15 — UD-Q5_K_XL（5090 .26，pass@1）
+
+- 環境：Strata 0.2.30／engine 0.1.73，ctx 524288＋MTP＋trio；temp 1.0、top_p 0.95、top_k 20、seed 42；v9＝strict-v9＋三旗。
+- v0.1：裸奔 76（62/89＋9/11＋5/5）→ ＋v9 **103**（88/89＋10/11＋5/5）。殘留 2：EXT-036（語義／格式）、EXT-048（code）。
+- v1.2：裸奔 65（52/84＋8/11＋5/5）→ ＋v9 **87**（73/84＋9/11＋5/5）。殘留 13：語義／格式 8、bad-args 1（R2T-04）、unexpected-tool 2（R4T-05、TOL-012）、code 2（R2C-01、R9C-02）。
+- 對照（12/11，UD-Q4_K_XL）：裸奔 74／64 → ＋v9 101／88。同模板對打 v0.1 ＋2、v1.2 −1，噪聲範圍；模板提升跨精度一致。
+- 速度：同卡 5094 v1.2＋v9，192K ms 31,422（Q5）vs 45,468（Q4）；decode 中位 26 vs 23 tok/s。SPD 有 cache 水份，見報告。
+- 報告：`reports/2026-12-15-q5-vs-q4-100test.md`。
