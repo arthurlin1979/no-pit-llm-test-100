@@ -30,6 +30,8 @@
 - 題庫目錄：`cases/`；圖：`images/`；runner：`runner/run.mjs`；判分：`harness/`。
 - **版本**：[`v0.1/`](./v0.1/) 是修正前的舊卷快照（95 內容、含已知 bug）；[`v1.3/`](./v1.3/) 是 2026-12-16 修正版（修 5 題，見 [v1.3/README.md](./v1.3/README.md)）；根目錄（v1.2）保留為上一版。
 
+- 最新（2026-12-16）：DeepSeek 1214 oQ2.5h 雙卷 — [基線報告](./reports/2026-12-16-ds1214-100test-baseline.md)（v1.2 66／v0.1 99）與 [v1.7 合約後](./reports/2026-12-16-ds1214-v17-100test.md)（v1.2 87／v0.1 103）；raw 在 `results/run-20261216-ds1214-*.json`；v1.8＋v1.3 收尾見 [報告](./reports/2026-12-16-ds1214-v18-bench-v13.md)。
+
 ## 先從這裡讀
 
 - [QUICKSTART.md](./QUICKSTART.md)：怎麼跑一次

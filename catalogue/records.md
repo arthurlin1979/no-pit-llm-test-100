@@ -95,6 +95,16 @@
 - 速度：同卡 5094 v1.2＋v9，192K ms 31,422（Q5）vs 45,468（Q4）；decode 中位 26 vs 23 tok/s。SPD 有 cache 水份，見報告。
 - 報告：`reports/2026-12-15-q5-vs-q4-100test.md`。
 
+## 2026-12-16 — DeepSeek 1214 oQ2.5h（Mac Studio 512G／oMLX 0.8.6rc2）雙卷實測
+
+- 環境：DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp（422G；KV4／MTP depth 8／512K／engram SSD offload），temp 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low。
+- 裸奔（無合約）：v1.2 困難版 66/100（ability 53/84＋code 8/11＋speed 5/5；turn-limit 18）；v0.1 簡單版 99/105（ability 84/89＋code 10/11＋speed 5/5）。
+- 加 no-pit-deepseek v1.7 合約後：v1.2 **87/100**（ability 74/84＋code 8/11＋speed 5/5；turn-limit 18→0）；v0.1 **103/105**（ability 88/89＋code 10/11＋speed 5/5）。
+- 殘留：v1.2 語義 10、工具 2（TOL-012、HTOL-010）、grader 候選失敗 1（R2C-02）；其中含題目／grader 瑕疵（見 v1.3 修正）。
+- 結果檔：`results/run-20261216-ds1214-v12.json`、`run-20261216-ds1214-v01.json`（裸奔）；`run-20261216-ds1214-v17-v12.json`、`run-20261216-ds1214-v17-v01.json`（v1.7 後）。
+- 報告：`reports/2026-12-16-ds1214-100test-baseline.md`、`reports/2026-12-16-ds1214-v17-100test.md`。
+- 後續：v1.8 補 7 條規則、v1.3 題庫修正 5 題見 `reports/2026-12-16-ds1214-v18-bench-v13.md`。
+
 ## 2026-12-16 — v1.3 題庫修正（5 題瑕疵）
 
 - 範圍：v1.2（100 題）5 題；其餘 95 題原樣。新目錄 `v1.3/`（自包含 cases/harness/images/runner）。
