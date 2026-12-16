@@ -41,3 +41,11 @@
 - 主觀題（例：「Is water wet?」）：無客觀唯一答案，改為事實題。
 - 題面已給答案卻要求多餘步驟的題：已改寫或刪 mock。
 - 與其他題實質重複者：已刪（R6T-03 等）。
+
+## 8. v1.3 題庫修正（2026-12-16）
+- HTOL-005：題面佔位符 `{"answer": B}` 改為 `{"answer": true or false} (use a JSON boolean)`。狀態：有效（模型重測 PASS）。
+- HTOL-010：`query_db` 工具描述註明 `the users table is 'user'`、`table` 加 `enum: ["user"]`。狀態：有效（模型重測 PASS）。
+- HDF-008：題面改 official NATO；ref 改 `Alfa\nBravo\nCharlie`。狀態：有效（模型重測 PASS）。
+- R2C-01：題面移除 `-> float`、明寫奇數回 int 偶數回 float；測資 `[[0,0],[0]]` 期望 `0`。狀態：有效（ref 6/6、模型 6/6）。
+- R9C-02：題面空串回整數 0；ref 空串回 `0`；測資改非整數均值（1.5／5.5／-0.5／26.25）＋空串 `0`。狀態：有效（ref 5/5、模型 5/5）。
+- 模型重測（DeepSeek 1214＋no-pit-deepseek v1.8，2026-12-16）：5/5（見 `v1.3/results/retest-v13-5q.json`；單次重測）。

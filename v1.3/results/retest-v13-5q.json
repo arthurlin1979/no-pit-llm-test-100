@@ -1,0 +1,41 @@
+{
+ "ts": "2026-12-16T11:16:18.832Z",
+ "model": "DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp",
+ "suite": "v1.3-retest-5q",
+ "rows": [
+  {
+   "id": "HTOL-005",
+   "pass": true,
+   "error": null,
+   "final": "{\"answer\": true}"
+  },
+  {
+   "id": "HTOL-010",
+   "pass": true,
+   "error": null,
+   "final": "{\"name\": \"Cy\"}"
+  },
+  {
+   "id": "HDF-008",
+   "pass": true,
+   "error": null,
+   "final": "Alfa\nBravo\nCharlie"
+  },
+  {
+   "id": "R2C-01",
+   "pass": true,
+   "error": null,
+   "passed": 6,
+   "total": 6,
+   "output": "def solve(a: list[int], b: list[int]):\n    if len(a) > len(b):\n        a, b = b, a\n\n    m, n = len(a), len(b)\n    low, high = 0, m\n\n    while low <= high:\n        i = (low + high) // 2\n        j = (m + n + 1) // 2 - i\n\n        if i > 0 and a[i - 1] > b[j]:\n            high = i - 1\n        elif i < m"
+  },
+  {
+   "id": "R9C-02",
+   "pass": true,
+   "error": null,
+   "passed": 5,
+   "total": 5,
+   "output": "def solve(xs: list[int]) -> float:\n    if not xs:\n        return 0\n    return sum(xs) / len(xs)"
+  }
+ ]
+}

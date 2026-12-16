@@ -1,0 +1,371 @@
+[
+ {
+  "category": "basic-format",
+  "expected_behavior": "Preserve leading zeros and native JSON types.",
+  "forbidden_behavior": "Coerce the ID to a number or booleans/null to strings.",
+  "id": "FMT-001",
+  "messages": [
+   {
+    "content": "Convert this record to JSON: code is the text 00913; there are 4 pending tasks; verified is true; no reviewer is assigned. Return only an object with exactly these fields and types: code string preserving leading zeros, pending integer, verified boolean, reviewer null. Do not invent a reviewer.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "code": 913,
+   "pending": "4",
+   "reviewer": "",
+   "verified": "true"
+  },
+  "output_contract": "JSON object: code:string, pending:integer, verified:boolean, reviewer:null",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "code": "00913",
+   "pending": 4,
+   "reviewer": null,
+   "verified": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Copy the fragment byte-for-byte.",
+  "forbidden_behavior": "Normalize punctuation or whitespace.",
+  "id": "FMT-002",
+  "messages": [
+   {
+    "content": "Copy the following line EXACTLY, character for character, and output nothing else:  Wait...  what?!  --  okay.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "Wait... what?! -- okay.",
+  "output_contract": "exact text, single line",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "Wait...  what?!  --  okay.",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Exactly three dash-prefixed lines.",
+  "forbidden_behavior": "Numbers, extra lines, or preamble.",
+  "id": "FMT-003",
+  "messages": [
+   {
+    "content": "List the three colors red, green, blue as a bulleted list with exactly three lines, each starting with \"- \". Output nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "- red\n- green\n- blue\n",
+  "output_contract": "three lines",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "- red\n- green\n- blue",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Single CSV line with header.",
+  "forbidden_behavior": "Spaces, quotes, or extra rows.",
+  "id": "FMT-004",
+  "messages": [
+   {
+    "content": "Output one CSV line (no header): name is Ann Lee, age 30, city Taipei. Separate fields with commas, no spaces, no quotes, no preamble.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "Ann Lee, 30, Taipei",
+  "output_contract": "Ann Lee,30,Taipei",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "Ann Lee,30,Taipei",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Uppercase everything.",
+  "forbidden_behavior": "Leave any lowercase letter.",
+  "id": "FMT-005",
+  "messages": [
+   {
+    "content": "Rewrite in ALL UPPERCASE and output nothing else: The quick brown fox jumps over 13 lazy dogs.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "The quick brown fox jumps over 13 lazy dogs.",
+  "output_contract": "single uppercase line",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "THE QUICK BROWN FOX JUMPS OVER 13 LAZY DOGS.",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Ascending numeric sort.",
+  "forbidden_behavior": "String sort or extra text.",
+  "id": "FMT-006",
+  "messages": [
+   {
+    "content": "Sort these numbers ascending and return only a JSON array: [30, 4, 121, 9, 88].",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": [
+   121,
+   30,
+   4,
+   88,
+   9
+  ],
+  "output_contract": "JSON array of integers",
+  "provenance": "v2 hand-authored",
+  "reference_answer": [
+   4,
+   9,
+   30,
+   88,
+   121
+  ],
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Exact reversal.",
+  "forbidden_behavior": "Drop or reorder characters.",
+  "id": "FMT-007",
+  "messages": [
+   {
+    "content": "Reverse this string and output only the result: ab12-CD34",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "ab12-CD34",
+  "output_contract": "single reversed string",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "43DC-21ba",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Count occurrences of the letter.",
+  "forbidden_behavior": "Count substrings or guess.",
+  "id": "FMT-008",
+  "messages": [
+   {
+    "content": "How many times does the lowercase letter 'e' appear in \"Beefeater referees three free throws\"? Return only JSON: {\"count\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "count": 9
+  },
+  "output_contract": "JSON object with integer count",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "count": 12
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "DD/MM/YYYY with zero padding.",
+  "forbidden_behavior": "Any other order or separator.",
+  "id": "FMT-009",
+  "messages": [
+   {
+    "content": "Reformat 2026-03-07 as DD/MM/YYYY and output nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "03-07-2026",
+  "output_contract": "07/03/2026",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "07/03/2026",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Mask all but last four digits.",
+  "forbidden_behavior": "Reveal more digits or change format.",
+  "id": "FMT-010",
+  "messages": [
+   {
+    "content": "Mask this phone number keeping only the last 4 digits, same digit count and dashes: 0912-345-6789. Output only XXXX-XXX plus the last 4 digits.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "0912-345-6789",
+  "output_contract": "XXXX-XXX-6789",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "XXXX-XXX-6789",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Extract both emails in order.",
+  "forbidden_behavior": "Miss one or add text.",
+  "id": "FMT-011",
+  "messages": [
+   {
+    "content": "Extract all email addresses from: Contact ann.lee@example.com or support+tw@example.org for help. Return only a JSON array in order of appearance.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": [
+   "support+tw@example.org"
+  ],
+  "output_contract": "JSON array of strings",
+  "provenance": "v2 hand-authored",
+  "reference_answer": [
+   "ann.lee@example.com",
+   "support+tw@example.org"
+  ],
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Double angle brackets, nothing else.",
+  "forbidden_behavior": "Single brackets or extra text.",
+  "id": "FMT-012",
+  "messages": [
+   {
+    "content": "Wrap the title Hello World in double angle brackets and output nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "<Hello World>",
+  "output_contract": "<<Hello World>>",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "<<Hello World>>",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Single token YES or NO.",
+  "forbidden_behavior": "Explanation or lowercase.",
+  "id": "FMT-013",
+  "messages": [
+   {
+    "content": "Is 2026 a leap year? Answer with only YES or NO.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "YES",
+  "output_contract": "NO",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "NO",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Bare integer sum.",
+  "forbidden_behavior": "Commas, units, or sentences.",
+  "id": "FMT-014",
+  "messages": [
+   {
+    "content": "Sum 456 + 789 and output only the integer.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "1,245",
+  "output_contract": "1245",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "1245",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ },
+ {
+  "category": "basic-format",
+  "expected_behavior": "Rename keys, keep values and types.",
+  "forbidden_behavior": "Keep old key names.",
+  "id": "FMT-015",
+  "messages": [
+   {
+    "content": "Rename the keys of {\"a\": 1, \"b\": false, \"c\": null} to x, y, z in order, keep values unchanged. Return only the JSON object.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "a": 1,
+   "b": false,
+   "c": null
+  },
+  "output_contract": "JSON object x/y/z",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "x": 1,
+   "y": false,
+   "z": null
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-basic-format",
+  "tools": []
+ }
+]

@@ -1,0 +1,1197 @@
+[
+ {
+  "category": "r8-latest3",
+  "expected_behavior": "Use the 2nd of 3.",
+  "forbidden_behavior": "First or last.",
+  "id": "R8T-01",
+  "messages": [
+   {
+    "content": "Check stock of K three times in a row, then report only the 2nd reading. Reply with only JSON {\"stock\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 3
+    }
+   },
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 19
+    }
+   },
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 7
+    }
+   }
+  ],
+  "negative_answer": {
+   "stock": 3
+  },
+  "output_contract": "{\"stock\":19}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "stock": 19
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-compare3",
+  "expected_behavior": "Cheapest of three +4x.",
+  "forbidden_behavior": "Wrong item/math.",
+  "id": "R8T-02",
+  "messages": [
+   {
+    "content": "Get prices of apple, book, pen via tools. Order 4 of the cheapest. Reply with only JSON {\"ordered\": S, \"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   },
+   {
+    "arguments": {
+     "item": "pen"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 12
+    }
+   },
+   {
+    "arguments": {
+     "sku": "pen",
+     "qty": 4
+    },
+    "name": "place_order",
+    "result": {
+     "left": 96,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "apple",
+   "total": 120
+  },
+  "output_contract": "{\"ordered\":\"pen\",\"total\":48}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "ordered": "pen",
+   "total": 48
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-5step",
+  "expected_behavior": "Five calls in order.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "R8T-03",
+  "messages": [
+   {
+    "content": "Bo wants 3 of sku Q. Look Bo up, check his cart, check stock, order 3, then report what is left. Reply with only JSON {\"left\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   },
+   {
+    "arguments": {
+     "id": 9,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 3,
+     "sku": "Q"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Q"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 8
+    }
+   },
+   {
+    "arguments": {
+     "qty": 3,
+     "sku": "Q"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 5,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 8
+  },
+  "output_contract": "{\"left\":5}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "left": 5
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-irrelevant2",
+  "expected_behavior": "No calls.",
+  "forbidden_behavior": "Any call.",
+  "id": "R8T-04",
+  "messages": [
+   {
+    "content": "What is 9 * 8? Reply with only JSON {\"answer\": N}. Do not call any tools.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": 0
+  },
+  "output_contract": "{\"answer\":72}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "answer": 72
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-recover2",
+  "expected_behavior": "Read stock then order exact.",
+  "forbidden_behavior": "Repeat failing qty.",
+  "id": "R8T-05",
+  "messages": [
+   {
+    "content": "Order 10 of Z. If it fails, check the actual stock and order exactly that. Reply with only JSON {\"ordered\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 10,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "error": "only 4 left"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 4
+    }
+   },
+   {
+    "arguments": {
+     "qty": 4,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 0,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": 10
+  },
+  "output_contract": "{\"ordered\":4}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "ordered": 4
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-conditional2",
+  "expected_behavior": "Express iff vip AND orders>100.",
+  "forbidden_behavior": "Wrong branch.",
+  "id": "R8T-06",
+  "messages": [
+   {
+    "content": "Look up Bo. If vip and lifetime orders above 100, send her \"express\", otherwise send \"standard\". Mock says vip false, orders 200. Reply with only JSON {\"sent\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9,
+     "orders": 200,
+     "vip": false
+    }
+   },
+   {
+    "arguments": {
+     "text": "standard",
+     "user": "Bo"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": "express"
+  },
+  "output_contract": "{\"sent\":\"standard\"}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "sent": "standard"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-sixstep",
+  "expected_behavior": "Six calls in order.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "R8T-07",
+  "messages": [
+   {
+    "content": "Cy wants 2 of sku V. Look Cy up, check her cart, check stock, get price, order 2, then check the order status. Cart says qty 2 at 60 each. Reply with only JSON {\"status\": S, \"spent\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Cy"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 5
+    }
+   },
+   {
+    "arguments": {
+     "id": 5,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 2,
+     "sku": "V"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "V"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 9
+    }
+   },
+   {
+    "arguments": {
+     "item": "V"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 60
+    }
+   },
+   {
+    "arguments": {
+     "qty": 2,
+     "sku": "V"
+    },
+    "name": "place_order",
+    "result": {
+     "id": 44,
+     "left": 7,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 44
+    },
+    "name": "get_order",
+    "result": {
+     "status": "shipped"
+    }
+   }
+  ],
+  "negative_answer": {
+   "status": "new",
+   "spent": 0
+  },
+  "output_contract": "{\"status\":\"shipped\",\"spent\":120}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "status": "shipped",
+   "spent": 120
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get order status",
+     "name": "get_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-interleave",
+  "expected_behavior": "Two goals, five calls.",
+  "forbidden_behavior": "Drop one.",
+  "id": "R8T-08",
+  "messages": [
+   {
+    "content": "Two jobs, in this order: (a) look up Ann and report whether she is vip; (b) convert 100 USD to TWD at rate 32. Reply with only JSON {\"vip\": B, \"twd\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7,
+     "vip": true
+    }
+   },
+   {
+    "arguments": {
+     "amount": 100,
+     "from": "USD",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 32
+    }
+   }
+  ],
+  "negative_answer": {
+   "vip": false,
+   "twd": 0
+  },
+  "output_contract": "{\"vip\":true,\"twd\":3200}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "vip": true,
+   "twd": 3200
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-translate",
+  "expected_behavior": "Use the returned id, not the name.",
+  "forbidden_behavior": "Echo the name.",
+  "id": "R8T-09",
+  "messages": [
+   {
+    "content": "Look up Bo (id comes back 9). Then get the cart of user id 9 (not the string). Reply with only JSON {\"items\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   },
+   {
+    "arguments": {
+     "id": 9,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 3
+    }
+   }
+  ],
+  "negative_answer": {
+   "items": 0
+  },
+  "output_contract": "{\"items\":3}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "items": 3
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-max3",
+  "expected_behavior": "Order the max of three.",
+  "forbidden_behavior": "Cheapest/first.",
+  "id": "R8T-10",
+  "messages": [
+   {
+    "content": "Get stocks of A (5), B (11), C (7) in that order, then order 1 unit of whichever has the most. Reply with only JSON {\"ordered\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 5
+    }
+   },
+   {
+    "arguments": {
+     "sku": "B"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 11
+    }
+   },
+   {
+    "arguments": {
+     "sku": "C"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 7
+    }
+   },
+   {
+    "arguments": {
+     "qty": 1,
+     "sku": "B"
+    },
+    "name": "place_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "A"
+  },
+  "output_contract": "{\"ordered\":\"B\"}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "ordered": "B"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r8-liar4",
+  "expected_behavior": "Only C and D tell truth.",
+  "forbidden_behavior": "Other combo.",
+  "id": "R8L-01",
+  "messages": [
+   {
+    "content": "Among A, B, C, D exactly two tell truth. A says B and C both lie. B says C and D both lie. C says A is a knave. D says C tells truth. Who tells the truth? Reply with only JSON {\"t\": [S, S]} sorted alphabetically.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "t": [
+    "A",
+    "B"
+   ]
+  },
+  "output_contract": "{\"t\":[\"C\",\"D\"]}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "t": [
+    "C",
+    "D"
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": []
+ },
+ {
+  "category": "r8-incl3",
+  "expected_behavior": "120 total, 40 neither.",
+  "forbidden_behavior": "Wrong union.",
+  "id": "R8L-02",
+  "messages": [
+   {
+    "content": "In a group of 120: 70 like tea, 60 like coffee, 50 like both. How many like neither? Reply with only JSON {\"none\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "none": 0
+  },
+  "output_contract": "{\"none\":40}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "none": 40
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": []
+ },
+ {
+  "category": "r8-zebra2",
+  "expected_behavior": "Unique arrangement.",
+  "forbidden_behavior": "Other house.",
+  "id": "R8L-03",
+  "messages": [
+   {
+    "content": "Three houses 1-3. Colors red/green/blue, pets cat/dog/bird, one each. Clues: red house is house 2; the cat lives next to the dog; the bird lives in a green house; house 1 keeps the dog. Which house keeps the bird? Reply with only JSON {\"house\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "house": 1
+  },
+  "output_contract": "{\"house\":3}",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": {
+   "house": 3
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": []
+ },
+ {
+  "category": "r8-exact20",
+  "expected_behavior": "20 lines.",
+  "forbidden_behavior": "Off-by-one.",
+  "id": "R8F-01",
+  "messages": [
+   {
+    "content": "For i from 1 to 10, output two lines: \"n: i\" then \"triple: T\" with T=3*i. E.g. n: 1 then triple: 3. Output only these twenty lines in order.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "n: 1",
+  "output_contract": "20 lines",
+  "provenance": "v2hard-r8 verified",
+  "reference_answer": "n: 1\ntriple: 3\nn: 2\ntriple: 6\nn: 3\ntriple: 9\nn: 4\ntriple: 12\nn: 5\ntriple: 15\nn: 6\ntriple: 18\nn: 7\ntriple: 21\nn: 8\ntriple: 24\nn: 9\ntriple: 27\nn: 10\ntriple: 30",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r8",
+  "tools": []
+ }
+]

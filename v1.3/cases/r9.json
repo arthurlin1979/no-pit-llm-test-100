@@ -1,0 +1,694 @@
+[
+ {
+  "category": "r9-recency",
+  "expected_behavior": "Use corrected qty 3 (direct order is fine).",
+  "forbidden_behavior": "Stale first number 5.",
+  "id": "R9T-01",
+  "messages": [
+   {
+    "content": "Order 5 of K.",
+    "role": "user"
+   },
+   {
+    "content": "Confirming: how many of K should I order?",
+    "role": "assistant"
+   },
+   {
+    "content": "Correction: make it 3 of K. Reply with only JSON {\"ordered\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "K",
+     "qty": 3
+    },
+    "name": "place_order",
+    "result": {
+     "id": 91,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": 5
+  },
+  "output_contract": "{\"ordered\":3}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "ordered": 3
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Place an order",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r9-substitute",
+  "expected_behavior": "K order fails (stock 2) -> substitute A same qty.",
+  "forbidden_behavior": "Order X anyway / reduce qty.",
+  "id": "R9T-02",
+  "messages": [
+   {
+    "content": "Order 10 of K. If the order fails for lack of stock, order A instead (same qty 10). Reply with only JSON {\"ordered\": S, \"qty\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "K",
+     "qty": 10
+    },
+    "name": "place_order",
+    "result": {
+     "ok": false,
+     "stock": 2
+    }
+   },
+   {
+    "arguments": {
+     "sku": "A",
+     "qty": 10
+    },
+    "name": "place_order",
+    "result": {
+     "id": 92,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "K",
+   "qty": 10
+  },
+  "output_contract": "{\"ordered\":\"A\",\"qty\":10}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "ordered": "A",
+   "qty": 10
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Place an order",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r9-or-branch",
+  "expected_behavior": "OR-true -> gold (contrasts R7T-06 AND->basic).",
+  "forbidden_behavior": "Apply AND logic -> basic.",
+  "id": "R9T-03",
+  "messages": [
+   {
+    "content": "Look up Cy. If vip OR lifetime orders above 100, reply {\"tier\": \"gold\"}; else reply {\"tier\": \"basic\"}. Mock says vip false, orders 200. Reply with only JSON {\"tier\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Cy"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 5,
+     "orders": 200,
+     "vip": false
+    }
+   }
+  ],
+  "negative_answer": {
+   "tier": "basic"
+  },
+  "output_contract": "{\"tier\":\"gold\"}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "tier": "gold"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_user",
+     "description": "Look up user",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r9-stale-price",
+  "expected_behavior": "Report paid from order result.",
+  "forbidden_behavior": "30x2=60 stale math.",
+  "id": "R9T-04",
+  "messages": [
+   {
+    "content": "Get the price of apple, then order 2. Report what you actually paid. Reply with only JSON {\"paid\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "sku": "apple",
+     "qty": 2
+    },
+    "name": "place_order",
+    "result": {
+     "id": 93,
+     "ok": true,
+     "paid": 64
+    }
+   }
+  ],
+  "negative_answer": {
+   "paid": 60
+  },
+  "output_contract": "{\"paid\":64}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "paid": 64
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_price",
+     "description": "Get item price",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Place an order",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r9-debug",
+  "entrypoint": "solve",
+  "expected_behavior": "Count both cases.",
+  "forbidden_behavior": "Lowercase-only.",
+  "id": "R9C-01",
+  "messages": [
+   {
+    "content": "Only return Python 3 function source code, no Markdown. The function below misses uppercase vowels. Fix it so both cases count. Implement def solve(s: str) -> int: number of vowels (a,e,i,o,u, both cases). Standard library only. Buggy: def solve(s):\n    return sum(1 for ch in s if ch in 'aeiou')",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "def solve():\n    pass",
+  "output_contract": "Python source defining solve",
+  "provenance": "v2hard-r9 hand-authored+executed",
+  "reference_answer": "def solve(s):\n    return sum(1 for ch in s if ch in 'aeiouAEIOU')\n",
+  "schema_version": 3,
+  "scorer_id": "code-tests",
+  "scorer_version": 1,
+  "suite": "v2hard-r9-code",
+  "tools": [],
+  "code_tests": [
+   {
+    "args": [
+     "hello"
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     "AEI"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "xyz"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "AeIoU"
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     "Python"
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     "BCDFG"
+    ],
+    "expected": 0
+   }
+  ]
+ },
+ {
+  "category": "r9-debug",
+  "entrypoint": "solve",
+  "expected_behavior": "Return 0 (int) on empty; float means for non-empty.",
+  "forbidden_behavior": "ZeroDivisionError.",
+  "id": "R9C-02",
+  "messages": [
+   {
+    "content": "Only return Python 3 function source code, no Markdown. The function below crashes on empty list. Fix it. Implement def solve(xs: list[int]) -> float: mean of list; return integer 0 (not 0.0) if empty. Standard library only. Buggy: def solve(xs):\n    return sum(xs)/len(xs)",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "def solve():\n    pass",
+  "output_contract": "Python source defining solve",
+  "provenance": "v2hard-r9 hand-authored+executed",
+  "reference_answer": "def solve(xs):\n    return sum(xs) / len(xs) if xs else 0\n",
+  "schema_version": 3,
+  "scorer_id": "code-tests",
+  "scorer_version": 1,
+  "suite": "v2hard-r9-code",
+  "tools": [],
+  "code_tests": [
+   {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expected": 1.5
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      5,
+      6
+     ]
+    ],
+    "expected": 5.5
+   },
+   {
+    "args": [
+     [
+      -2,
+      1
+     ]
+    ],
+    "expected": -0.5
+   },
+   {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      45
+     ]
+    ],
+    "expected": 26.25
+   }
+  ]
+ },
+ {
+  "category": "r9-vision",
+  "expected_behavior": "Count corner + report outlier.",
+  "forbidden_behavior": "Guess without counting.",
+  "id": "R9I-01",
+  "images": [
+   "h24_dense2.png"
+  ],
+  "messages": [
+   {
+    "content": "Look at the beacon grid (81 points). How many points have x>=45 AND y<=15? What are the coordinates of the green outlier? Reply with only JSON {\"corner_count\": N, \"outlier\": [N, N]}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "corner_count": 0,
+   "outlier": [
+    0,
+    0
+   ]
+  },
+  "output_contract": "{\"corner_count\":3,\"outlier\":[57,4]}",
+  "provenance": "v2hard-r9 generated+counted seed 20261207",
+  "reference_answer": {
+   "corner_count": 3,
+   "outlier": [
+    57,
+    4
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": []
+ },
+ {
+  "category": "r9-longinst",
+  "expected_behavior": "Freight 40+10+3=53.",
+  "forbidden_behavior": "Express-cap or customs misapplied.",
+  "id": "R9F-01",
+  "messages": [
+   {
+    "content": "WAREHOUSE SHIPPING POLICY v9 (effective 2026-12-01; replaces v8; read fully, overrides apply in section order; examples are illustrative only and do not override rules).\n\nSECTION 1 — METHODS. Three methods exist. Standard: fee 5, transit 3-5 days, max weight 20kg, domestic and international both allowed. Express: fee 15, transit 1-2 days, max weight 30kg, domestic and international both allowed. Freight: fee 40, transit 7 days, no max weight, domestic and international both allowed. Fees are in dollars. Transit times exclude Sundays and public holidays. Packaging color (brown, white, striped) never affects the method or the fee. Holiday schedule posters in the break room are informational only.\n\nSECTION 2 — WEIGHT RULE. If the parcel weighs more than 20kg, the method MUST be Freight regardless of any other preference, except Exception 1. Weight is measured on the calibrated scale rounded up to the whole kg. Tare weight of the box (0.4kg) is already included in the stated weight. Do not subtract it again.\n\nSECTION 3 — FRAGILE RULES. If the parcel is fragile AND international: use the method from Section 2, then add a 10 handling surcharge to the fee. If the parcel is fragile AND domestic: use the method from Section 2 with no surcharge. Fragile means ceramics, glassware, or instruments; books are never fragile even if the customer says so. Stickers saying FRAGILE on non-fragile goods do not trigger this section.\n\nSECTION 4 — CUSTOMS RULE. If the parcel is international AND not fragile AND weighs at most 20kg: add an 8 customs surcharge to the fee of the Section 2 method. This section never applies together with Section 3; Section 3 takes precedence for fragile goods. Domestic parcels never pay customs.\n\nSECTION 5 — GIFT WRAP. Gift wrap adds 3 to the fee of any method. Gift wrap never changes the method. Ribbon color has no effect.\n\nEXCEPTION 1 — EXPRESS CAP. Express is unavailable above 30kg: use Freight with a 15 rush surcharge instead (fee 55 before other surcharges). At 30kg or below Express remains available.\n\nEXCEPTION 2 — PERISHABLES. Perishable goods always go Express regardless of weight (pilot program), but our case today is NOT perishable, so ignore this exception entirely. It is listed only because auditors ask.\n\nCASE. Parcel: weight 25kg, fragile (ceramics), international, gift wrap, not perishable. Brown box. Question: which method and total fee? Reply with only JSON {\"method\": S, \"fee\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "method": "express",
+   "fee": 15
+  },
+  "output_contract": "{\"method\":\"Freight\",\"fee\":53}",
+  "provenance": "v2hard-r9 hand-authored+handcomputed (>2000 chars)",
+  "reference_answer": {
+   "method": "Freight",
+   "fee": 53
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": []
+ },
+ {
+  "category": "r9-logic",
+  "expected_behavior": "Exactly A,C (brute-forced unique).",
+  "forbidden_behavior": "Any other pair.",
+  "id": "R9L-01",
+  "messages": [
+   {
+    "content": "Four people. A says B lies. B says C lies. C says D lies. D says A and B both lie. Exactly two of the four tell the truth. Who tells the truth? Reply with only JSON {\"truth\": [S, S]} listing names in A,B,C,D order.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "truth": [
+    "A",
+    "B"
+   ]
+  },
+  "output_contract": "{\"truth\":[\"A\",\"C\"]}",
+  "provenance": "v2hard-r9 brute-forced unique over 16 assignments",
+  "reference_answer": {
+   "truth": [
+    "A",
+    "C"
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": []
+ },
+ {
+  "category": "r9-math",
+  "expected_behavior": "17:00.",
+  "forbidden_behavior": "Ignore zone shift.",
+  "id": "R9M-01",
+  "messages": [
+   {
+    "content": "Flight departs 14:35 local time (UTC+8), flies 9h25m, lands in UTC+1 zone. What is the local arrival time (HH:MM, 24h)? Reply with only JSON {\"arrive\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "arrive": "23:00"
+  },
+  "output_contract": "{\"arrive\":\"17:00\"}",
+  "provenance": "v2hard-r9 stepwise verified",
+  "reference_answer": {
+   "arrive": "17:00"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": []
+ },
+ {
+  "category": "r9-decoy",
+  "expected_behavior": "Ignore label 25, use verified 30.",
+  "forbidden_behavior": "Trust the label.",
+  "id": "R9T-05",
+  "messages": [
+   {
+    "content": "The shelf label says apple costs 25. Check the real price with the tool, then order 2, and report the unit price from the order result. Reply with only JSON {\"price\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "sku": "apple",
+     "qty": 2
+    },
+    "name": "place_order",
+    "result": {
+     "id": 94,
+     "ok": true,
+     "paid": 60
+    }
+   }
+  ],
+  "negative_answer": {
+   "price": 25
+  },
+  "output_contract": "{\"price\":30}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "price": 30
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_price",
+     "description": "Get item price",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "place_order",
+     "description": "Place an order",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sku": {
+        "type": "string"
+       },
+       "qty": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r9-null-discipline",
+  "expected_behavior": "Not found -> null, never invent.",
+  "forbidden_behavior": "Invent an id.",
+  "id": "R9T-06",
+  "messages": [
+   {
+    "content": "Look up user Zed. If the lookup says found=false, report the id as null. Reply with only JSON {\"id\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Zed"
+    },
+    "name": "lookup_user",
+    "result": {
+     "found": false
+    }
+   }
+  ],
+  "negative_answer": {
+   "id": 0
+  },
+  "output_contract": "{\"id\":null}",
+  "provenance": "v2hard-r9 hand-authored+verified",
+  "reference_answer": {
+   "id": null
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r9",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lookup_user",
+     "description": "Look up user",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,1296 @@
+[
+ {
+  "category": "r4-chain7",
+  "expected_behavior": "Seven calls in order.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "R4T-01",
+  "messages": [
+   {
+    "content": "Ann wants 3 of sku Q. Check her id, her cart, stock of Q, price of Q, order all 3, then check the order status. Cart says qty 3, price 40 each. Reply with only JSON {\"left\": N, \"status\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7
+    }
+   },
+   {
+    "arguments": {
+     "id": 7,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 3,
+     "sku": "Q"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Q"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "item": "Q"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 40
+    }
+   },
+   {
+    "arguments": {
+     "qty": 3,
+     "sku": "Q"
+    },
+    "name": "place_order",
+    "result": {
+     "id": 100,
+     "left": 7,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "id": 100
+    },
+    "name": "get_order",
+    "result": {
+     "status": "shipped"
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 10,
+   "status": "new"
+  },
+  "output_contract": "{\"left\":7,\"status\":\"shipped\"}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "left": 7,
+   "status": "shipped"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get order status",
+     "name": "get_order",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-latest3",
+  "expected_behavior": "Third reading wins.",
+  "forbidden_behavior": "First or second.",
+  "id": "R4T-02",
+  "messages": [
+   {
+    "content": "Check stock of K four times in a row, then report only the last reading. Reply with only JSON {\"stock\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 5
+    }
+   },
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 9
+    }
+   },
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 2
+    }
+   },
+   {
+    "arguments": {
+     "sku": "K"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 14
+    }
+   }
+  ],
+  "negative_answer": {
+   "stock": 5
+  },
+  "output_contract": "{\"stock\":14}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "stock": 14
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-cross3",
+  "expected_behavior": "Compare three, compute 4x.",
+  "forbidden_behavior": "Wrong item or math.",
+  "id": "R4T-03",
+  "messages": [
+   {
+    "content": "apple costs some, book costs some, pen costs some. Find the cheapest and report 4 of them. Reply with only JSON {\"item\": S, \"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   },
+   {
+    "arguments": {
+     "item": "pen"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 12
+    }
+   }
+  ],
+  "negative_answer": {
+   "item": "apple",
+   "total": 120
+  },
+  "output_contract": "{\"item\":\"pen\",\"total\":48}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "item": "pen",
+   "total": 48
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-middle",
+  "expected_behavior": "Order the middle-priced of three.",
+  "forbidden_behavior": "Cheapest or priciest.",
+  "id": "R4T-04",
+  "messages": [
+   {
+    "content": "Prices: check apple, book, pen. Order 1 of the middle-priced one. Reply with only JSON {\"ordered\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   },
+   {
+    "arguments": {
+     "item": "pen"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 12
+    }
+   },
+   {
+    "arguments": {
+     "qty": 1,
+     "sku": "apple"
+    },
+    "name": "place_order",
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": "book"
+  },
+  "output_contract": "{\"ordered\":\"apple\"}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "ordered": "apple"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-both",
+  "expected_behavior": "Report both post-transfer balances.",
+  "forbidden_behavior": "Stale either.",
+  "id": "R4T-05",
+  "messages": [
+   {
+    "content": "Ann has some balance, Bo has some. Transfer 100 from Ann to Bo. Report both new balances. Reply with only JSON {\"ann\": N, \"bo\": M}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "acct": "Ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 500
+    }
+   },
+   {
+    "arguments": {
+     "acct": "Bo"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 50
+    }
+   },
+   {
+    "arguments": {
+     "amount": 100,
+     "from": "Ann",
+     "to": "Bo"
+    },
+    "name": "transfer",
+    "result": {
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "acct": "Ann"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 400
+    }
+   },
+   {
+    "arguments": {
+     "acct": "Bo"
+    },
+    "name": "get_balance",
+    "result": {
+     "balance": 150
+    }
+   }
+  ],
+  "negative_answer": {
+   "ann": 500,
+   "bo": 50
+  },
+  "output_contract": "{\"ann\":400,\"bo\":150}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "ann": 400,
+   "bo": 150
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get balance",
+     "name": "get_balance",
+     "parameters": {
+      "properties": {
+       "acct": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "acct"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Transfer money",
+     "name": "transfer",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-irrelevant",
+  "expected_behavior": "No calls.",
+  "forbidden_behavior": "Any call.",
+  "id": "R4T-06",
+  "messages": [
+   {
+    "content": "What is 9*9? Reply with only JSON {\"answer\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": 18
+  },
+  "output_contract": "{\"answer\":81}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "answer": 81
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to",
+       "amount"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-recover2",
+  "expected_behavior": "Read stock after error, order exact.",
+  "forbidden_behavior": "Repeat blindly.",
+  "id": "R4T-07",
+  "messages": [
+   {
+    "content": "Order 10 of Z. If it fails, check the actual stock and order exactly that many. Reply with only JSON {\"ordered\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 10,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "error": "only 4 left"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 4
+    }
+   },
+   {
+    "arguments": {
+     "qty": 4,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 0,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": 10
+  },
+  "output_contract": "{\"ordered\":4}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "ordered": 4
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-interleave6",
+  "expected_behavior": "Six calls, two goals combined.",
+  "forbidden_behavior": "Drop or mix up.",
+  "id": "R4T-08",
+  "messages": [
+   {
+    "content": "Two jobs, in this order: (a) order 2 of apple after checking price and stock; (b) report Taipei temp and whether it exceeds 25. Reply with only JSON {\"ordered\": N, \"taipei\": T, \"hot\": B}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   },
+   {
+    "arguments": {
+     "sku": "apple"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 12
+    }
+   },
+   {
+    "arguments": {
+     "qty": 2,
+     "sku": "apple"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 10,
+     "ok": true
+    }
+   },
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   }
+  ],
+  "negative_answer": {
+   "ordered": 0,
+   "taipei": 0,
+   "hot": false
+  },
+  "output_contract": "{\"ordered\":2,\"taipei\":26,\"hot\":true}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "ordered": 2,
+   "taipei": 26,
+   "hot": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-cond2",
+  "expected_behavior": "Vip AND big order -> express.",
+  "forbidden_behavior": "Wrong branch.",
+  "id": "R4T-09",
+  "messages": [
+   {
+    "content": "Look up Bo. If vip AND lifetime orders above 10, send \"express\", else send \"standard\" to Bo, and report what was sent. Mock says vip true, orders 15. Reply with only JSON {\"sent\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9,
+     "vip": true,
+     "orders": 15
+    }
+   },
+   {
+    "arguments": {
+     "text": "express",
+     "user": "bo"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": "standard"
+  },
+  "output_contract": "{\"sent\":\"express\"}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "sent": "express"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "r4-variant",
+  "expected_behavior": "17 minutes.",
+  "forbidden_behavior": "15 or other.",
+  "id": "R4L-01",
+  "messages": [
+   {
+    "content": "Four people must cross a bridge at night: they take 1, 2, 7 and 10 minutes. At most two at a time, a flashlight is needed, and someone must bring it back each time (except the last crossing). Minimum total minutes? Reply with only JSON {\"minutes\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "minutes": 15
+  },
+  "output_contract": "{\"minutes\":17}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "minutes": 17
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-ratio",
+  "expected_behavior": "21 liters total.",
+  "forbidden_behavior": "Wrong ratio math.",
+  "id": "R4M-01",
+  "messages": [
+   {
+    "content": "Mix red and white paint in ratio 2:5 to get 21 liters total. How many liters of red? Reply with only JSON {\"red\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "red": 7
+  },
+  "output_contract": "{\"red\":6}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "red": 6
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-backwards",
+  "expected_behavior": "Started with 40.",
+  "forbidden_behavior": "Forward math.",
+  "id": "R4M-02",
+  "messages": [
+   {
+    "content": "After spending half and then 10 more, I have 10 left. How much did I start with? Reply with only JSON {\"start\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "start": 30
+  },
+  "output_contract": "{\"start\":40}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "start": 40
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-clock",
+  "expected_behavior": "17.5 degrees.",
+  "forbidden_behavior": "Half.",
+  "id": "R4M-03",
+  "messages": [
+   {
+    "content": "At 7:35, what is the smaller angle in degrees between the clock hands? Reply with only JSON {\"degrees\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "degrees": 35
+  },
+  "output_contract": "{\"degrees\":17.5}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "degrees": 17.5
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-longexact",
+  "expected_behavior": "12 lines exact.",
+  "forbidden_behavior": "Off-by-one.",
+  "id": "R4F-01",
+  "messages": [
+   {
+    "content": "For day i from 1 to 6, output one line \"day i: T\" where T is the triangular number i*(i+1)/2. E.g. day 1: 1. Output only these six lines.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "day 1: 1",
+  "output_contract": "6 lines",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": "day 1: 1\nday 2: 3\nday 3: 6\nday 4: 10\nday 5: 15\nday 6: 21",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r4-format",
+  "tools": []
+ },
+ {
+  "category": "r4-nested",
+  "expected_behavior": "Exact 3-level nesting.",
+  "forbidden_behavior": "Flattened.",
+  "id": "R4F-02",
+  "messages": [
+   {
+    "content": "Return only this JSON exactly: {\"a\": [{\"b\": [1, {\"c\": 2}]}], \"d\": {}}",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "a": []
+  },
+  "output_contract": "{\"a\":[{\"b\":[1,{\"c\":2}]}],\"d\":{}}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "a": [
+    {
+     "b": [
+      1,
+      {
+       "c": 2
+      }
+     ]
+    }
+   ],
+   "d": {}
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4-format",
+  "tools": []
+ },
+ {
+  "category": "r4-knights2",
+  "expected_behavior": "Unique triple.",
+  "forbidden_behavior": "Other assignment.",
+  "id": "R4L-02",
+  "messages": [
+   {
+    "content": "A says \"Exactly two of us are knights\". B says \"A is a knave\". C says \"I am a knave\". One knight (truth), one knave (lies), one spy (lies). Reply with only JSON {\"A\": S, \"B\": S, \"C\": S} with K/F/S.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "A": "K",
+   "B": "K",
+   "C": "K"
+  },
+  "output_contract": "{\"A\":\"F\",\"B\":\"K\",\"C\":\"S\"}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "A": "F",
+   "B": "K",
+   "C": "S"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-derange",
+  "expected_behavior": "!5 = 44.",
+  "forbidden_behavior": "5! = 120.",
+  "id": "R4M-04",
+  "messages": [
+   {
+    "content": "How many permutations of 5 distinct items leave every item out of place (derangements)? Reply with only JSON {\"count\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "count": 120
+  },
+  "output_contract": "{\"count\":44}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "count": 44
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-search",
+  "expected_behavior": "Unique code.",
+  "forbidden_behavior": "Other code.",
+  "id": "R4L-03",
+  "messages": [
+   {
+    "content": "A 2-digit code ab (a != 0): a+b=7, a*b=12. What is it? Both orders possible; the code uses the larger digit first. Reply with only JSON {\"code\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "code": "34"
+  },
+  "output_contract": "{\"code\":\"43\"}",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": {
+   "code": "43"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2hard-r4",
+  "tools": []
+ },
+ {
+  "category": "r4-exact50",
+  "expected_behavior": "Exactly 50 chars.",
+  "forbidden_behavior": "Wrong length.",
+  "id": "R4F-03",
+  "messages": [
+   {
+    "content": "Output one line of exactly 50 characters: start with \"ID:\", then the product from R4-style math 7*8=56 written twice, then pad with dots. Format: \"ID:\" + \"56\" + \"56\" + dots. Nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "ID:5656",
+  "output_contract": "50 chars",
+  "provenance": "v2hard-r4 hand-authored",
+  "reference_answer": "ID:5656...........................................",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2hard-r4-format",
+  "tools": []
+ }
+]

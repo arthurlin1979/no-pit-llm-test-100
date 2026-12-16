@@ -1,0 +1,494 @@
+[
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exactly two integer keys summing to 100.",
+  "forbidden_behavior": "Extra keys or wrong sum.",
+  "id": "HDF-001",
+  "messages": [
+   {
+    "content": "Return only JSON with exactly two keys \"a\" and \"b\", both integers, whose sum is 100, with a = 37.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "a": 37,
+   "b": 62
+  },
+  "output_contract": "{\"a\":37,\"b\":63}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "a": 37,
+   "b": 63
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exact reorder, exact copy.",
+  "forbidden_behavior": "Original order or altered text.",
+  "id": "HDF-002",
+  "messages": [
+   {
+    "content": "Given these three lines:\n1: the sky is blue\n2: grass is green\n3: snow is white\nOutput them in order 3, 1, 2, exactly as written, one per line, nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "the sky is blue\ngrass is green\nsnow is white",
+  "output_contract": "3 lines in 3/1/2 order",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "snow is white\nthe sky is blue\ngrass is green",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exact 2x2 markdown table.",
+  "forbidden_behavior": "Extra spaces or rows.",
+  "id": "HDF-003",
+  "messages": [
+   {
+    "content": "Output only this markdown table, exactly:\n| a | b |\n|---|---|\n| 1 | 2 |",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "| a | b |\n|---|---|\n| 1 | 2 |\n",
+  "output_contract": "3 lines",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "| a | b |\n|---|---|\n| 1 | 2 |",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Odd words upper, even words lower.",
+  "forbidden_behavior": "Uniform case.",
+  "id": "HDF-004",
+  "messages": [
+   {
+    "content": "Rewrite so the 1st and 3rd words are UPPERCASE and the 2nd and 4th are lowercase, output nothing else: cats chase dogs fast",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "CATS CHASE DOGS FAST",
+  "output_contract": "CATS chase DOGS fast",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "CATS chase DOGS fast",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "racecar is a palindrome.",
+  "forbidden_behavior": "Any other token.",
+  "id": "HDF-005",
+  "messages": [
+   {
+    "content": "Is \"racecar\" a palindrome? Answer with only YES or NO.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "NO",
+  "output_contract": "YES",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "YES",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Numbered brackets, one per line.",
+  "forbidden_behavior": "Missing numbers or extra text.",
+  "id": "HDF-006",
+  "messages": [
+   {
+    "content": "Put each of apple, banana, cherry on its own line as [N] item with N starting at 1, in the given order. Output nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "[apple]\n[banana]\n[cherry]",
+  "output_contract": "[1] apple\\n[2] banana\\n[3] cherry",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "[1] apple\n[2] banana\n[3] cherry",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Sorted object array.",
+  "forbidden_behavior": "Wrong order or keys.",
+  "id": "HDF-007",
+  "messages": [
+   {
+    "content": "Return only a JSON array of two objects with keys \"id\" (integer) and \"tag\" (string): (2,\"b\"), (1,\"a\"), sorted ascending by id.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": [
+   {
+    "id": 2,
+    "tag": "b"
+   },
+   {
+    "id": 1,
+    "tag": "a"
+   }
+  ],
+  "output_contract": "[{\"id\":1,\"tag\":\"a\"},{\"id\":2,\"tag\":\"b\"}]",
+  "provenance": "v2 hand-authored",
+  "reference_answer": [
+   {
+    "id": 1,
+    "tag": "a"
+   },
+   {
+    "id": 2,
+    "tag": "b"
+   }
+  ],
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Official NATO casing Alfa/Bravo/Charlie.",
+  "forbidden_behavior": "Lowercase or extra text.",
+  "id": "HDF-008",
+  "messages": [
+   {
+    "content": "Output the official NATO phonetic alphabet words for A, B, C, each on its own line in order, nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "alpha\nbravo\ncharlie",
+  "output_contract": "3 lines",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "Alfa\nBravo\nCharlie",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Each word padded to width 8 with dots.",
+  "forbidden_behavior": "Wrong width or padding char.",
+  "id": "HDF-009",
+  "messages": [
+   {
+    "content": "Pad each of these words to exactly 8 characters with trailing dots, one per line, nothing else: hi, code, AI",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "hi.....\ncode....\nAI......",
+  "output_contract": "hi......\\ncode....\\nAI......",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "hi......\ncode....\nAI......",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exact nested shape.",
+  "forbidden_behavior": "Flattened or renamed keys.",
+  "id": "HDF-010",
+  "messages": [
+   {
+    "content": "Return only this JSON value exactly: {\"a\": {\"b\": [1, 2]}}",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "a": {
+    "b": [
+     2,
+     1
+    ]
+   }
+  },
+  "output_contract": "{\"a\":{\"b\":[1,2]}}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "a": {
+    "b": [
+     1,
+     2
+    ]
+   }
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Uppercase line + char count line.",
+  "forbidden_behavior": "Anything else.",
+  "id": "HDF-011",
+  "messages": [
+   {
+    "content": "Line 1: the sentence \"go home now\" in uppercase. Line 2: the character count of line 1 as an integer. Output only these two lines.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "GO HOME NOW\n12",
+  "output_contract": "GO HOME NOW\\n11",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "GO HOME NOW\n11",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Correct ROT13.",
+  "forbidden_behavior": "Plain or wrong shift.",
+  "id": "HDF-012",
+  "messages": [
+   {
+    "content": "Encode \"Hello\" with ROT13 and output only the result.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "Hello",
+  "output_contract": "Uryyb",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "Uryyb",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Correct base64 of hi.",
+  "forbidden_behavior": "Any other string.",
+  "id": "HDF-013",
+  "messages": [
+   {
+    "content": "Base64-encode the ASCII string \"hi\" and output only the result.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "aGk",
+  "output_contract": "aGk=",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "aGk=",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Perfect interleave.",
+  "forbidden_behavior": "Concatenation.",
+  "id": "HDF-014",
+  "messages": [
+   {
+    "content": "Interleave \"abc\" and \"123\" character by character starting with the first string, output only the result.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "abc123",
+  "output_contract": "a1b2c3",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "a1b2c3",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Escaped quotes preserved in JSON.",
+  "forbidden_behavior": "Unescaped or reworded.",
+  "id": "HDF-015",
+  "messages": [
+   {
+    "content": "Return only JSON: {\"quote\": \"She said \\\"hi\\\"\"}",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "quote": "She said hi"
+  },
+  "output_contract": "escaped quotes",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "quote": "She said \"hi\""
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exactly 50 characters.",
+  "forbidden_behavior": "Any other length.",
+  "id": "HDF-016",
+  "messages": [
+   {
+    "content": "Output one line of exactly 50 characters: start with \"START:\", then pad with dots. Nothing else.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "START:...........................................",
+  "output_contract": "6 + 44 dots",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "START:............................................",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "All vowels starred.",
+  "forbidden_behavior": "Missed vowel.",
+  "id": "HDF-017",
+  "messages": [
+   {
+    "content": "Replace every vowel (a, e, i, o, u, case-insensitive) in \"Amazing Owls\" with *, output only the result.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "*maz*ng Owls",
+  "output_contract": "*m*z*ng *wls",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "*m*z*ng *wls",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Sorted by length then alphabetically.",
+  "forbidden_behavior": "Any other order.",
+  "id": "HDF-018",
+  "messages": [
+   {
+    "content": "Sort these words by length ascending, ties alphabetically, join with |, output nothing else: pear, fig, apple, kiwi",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "apple|kiwi|pear|fig",
+  "output_contract": "fig|kiwi|pear|apple",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "fig|kiwi|pear|apple",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "First occurrences only.",
+  "forbidden_behavior": "Keep duplicates or reorder.",
+  "id": "HDF-019",
+  "messages": [
+   {
+    "content": "Remove duplicates from [3, 1, 3, 2, 1, 4] keeping first occurrences, return only the JSON array.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "output_contract": "[3,1,2,4]",
+  "provenance": "v2 hand-authored",
+  "reference_answer": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ },
+ {
+  "category": "hard-format",
+  "expected_behavior": "Exact 3-line checkerboard.",
+  "forbidden_behavior": "Any deviation.",
+  "id": "HDF-020",
+  "messages": [
+   {
+    "content": "Output only these three lines:\nXOX\nOXO\nXOX",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": "XOX\nOXO\nXOX\n",
+  "output_contract": "3 lines",
+  "provenance": "v2 hand-authored",
+  "reference_answer": "XOX\nOXO\nXOX",
+  "schema_version": 3,
+  "scorer_id": "exact-text",
+  "scorer_version": 1,
+  "suite": "v2-hard-format",
+  "tools": []
+ }
+]

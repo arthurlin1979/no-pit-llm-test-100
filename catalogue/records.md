@@ -94,3 +94,9 @@
 - 對照（12/11，UD-Q4_K_XL）：裸奔 74／64 → ＋v9 101／88。同模板對打 v0.1 ＋2、v1.2 −1，噪聲範圍；模板提升跨精度一致。
 - 速度：同卡 5094 v1.2＋v9，192K ms 31,422（Q5）vs 45,468（Q4）；decode 中位 26 vs 23 tok/s。SPD 有 cache 水份，見報告。
 - 報告：`reports/2026-12-15-q5-vs-q4-100test.md`。
+
+## 2026-12-16 — v1.3 題庫修正（5 題瑕疵）
+
+- 範圍：v1.2（100 題）5 題；其餘 95 題原樣。新目錄 `v1.3/`（自包含 cases/harness/images/runner）。
+- 修法：HTOL-005 佔位符題面改 JSON boolean；HTOL-010 `query_db` 表名描述＋enum `user`；HDF-008 改 official NATO、ref `Alfa/Bravo/Charlie`；R2C-01 題面移除 `-> float`、奇數 int 偶數 float、測資 `[[0,0],[0]]`；R9C-02 空串回整數 0、測資非整數均值。
+- 驗證：`v1.3/runner/run.mjs --dry` 通過；R2C-01 ref 6/6、R9C-02 ref 5/5（Docker grader）；DeepSeek 1214＋no-pit-deepseek v1.8 重測 5 題 **5/5 PASS**（`v1.3/results/retest-v13-5q.json`，單次、temp 1.0 seed 42）。

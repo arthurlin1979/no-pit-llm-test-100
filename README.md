@@ -28,7 +28,7 @@
 - 官方包 8 場矩陣：[`reports/2026-12-07-official-compact-8group.md`](./reports/2026-12-07-official-compact-8group.md)（模型＝官方 Compact.strata／引擎＝Strata／內容＝現行困難卷＋v0.1 基礎卷／狀況＝原始・Loop・v1.3・v1.3+Loop：v1.3 +14／+17，Loop 四組零差異，圖形 invalid）
 - 破解版最佳配置：[`reports/2026-12-07-uncensored-best-config-speed.md`](./reports/2026-12-07-uncensored-best-config-speed.md)（模型＝Jimesarrice uncensored／引擎＝Strata／狀況＝原始・Loop・v1.3：79／95，Loop +38～47% 耗時零實益，v1.3 速度同檔）
 - 題庫目錄：`cases/`；圖：`images/`；runner：`runner/run.mjs`；判分：`harness/`。
-- **版本**：[`v0.1/`](./v0.1/) 是修正前的舊卷快照（95 內容、含已知 bug）；根目錄是現行版。
+- **版本**：[`v0.1/`](./v0.1/) 是修正前的舊卷快照（95 內容、含已知 bug）；[`v1.3/`](./v1.3/) 是 2026-12-16 修正版（修 5 題，見 [v1.3/README.md](./v1.3/README.md)）；根目錄（v1.2）保留為上一版。
 
 ## 先從這裡讀
 

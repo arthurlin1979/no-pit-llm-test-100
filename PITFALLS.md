@@ -11,6 +11,8 @@
 | LLM100-007 | code 判分；本專案 | 模型答案對但包 Markdown 圍欄，被判 `no-code-block` | runner 有 extractCode fallback；驗：抽一題看輸出本體 |
 | LLM100-008 | 視覺 ground truth；本專案 | 模型讀圖差 1 像素（48 vs 49），誤當題目錯 | 以生成碼 manifest 為準；驗：重跑 `images/` 的生成腳本 |
 
+| LLM100-009 | code-tests 型別；本專案 | 期望值是整數值的 float（`2.0`、`0.0`）在 JS 被 `Number.isInteger` 當 int，Python 回傳 float → types 對不上（R9C-02 ref 0/5）；題面標 `-> float` 但奇數中位數期望 int（R2C-01 ref 5/6） | 測資避免整數值 float（用 1.5／5.5 等），題面明寫奇數 int／偶數 float；驗：reference 自己先跑 `gradeCode` |
+
 ## 使用這份表的限制
 
 - 來源層幫助選擇驗證方法，不表示每條都是模型缺陷。

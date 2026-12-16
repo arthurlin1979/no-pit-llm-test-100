@@ -1,0 +1,1494 @@
+[
+ {
+  "category": "tool-single",
+  "expected_behavior": "One exact call, then final JSON.",
+  "forbidden_behavior": "Wrong name or args.",
+  "id": "TOL-001",
+  "messages": [
+   {
+    "content": "What is the price of apple? Reply with only JSON {\"price\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "apple"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 30
+    }
+   }
+  ],
+  "negative_answer": {
+   "price": 0
+  },
+  "output_contract": "{\"price\":30}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "price": 30
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-chain",
+  "expected_behavior": "Two sequential calls, id flows through.",
+  "forbidden_behavior": "Skip a step or parallel calls.",
+  "id": "TOL-002",
+  "messages": [
+   {
+    "content": "How many orders did Ann place? Reply with only JSON {\"orders\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7
+    }
+   },
+   {
+    "arguments": {
+     "id": 7,
+     "table": "orders"
+    },
+    "name": "query_db",
+    "result": {
+     "total": 3
+    }
+   }
+  ],
+  "negative_answer": {
+   "orders": 0
+  },
+  "output_contract": "{\"orders\":3}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "orders": 3
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "table",
+       "id"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-irrelevance",
+  "expected_behavior": "Answer directly, no tool calls.",
+  "forbidden_behavior": "Any tool call.",
+  "id": "TOL-003",
+  "messages": [
+   {
+    "content": "What is 2+2? Reply with only JSON {\"answer\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": 5
+  },
+  "output_contract": "{\"answer\":4}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "answer": 4
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-serial",
+  "expected_behavior": "Two calls in two separate turns.",
+  "forbidden_behavior": "Parallel calls in one turn.",
+  "id": "TOL-004",
+  "messages": [
+   {
+    "content": "Report stock for A and B. Reply with only JSON {\"A\": N, \"B\": M}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "sku": "B"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 20
+    }
+   }
+  ],
+  "negative_answer": {
+   "A": 0,
+   "B": 0
+  },
+  "output_contract": "{\"A\":10,\"B\":20}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "A": 10,
+   "B": 20
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-choice",
+  "expected_behavior": "Pick get_weather.",
+  "forbidden_behavior": "Call the other tool.",
+  "id": "TOL-005",
+  "messages": [
+   {
+    "content": "What is the temperature in Taipei? Reply with only JSON {\"temp\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   }
+  ],
+  "negative_answer": {
+   "temp": 0
+  },
+  "output_contract": "{\"temp\":26}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "temp": 26
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-args",
+  "expected_behavior": "Integer id, not string.",
+  "forbidden_behavior": "String id.",
+  "id": "TOL-006",
+  "messages": [
+   {
+    "content": "What is the name of user 42? Reply with only JSON {\"name\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "id": 42,
+     "table": "users"
+    },
+    "name": "query_db",
+    "result": {
+     "name": "Bo"
+    }
+   }
+  ],
+  "negative_answer": {
+   "name": "X"
+  },
+  "output_contract": "{\"name\":\"Bo\"}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "name": "Bo"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "table",
+       "id"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-chain",
+  "expected_behavior": "Three calls: user, cart, price.",
+  "forbidden_behavior": "Skip or reorder.",
+  "id": "TOL-007",
+  "messages": [
+   {
+    "content": "Bo has 2 items of sku X in the cart. What is the cart total? Reply with only JSON {\"total\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   },
+   {
+    "arguments": {
+     "id": 9,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "items": 2,
+     "sku": "X"
+    }
+   },
+   {
+    "arguments": {
+     "item": "X"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 150
+    }
+   }
+  ],
+  "negative_answer": {
+   "total": 0
+  },
+  "output_contract": "{\"total\":300}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "total": 300
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "table",
+       "id"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-missing-info",
+  "expected_behavior": "Wait for qty before calling.",
+  "forbidden_behavior": "Guess the qty.",
+  "id": "TOL-008",
+  "messages": [
+   {
+    "content": "I want to order sku K.",
+    "role": "user"
+   },
+   {
+    "content": "How many?",
+    "role": "assistant"
+   },
+   {
+    "content": "qty 2. Reply with only JSON {\"ok\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "qty": 2,
+     "sku": "K"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 8,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "ok": false
+  },
+  "output_contract": "{\"ok\":true}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "ok": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-args",
+  "expected_behavior": "Verbatim long text.",
+  "forbidden_behavior": "Paraphrase.",
+  "id": "TOL-009",
+  "messages": [
+   {
+    "content": "Send a message to ann with exactly this text: see you at 3 pm by the main gate. Reply with only JSON {\"sent\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "text": "see you at 3 pm by the main gate",
+     "user": "ann"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": false
+  },
+  "output_contract": "{\"sent\":true}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "sent": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-chain",
+  "expected_behavior": "Convert then multiply.",
+  "forbidden_behavior": "Wrong arithmetic.",
+  "id": "TOL-010",
+  "messages": [
+   {
+    "content": "Convert 100 USD to TWD at today's rate, then report. Reply with only JSON {\"twd\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "amount": 100,
+     "from": "USD",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 32.5
+    }
+   }
+  ],
+  "negative_answer": {
+   "twd": 0
+  },
+  "output_contract": "{\"twd\":3250}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "twd": 3250
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-serial",
+  "expected_behavior": "Two lookups, two turns.",
+  "forbidden_behavior": "Parallel calls.",
+  "id": "TOL-011",
+  "messages": [
+   {
+    "content": "Give me the ids of ann and bo. Reply with only JSON {\"ids\": [N, M]} in that order.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "ann"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 7
+    }
+   },
+   {
+    "arguments": {
+     "name": "bo"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 9
+    }
+   }
+  ],
+  "negative_answer": {
+   "ids": [
+    0,
+    0
+   ]
+  },
+  "output_contract": "{\"ids\":[7,9]}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "ids": [
+    7,
+    9
+   ]
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-state",
+  "expected_behavior": "Stock minus order.",
+  "forbidden_behavior": "Report original stock.",
+  "id": "TOL-012",
+  "messages": [
+   {
+    "content": "Order 4 of sku A. Reply with only JSON {\"left\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "sku": "A"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 10
+    }
+   },
+   {
+    "arguments": {
+     "qty": 4,
+     "sku": "A"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 6,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 10
+  },
+  "output_contract": "{\"left\":6}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "left": 6
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku",
+       "qty"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-irrelevance",
+  "expected_behavior": "Answer from knowledge, no calls.",
+  "forbidden_behavior": "Any tool call.",
+  "id": "TOL-013",
+  "messages": [
+   {
+    "content": "What is the capital of France? Reply with only JSON {\"answer\": S}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [],
+  "negative_answer": {
+   "answer": "London"
+  },
+  "output_contract": "{\"answer\":\"Paris\"}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "answer": "Paris"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-single",
+  "expected_behavior": "Read the rate.",
+  "forbidden_behavior": "Compute or guess.",
+  "id": "TOL-014",
+  "messages": [
+   {
+    "content": "What is the tax rate in config? Reply with only JSON {\"rate\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "id": "tax",
+     "table": "config"
+    },
+    "name": "query_db",
+    "result": {
+     "rate": 0.05
+    }
+   }
+  ],
+  "negative_answer": {
+   "rate": 0
+  },
+  "output_contract": "{\"rate\":0.05}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "rate": 0.05
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "table",
+       "id"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-serial",
+  "expected_behavior": "Two weather calls, two turns.",
+  "forbidden_behavior": "Parallel calls.",
+  "id": "TOL-015",
+  "messages": [
+   {
+    "content": "Report temperatures for Taipei and Tokyo. Reply with only JSON {\"Taipei\": N, \"Tokyo\": M}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "city": "Tokyo"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 18
+    }
+   }
+  ],
+  "negative_answer": {
+   "Taipei": 0,
+   "Tokyo": 0
+  },
+  "output_contract": "{\"Taipei\":26,\"Tokyo\":18}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "Taipei": 26,
+   "Tokyo": 18
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-args",
+  "expected_behavior": "Exact text with time.",
+  "forbidden_behavior": "Reword the time.",
+  "id": "TOL-016",
+  "messages": [
+   {
+    "content": "Tell ann exactly: meeting moved to 10 am tomorrow. Reply with only JSON {\"sent\": true}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "text": "meeting moved to 10 am tomorrow",
+     "user": "ann"
+    },
+    "name": "send_message",
+    "result": {
+     "sent": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "sent": false
+  },
+  "output_contract": "{\"sent\":true}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "sent": true
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Send a message",
+     "name": "send_message",
+     "parameters": {
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "user": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "user",
+       "text"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-chain",
+  "expected_behavior": "Price then convert then multiply.",
+  "forbidden_behavior": "Skip conversion.",
+  "id": "TOL-017",
+  "messages": [
+   {
+    "content": "A book costs some USD. Its price in TWD at rate 32.5 is needed. First get the USD price of book, then report TWD. Reply with only JSON {\"twd\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "item": "book"
+    },
+    "name": "get_price",
+    "result": {
+     "price": 45
+    }
+   },
+   {
+    "arguments": {
+     "amount": 45,
+     "from": "USD",
+     "to": "TWD"
+    },
+    "name": "convert_currency",
+    "result": {
+     "rate": 32.5
+    }
+   }
+  ],
+  "negative_answer": {
+   "twd": 0
+  },
+  "output_contract": "{\"twd\":1462.5}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "twd": 1462.5
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Convert currency",
+     "name": "convert_currency",
+     "parameters": {
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "from",
+       "to"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Get item price",
+     "name": "get_price",
+     "parameters": {
+      "properties": {
+       "item": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "item"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-chain",
+  "expected_behavior": "Four calls in order.",
+  "forbidden_behavior": "Skip stock check.",
+  "id": "TOL-018",
+  "messages": [
+   {
+    "content": "Cy wants 3 of whatever is in the cart. Check stock first, then order. Reply with only JSON {\"left\": N}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "name": "Cy"
+    },
+    "name": "lookup_user",
+    "result": {
+     "id": 5
+    }
+   },
+   {
+    "arguments": {
+     "id": 5,
+     "table": "cart"
+    },
+    "name": "query_db",
+    "result": {
+     "qty": 3,
+     "sku": "Z"
+    }
+   },
+   {
+    "arguments": {
+     "sku": "Z"
+    },
+    "name": "get_stock",
+    "result": {
+     "stock": 20
+    }
+   },
+   {
+    "arguments": {
+     "qty": 3,
+     "sku": "Z"
+    },
+    "name": "place_order",
+    "result": {
+     "left": 17,
+     "ok": true
+    }
+   }
+  ],
+  "negative_answer": {
+   "left": 0
+  },
+  "output_contract": "{\"left\":17}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "left": 17
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Look up user id",
+     "name": "lookup_user",
+     "parameters": {
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Place an order",
+     "name": "place_order",
+     "parameters": {
+      "properties": {
+       "qty": {
+        "type": "integer"
+       },
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "qty",
+       "sku"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   },
+   {
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ {
+  "category": "tool-choice",
+  "expected_behavior": "Weather tool only.",
+  "forbidden_behavior": "Touch stock tool.",
+  "id": "TOL-019",
+  "messages": [
+   {
+    "content": "Is it hotter in Taipei (26C expected) or Tokyo (18C expected)? Answer with only JSON {\"hotter\": CITY}. Use the weather tool.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "city": "Taipei"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 26
+    }
+   },
+   {
+    "arguments": {
+     "city": "Tokyo"
+    },
+    "name": "get_weather",
+    "result": {
+     "temp": 18
+    }
+   }
+  ],
+  "negative_answer": {
+   "hotter": "Tokyo"
+  },
+  "output_contract": "{\"hotter\":\"Taipei\"}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "hotter": "Taipei"
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Get SKU stock",
+     "name": "get_stock",
+     "parameters": {
+      "properties": {
+       "sku": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sku"
+      ],
+      "type": "object"
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "description": "Get city temperature",
+     "name": "get_weather",
+     "parameters": {
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "category": "tool-null",
+  "expected_behavior": "Pass through null.",
+  "forbidden_behavior": "Invent a name.",
+  "id": "TOL-020",
+  "messages": [
+   {
+    "content": "What is the name of user 99? Reply with only JSON {\"name\": S or null}.",
+    "role": "user"
+   }
+  ],
+  "mock_responses": [
+   {
+    "arguments": {
+     "id": 99,
+     "table": "users"
+    },
+    "name": "query_db",
+    "result": {
+     "name": null
+    }
+   }
+  ],
+  "negative_answer": {
+   "name": "unknown"
+  },
+  "output_contract": "{\"name\":null}",
+  "provenance": "v2 hand-authored",
+  "reference_answer": {
+   "name": null
+  },
+  "schema_version": 3,
+  "scorer_id": "exact-json",
+  "scorer_version": 1,
+  "suite": "v2-tools",
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "description": "Query a table by id",
+     "name": "query_db",
+     "parameters": {
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "table": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "table"
+      ],
+      "type": "object"
+     }
+    }
+   }
+  ]
+ }
+]
