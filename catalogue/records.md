@@ -105,6 +105,14 @@
 - 報告：`reports/2026-12-16-ds1214-100test-baseline.md`、`reports/2026-12-16-ds1214-v17-100test.md`。
 - 後續：v1.8 補 7 條規則、v1.3 題庫修正 5 題見 `reports/2026-12-16-ds1214-v18-bench-v13.md`。
 
+## 2026-12-16 — DeepSeek 1214＋v1.8 四格全卷對照
+
+- 環境：Mac Studio M3 Ultra 512G／oMLX 0.8.6rc2／DeepSeek-V4.1-Flash-1214-oQ2.5h-ngram-mtp（422G、KV4、MTP depth 8、512K、Engram SSD offload）；temp 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low、thinking budget 2048；pass@1 單次。
+- 模板：原版＝oMLX 內建 `deepseek_v41` Python encoder；v1.8＝v1.6 合約＋7 條規則（no-pit-deepseek v1.8，encoder check 5＋7 項全綠）。
+- 四格：原版＋v0.1 **99/105**（ability 84／code 10／speed 5）；原版＋v1.3 **70/100**（55／10／5，turn-limit 20＋ok-sem 8＋bad-args 2）；v1.8＋v0.1 **104/105**（89／10／5，只掛 EXT-048）；v1.8＋v1.3 **94/100**（79／10／5，只掛 HOPS-004、R3L-01、R2L-05、HMATH-010、R9I-01、R2C-02）。
+- 結果檔：`results/run-20261216-ds1214-v13-original.json`、`run-20261216-ds1214-v18-v01.json`、`run-20261216-ds1214-v18-v13.json`（原版 v0.1 為 `run-20261216-ds1214-v01.json`）。
+- 報告：`reports/2026-12-16-ds1214-v18-four-grid.md`。還原：跑完原版已還原 v1.8 encoder，check 全綠、模型重載、JSON-only 冒煙過。
+
 ## 2026-12-16 — v1.3 題庫修正（5 題瑕疵）
 
 - 範圍：v1.2（100 題）5 題；其餘 95 題原樣。新目錄 `v1.3/`（自包含 cases/harness/images/runner）。
