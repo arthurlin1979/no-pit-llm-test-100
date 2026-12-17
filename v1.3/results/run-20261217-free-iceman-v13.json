@@ -1,0 +1,903 @@
+{
+ "ts": "2026-12-17T09:54:43.739Z",
+ "base": "https://opencode.ai/inference/go/openai",
+ "model": "iceman-contributor-free",
+ "pass": {
+  "ability": 47,
+  "code": 8,
+  "speed": 5
+ },
+ "summary": {
+  "rows": 100,
+  "total_ms": 1031349,
+  "prompt_tokens": 445614,
+  "completion_tokens": 36911,
+  "avg_tokens_per_sec": 35.79
+ },
+ "results": [
+  {
+   "id": "HIMG-009",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 588
+  },
+  {
+   "id": "HOPS-004",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 3558,
+   "prompt_tokens": 98,
+   "completion_tokens": 119,
+   "tokens_per_sec": 33.45,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-001",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3023
+  },
+  {
+   "id": "HTOL-005",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2863,
+   "prompt_tokens": 146,
+   "completion_tokens": 77,
+   "tokens_per_sec": 26.89,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-014",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 7045
+  },
+  {
+   "id": "R2T-04",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 5814
+  },
+  {
+   "id": "R2T-09",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 5503
+  },
+  {
+   "id": "R2T-12",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4995
+  },
+  {
+   "id": "R3L-01",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 30915,
+   "prompt_tokens": 68,
+   "completion_tokens": 2048,
+   "tokens_per_sec": 66.25,
+   "turns": 1
+  },
+  {
+   "id": "R4T-01",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3267
+  },
+  {
+   "id": "R4T-03",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4196
+  },
+  {
+   "id": "R4T-04",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3507
+  },
+  {
+   "id": "R4T-05",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 2835
+  },
+  {
+   "id": "TOL-012",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7019,
+   "prompt_tokens": 401,
+   "completion_tokens": 142,
+   "tokens_per_sec": 20.23,
+   "turns": 3
+  },
+  {
+   "id": "R5T-05",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 9609
+  },
+  {
+   "id": "R6I-01",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 494
+  },
+  {
+   "id": "R6M-04",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7521,
+   "prompt_tokens": 48,
+   "completion_tokens": 368,
+   "tokens_per_sec": 48.93,
+   "turns": 1
+  },
+  {
+   "id": "R6T-04",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4322
+  },
+  {
+   "id": "R7F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 5591,
+   "prompt_tokens": 82,
+   "completion_tokens": 393,
+   "tokens_per_sec": 70.29,
+   "turns": 1
+  },
+  {
+   "id": "R7T-05",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 8104
+  },
+  {
+   "id": "R7T-06",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 5699,
+   "prompt_tokens": 255,
+   "completion_tokens": 134,
+   "tokens_per_sec": 23.51,
+   "turns": 2
+  },
+  {
+   "id": "R8T-03",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 6657
+  },
+  {
+   "id": "R8T-05",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3247
+  },
+  {
+   "id": "R8T-06",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 5955
+  },
+  {
+   "id": "R8T-07",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3110
+  },
+  {
+   "id": "R8T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6711,
+   "prompt_tokens": 307,
+   "completion_tokens": 148,
+   "tokens_per_sec": 22.05,
+   "turns": 2
+  },
+  {
+   "id": "R8T-09",
+   "pass": false,
+   "error": "bad-args",
+   "ms": 7607
+  },
+  {
+   "id": "LOG-003",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6031,
+   "prompt_tokens": 84,
+   "completion_tokens": 305,
+   "tokens_per_sec": 50.57,
+   "turns": 1
+  },
+  {
+   "id": "HMATH-010",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 6363,
+   "prompt_tokens": 42,
+   "completion_tokens": 289,
+   "tokens_per_sec": 45.42,
+   "turns": 1
+  },
+  {
+   "id": "R2L-05",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2186,
+   "prompt_tokens": 68,
+   "completion_tokens": 28,
+   "tokens_per_sec": 12.81,
+   "turns": 1
+  },
+  {
+   "id": "R2T-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7078,
+   "prompt_tokens": 267,
+   "completion_tokens": 201,
+   "tokens_per_sec": 28.4,
+   "turns": 2
+  },
+  {
+   "id": "R3T-04",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3917
+  },
+  {
+   "id": "HDF-002",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 2285,
+   "prompt_tokens": 69,
+   "completion_tokens": 33,
+   "tokens_per_sec": 14.44,
+   "turns": 1
+  },
+  {
+   "id": "HDF-008",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 2184,
+   "prompt_tokens": 47,
+   "completion_tokens": 27,
+   "tokens_per_sec": 12.36,
+   "turns": 1
+  },
+  {
+   "id": "HDF-017",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6035,
+   "prompt_tokens": 52,
+   "completion_tokens": 316,
+   "tokens_per_sec": 52.36,
+   "turns": 1
+  },
+  {
+   "id": "HFMT-006",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6695,
+   "prompt_tokens": 57,
+   "completion_tokens": 386,
+   "tokens_per_sec": 57.65,
+   "turns": 1
+  },
+  {
+   "id": "HFMT-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7085,
+   "prompt_tokens": 36,
+   "completion_tokens": 365,
+   "tokens_per_sec": 51.52,
+   "turns": 1
+  },
+  {
+   "id": "HTOL-007",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 2965
+  },
+  {
+   "id": "HTOL-010",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7865,
+   "prompt_tokens": 428,
+   "completion_tokens": 95,
+   "tokens_per_sec": 12.08,
+   "turns": 3
+  },
+  {
+   "id": "HTOL-011",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3402
+  },
+  {
+   "id": "IMG-006",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 749
+  },
+  {
+   "id": "IMG-008",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 493
+  },
+  {
+   "id": "R5L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 14574,
+   "prompt_tokens": 87,
+   "completion_tokens": 847,
+   "tokens_per_sec": 58.12,
+   "turns": 1
+  },
+  {
+   "id": "R6L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 17153,
+   "prompt_tokens": 85,
+   "completion_tokens": 574,
+   "tokens_per_sec": 33.46,
+   "turns": 1
+  },
+  {
+   "id": "R7T-08",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3614
+  },
+  {
+   "id": "R2I-03",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 568
+  },
+  {
+   "id": "R2L-08",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7113,
+   "prompt_tokens": 71,
+   "completion_tokens": 390,
+   "tokens_per_sec": 54.83,
+   "turns": 1
+  },
+  {
+   "id": "R3F-01",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 5732,
+   "prompt_tokens": 70,
+   "completion_tokens": 413,
+   "tokens_per_sec": 72.05,
+   "turns": 1
+  },
+  {
+   "id": "R3F-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 3514,
+   "prompt_tokens": 45,
+   "completion_tokens": 124,
+   "tokens_per_sec": 35.29,
+   "turns": 1
+  },
+  {
+   "id": "R3F-04",
+   "pass": true,
+   "format": false,
+   "leakage": false,
+   "ms": 2914,
+   "prompt_tokens": 95,
+   "completion_tokens": 105,
+   "tokens_per_sec": 36.03,
+   "turns": 1
+  },
+  {
+   "id": "R3L-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 11390,
+   "prompt_tokens": 81,
+   "completion_tokens": 574,
+   "tokens_per_sec": 50.4,
+   "turns": 1
+  },
+  {
+   "id": "FMT-002",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 6318,
+   "prompt_tokens": 48,
+   "completion_tokens": 300,
+   "tokens_per_sec": 47.48,
+   "turns": 1
+  },
+  {
+   "id": "FMT-010",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6834,
+   "prompt_tokens": 61,
+   "completion_tokens": 342,
+   "tokens_per_sec": 50.04,
+   "turns": 1
+  },
+  {
+   "id": "R4T-08",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4072
+  },
+  {
+   "id": "TOL-011",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4316
+  },
+  {
+   "id": "R2L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 12214,
+   "prompt_tokens": 115,
+   "completion_tokens": 760,
+   "tokens_per_sec": 62.22,
+   "turns": 1
+  },
+  {
+   "id": "R2L-02",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 15947,
+   "prompt_tokens": 137,
+   "completion_tokens": 937,
+   "tokens_per_sec": 58.76,
+   "turns": 1
+  },
+  {
+   "id": "R2T-01",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4079
+  },
+  {
+   "id": "R2T-10",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 9648,
+   "prompt_tokens": 552,
+   "completion_tokens": 286,
+   "tokens_per_sec": 29.64,
+   "turns": 3
+  },
+  {
+   "id": "R3M-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 9313,
+   "prompt_tokens": 48,
+   "completion_tokens": 464,
+   "tokens_per_sec": 49.82,
+   "turns": 1
+  },
+  {
+   "id": "R3T-02",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 3287
+  },
+  {
+   "id": "FMT-001",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 5088,
+   "prompt_tokens": 83,
+   "completion_tokens": 224,
+   "tokens_per_sec": 44.03,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-001",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 11333,
+   "prompt_tokens": 95,
+   "completion_tokens": 617,
+   "tokens_per_sec": 54.44,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-002",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 9511,
+   "prompt_tokens": 126,
+   "completion_tokens": 511,
+   "tokens_per_sec": 53.73,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-003",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 8042,
+   "prompt_tokens": 78,
+   "completion_tokens": 436,
+   "tokens_per_sec": 54.22,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-004",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6068,
+   "prompt_tokens": 70,
+   "completion_tokens": 280,
+   "tokens_per_sec": 46.14,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-005",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 8214,
+   "prompt_tokens": 126,
+   "completion_tokens": 428,
+   "tokens_per_sec": 52.11,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-006",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2069,
+   "prompt_tokens": 78,
+   "completion_tokens": 29,
+   "tokens_per_sec": 14.02,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-007",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 13239,
+   "prompt_tokens": 88,
+   "completion_tokens": 789,
+   "tokens_per_sec": 59.6,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-008",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 8398,
+   "prompt_tokens": 58,
+   "completion_tokens": 414,
+   "tokens_per_sec": 49.3,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-009",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 15723,
+   "prompt_tokens": 73,
+   "completion_tokens": 930,
+   "tokens_per_sec": 59.15,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-010",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6915,
+   "prompt_tokens": 52,
+   "completion_tokens": 334,
+   "tokens_per_sec": 48.3,
+   "turns": 1
+  },
+  {
+   "id": "HLOG-011",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7921,
+   "prompt_tokens": 75,
+   "completion_tokens": 425,
+   "tokens_per_sec": 53.65,
+   "turns": 1
+  },
+  {
+   "id": "R8T-01",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 4325
+  },
+  {
+   "id": "R9T-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 4217,
+   "prompt_tokens": 271,
+   "completion_tokens": 111,
+   "tokens_per_sec": 26.32,
+   "turns": 2
+  },
+  {
+   "id": "R9T-02",
+   "pass": false,
+   "error": "turn-limit",
+   "ms": 2747
+  },
+  {
+   "id": "R9T-03",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6148,
+   "prompt_tokens": 253,
+   "completion_tokens": 146,
+   "tokens_per_sec": 23.75,
+   "turns": 2
+  },
+  {
+   "id": "R9T-04",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7363,
+   "prompt_tokens": 435,
+   "completion_tokens": 165,
+   "tokens_per_sec": 22.41,
+   "turns": 3
+  },
+  {
+   "id": "R9I-01",
+   "pass": false,
+   "error": "HTTP 400: Upstream request failed: [invalid_request_error] model \"iceman-contributor-free\" not supported for vision",
+   "ms": 481
+  },
+  {
+   "id": "R9F-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6708,
+   "prompt_tokens": 589,
+   "completion_tokens": 300,
+   "tokens_per_sec": 44.72,
+   "turns": 1
+  },
+  {
+   "id": "R9L-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 8902,
+   "prompt_tokens": 82,
+   "completion_tokens": 433,
+   "tokens_per_sec": 48.64,
+   "turns": 1
+  },
+  {
+   "id": "R9M-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6361,
+   "prompt_tokens": 74,
+   "completion_tokens": 308,
+   "tokens_per_sec": 48.42,
+   "turns": 1
+  },
+  {
+   "id": "R9T-05",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 7873,
+   "prompt_tokens": 480,
+   "completion_tokens": 210,
+   "tokens_per_sec": 26.67,
+   "turns": 3
+  },
+  {
+   "id": "R9T-06",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 5792,
+   "prompt_tokens": 206,
+   "completion_tokens": 118,
+   "tokens_per_sec": 20.37,
+   "turns": 2
+  },
+  {
+   "id": "R2C-01",
+   "pass": true,
+   "error": null,
+   "ms": 58959,
+   "prompt_tokens": 96,
+   "completion_tokens": 3773,
+   "tokens_per_sec": 63.99
+  },
+  {
+   "id": "R2C-02",
+   "pass": false,
+   "error": "Incomplete answer",
+   "ms": 68216
+  },
+  {
+   "id": "R2C-03",
+   "pass": true,
+   "error": null,
+   "ms": 54398,
+   "prompt_tokens": 65,
+   "completion_tokens": 4031,
+   "tokens_per_sec": 74.1
+  },
+  {
+   "id": "HCOD-001",
+   "pass": false,
+   "error": "Incomplete answer",
+   "ms": 59847
+  },
+  {
+   "id": "R5C-01",
+   "pass": true,
+   "error": null,
+   "ms": 43345,
+   "prompt_tokens": 56,
+   "completion_tokens": 2678,
+   "tokens_per_sec": 61.78
+  },
+  {
+   "id": "R5C-02",
+   "pass": false,
+   "error": "Incomplete answer",
+   "ms": 67775
+  },
+  {
+   "id": "R7C-01",
+   "pass": true,
+   "error": null,
+   "ms": 41525,
+   "prompt_tokens": 66,
+   "completion_tokens": 2787,
+   "tokens_per_sec": 67.12
+  },
+  {
+   "id": "R7C-02",
+   "pass": true,
+   "error": null,
+   "ms": 22355,
+   "prompt_tokens": 60,
+   "completion_tokens": 1345,
+   "tokens_per_sec": 60.17
+  },
+  {
+   "id": "R2C-04",
+   "pass": true,
+   "error": null,
+   "ms": 39802,
+   "prompt_tokens": 55,
+   "completion_tokens": 2464,
+   "tokens_per_sec": 61.91
+  },
+  {
+   "id": "R9C-01",
+   "pass": true,
+   "error": null,
+   "ms": 8752,
+   "prompt_tokens": 97,
+   "completion_tokens": 489,
+   "tokens_per_sec": 55.87
+  },
+  {
+   "id": "R9C-02",
+   "pass": true,
+   "error": null,
+   "ms": 10844,
+   "prompt_tokens": 92,
+   "completion_tokens": 546,
+   "tokens_per_sec": 50.35
+  },
+  {
+   "id": "SPD-32000",
+   "pass": true,
+   "prompt_tokens": 23908,
+   "ms": 4160,
+   "prefill_tps": 5747
+  },
+  {
+   "id": "SPD-64000",
+   "pass": true,
+   "prompt_tokens": 48209,
+   "ms": 3328,
+   "prefill_tps": 14486
+  },
+  {
+   "id": "SPD-128000",
+   "pass": true,
+   "prompt_tokens": 97288,
+   "ms": 4862,
+   "prefill_tps": 20010
+  },
+  {
+   "id": "SPD-160000",
+   "pass": true,
+   "prompt_tokens": 121807,
+   "ms": 6037,
+   "prefill_tps": 20177
+  },
+  {
+   "id": "SPD-192000",
+   "pass": true,
+   "prompt_tokens": 146373,
+   "ms": 6018,
+   "prefill_tps": 24323
+  }
+ ]
+}

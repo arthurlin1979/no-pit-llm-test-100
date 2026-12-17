@@ -118,3 +118,13 @@
 - 範圍：v1.2（100 題）5 題；其餘 95 題原樣。新目錄 `v1.3/`（自包含 cases/harness/images/runner）。
 - 修法：HTOL-005 佔位符題面改 JSON boolean；HTOL-010 `query_db` 表名描述＋enum `user`；HDF-008 改 official NATO、ref `Alfa/Bravo/Charlie`；R2C-01 題面移除 `-> float`、奇數 int 偶數 float、測資 `[[0,0],[0]]`；R9C-02 空串回整數 0、測資非整數均值。
 - 驗證：`v1.3/runner/run.mjs --dry` 通過；R2C-01 ref 6/6、R9C-02 ref 5/5（Docker grader）；DeepSeek 1214＋no-pit-deepseek v1.8 重測 5 題 **5/5 PASS**（`v1.3/results/retest-v13-5q.json`，單次、temp 1.0 seed 42）。
+
+## 2026-12-17 — OpenCode Go 免費模型雙卷裸考（subq-savant-1.4-free／iceman-contributor-free）
+
+- 環境：OpenCode Go 上游 `/v1/chat/completions`（兩個限時免費模型）；裸考（無模板）、pass@1 單次、temp 1.0／top_p 0.95／seed 42／reasoning_effort low；max_tokens ability 2048／code 4096／speed 256。閘道拒收 top_k 故省略；加 `User-Agent` 與 `x-opencode-session`，429／5xx 指數退避（iceman 共 5 次 429 皆重試成功）。
+- subq-savant-1.4-free：困難 v1.3 **69/100**（ability 53/84＋code 11/11＋speed 5/5；turn-limit 17、語義錯 8、bad-args 3、工具錯 3、視覺 3/6）；簡單 v0.1 **101/105**（86/89＋10/11＋5/5；失敗 EXT-054、EXT-028、EXT-036、EXT-048）。
+- iceman-contributor-free：困難 v1.3 **60/100**（47/84＋8/11＋5/5；視覺 0/6 全 400、turn-limit 22、語義錯 4、bad-args 5、code Incomplete 3）；簡單 v0.1 **96/105**（84/89＋7/11＋5/5；能力 5 題＋code 4 題）。
+- 對照（同卷）：困難 v1.3 DeepSeek 1214 原版裸奔 70、v1.8 94；簡單 v0.1 DS 原版裸奔 99、v1.8 104、Q5＋v9 103、Q5 裸奔 76。
+- 診斷（非主卷口徑）：max_tokens 8192 單題重跑，iceman 困難 3 題 code 全過（可到 11/11）＋R3L-01 過、簡單 EXT-038／EXT-041 全過（EXT-048 仍敗）；subq R3L-01 過、R2L-05 仍吃滿 8192 空回應。
+- 結果檔：`v1.3/results/run-20261217-free-{subq,iceman}-v13.json`、`v0.1/results/run-20261217-free-{subq,iceman}-v01.json`。
+- 報告：`reports/2026-12-17-free-models-100test.md`。

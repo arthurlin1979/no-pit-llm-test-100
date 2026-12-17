@@ -50,3 +50,4 @@
 - R9C-02：題面空串回整數 0；ref 空串回 `0`；測資改非整數均值（1.5／5.5／-0.5／26.25）＋空串 `0`。狀態：有效（ref 5/5、模型 5/5）。
 - 模型重測（DeepSeek 1214＋no-pit-deepseek v1.8，2026-12-16）：5/5（見 `v1.3/results/retest-v13-5q.json`；單次重測）。
 - 全卷四格（2026-12-16，DeepSeek 1214）：原版 v0.1 99/105、v1.3 70/100；v1.8 v0.1 104/105、v1.3 94/100。狀態：有效（pass@1 單次，見 `reports/2026-12-16-ds1214-v18-four-grid.md`）。
+- 免費模型雙卷（2026-12-17，OpenCode Go API，裸考）：subq-savant-1.4-free 困難 69/100、簡單 101/105；iceman-contributor-free 困難 60/100、簡單 96/105。狀態：有效（pass@1 單次，見 `reports/2026-12-17-free-models-100test.md`）。
