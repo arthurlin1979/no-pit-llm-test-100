@@ -67,7 +67,7 @@ const deepEqual = (x, y) => {
   return kx.length === ky.length && kx.every(k => deepEqual(x[k], y[k]));
 };
 
-async function chat(messages, tools, maxTokens = 2048) {
+async function chat(messages, tools, maxTokens = 8192) {
   const body = { model: MODEL, messages, max_tokens: maxTokens, temperature: 1.0, top_p: 0.95, top_k: 20, seed: 42, reasoning_effort: 'low' };
   if (tools?.length) body.tools = tools.map(t => ({ type: t.type, function: t.function }));
   const t0 = Date.now();
@@ -124,7 +124,7 @@ for (const c of code) {
   let final = null, finish = null, totMs = 0, pt = 0, ct = 0;
   for (let t = 0; t < 3; t++) {
     const t0 = Date.now();
-    const { msg, usage, err } = await chat(c.messages.map(m => ({ role: m.role, content: m.content })), [], 4096);
+    const { msg, usage, err } = await chat(c.messages.map(m => ({ role: m.role, content: m.content })), [], 8192);
     totMs += Date.now() - t0;
     if (usage) { pt += usage.prompt_tokens || 0; ct += usage.completion_tokens || 0; }
     if (err || !msg) { finish = 'error'; break; }

@@ -128,3 +128,12 @@
 - 診斷（非主卷口徑）：max_tokens 8192 單題重跑，iceman 困難 3 題 code 全過（可到 11/11）＋R3L-01 過、簡單 EXT-038／EXT-041 全過（EXT-048 仍敗）；subq R3L-01 過、R2L-05 仍吃滿 8192 空回應。
 - 結果檔：`v1.3/results/run-20261217-free-{subq,iceman}-v13.json`、`v0.1/results/run-20261217-free-{subq,iceman}-v01.json`。
 - 報告：`reports/2026-12-17-free-models-100test.md`。
+
+## 2026-12-20 — 5096 Basalt DQ6_K（官方 NVFP4-DQ6_K＋strict-v9 模板＋ESP，pass@1）
+
+- 環境：Basalt v0.10.0（commit a4cfc94f79），5096 RTX 5090 32GB＋Ryzen 5 7500F＋188GiB RAM，Qwen3.8-FN-NVFP4-DQ6_K.basalt（官方原版權重，patch strict-v9 後 131,684,400,380 bytes）＋ESP cvec（layers 4–44，project，per-layer）；ctx 524288、kv int8、kv-resident 32768、vision dynamic、max-running 1、spec 8；測試期間已移出 LiteLLM pool。
+- 採樣：temp 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low；max_tokens 8192（v0.1 runner 目前工作樹；code 8192）。
+- 簡單版 v0.1：**102/105**（ability 87/89＋code 10/11＋speed 5/5）。失敗：EXT-036、EXT-044（格式判定）、EXT-048（code）。首次執行缺 Docker image `node:24.18.0-bookworm`，code 11 題全被 grader 拒絕（環境問題）；`docker pull` 後以相同參數重問 code（10/11 PASS）並合併。原始缺圖版：`v0.1/results/run-20261220-5096-basalt-dq6k-v01.nodocker.json`；code 重測：`v0.1/results/run-20261220-5096-basalt-dq6k-v01-code.json`；合併最終：`v0.1/results/run-20261220-5096-basalt-dq6k-v01.json`。
+- 困難版 v1.3：**90/100**（ability 74/84＋code 11/11＋speed 5/5）。工具 37/39（TOL-012、HTOL-010 unexpected-tool）；視覺 3/6（HIMG-009、IMG-006、R9I-01 語義錯）；其他失敗：HMATH-010、R2L-05、HFMT-011、R9F-01（語義）、HDF-008（格式）。結果檔：`v1.3/results/run-20261220-5096-basalt-dq6k-v13.json`。
+- 速度：v0.1 全卷 357.5s、prompt 680,394／completion 32,174、平均 90.0 tok/s、ability 中位 98.8 tok/s（38.4–183.7）；v1.3 全卷 416.0s、prompt 832,991／completion 35,668、平均 85.75 tok/s、ability 中位 82.7 tok/s（34.9–252.4）。SPD prefill（32K→192K）：v0.1 5,755／8,636／16,058／20,013／24,031 ms（5,606→8,109 tok/s）；v1.3 5,225／8,508／15,953／19,980／24,018 ms（6,174→8,113 tok/s）；兩卷 SPD 全 PASS。
+- 報告：`reports/2026-12-20-5096-basalt-dq6k-100test.md`。備註：v0.1 102/105 與 5094 Strata Q5＋v9 的 103/105（無 ESP）相差 1 分，屬 temp 1.0 單跑噪聲；v1.2 舊卷 Q5＋v9 87/100 與 v1.3 修正卷不可直接比。

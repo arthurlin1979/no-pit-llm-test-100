@@ -1,0 +1,153 @@
+{
+ "ts": "2026-12-20T02:33:05.448Z",
+ "base": "http://10.0.1.28:8080",
+ "model": "qwen3.8-flash-next-unsloth-ud-q5_k_xl",
+ "pass": {
+  "ability": 0,
+  "code": 10,
+  "speed": 5
+ },
+ "summary": {
+  "rows": 16,
+  "total_ms": 60419,
+  "prompt_tokens": 587351,
+  "completion_tokens": 7101,
+  "avg_tokens_per_sec": 117.53
+ },
+ "results": [
+  {
+   "id": "EXT-037",
+   "pass": true,
+   "error": null,
+   "ms": 7484,
+   "prompt_tokens": 325,
+   "completion_tokens": 891,
+   "tokens_per_sec": 119.05
+  },
+  {
+   "id": "EXT-038",
+   "pass": true,
+   "error": null,
+   "ms": 2875,
+   "prompt_tokens": 305,
+   "completion_tokens": 328,
+   "tokens_per_sec": 114.09
+  },
+  {
+   "id": "EXT-040",
+   "pass": true,
+   "error": null,
+   "ms": 1948,
+   "prompt_tokens": 286,
+   "completion_tokens": 254,
+   "tokens_per_sec": 130.39
+  },
+  {
+   "id": "EXT-041",
+   "pass": true,
+   "error": null,
+   "ms": 3657,
+   "prompt_tokens": 291,
+   "completion_tokens": 549,
+   "tokens_per_sec": 150.12
+  },
+  {
+   "id": "EXT-042",
+   "pass": true,
+   "error": null,
+   "ms": 3555,
+   "prompt_tokens": 331,
+   "completion_tokens": 382,
+   "tokens_per_sec": 107.45
+  },
+  {
+   "id": "EXT-043",
+   "pass": true,
+   "error": null,
+   "ms": 3050,
+   "prompt_tokens": 294,
+   "completion_tokens": 333,
+   "tokens_per_sec": 109.18
+  },
+  {
+   "id": "EXT-045",
+   "pass": true,
+   "error": null,
+   "ms": 1802,
+   "prompt_tokens": 311,
+   "completion_tokens": 250,
+   "tokens_per_sec": 138.73
+  },
+  {
+   "id": "EXT-047",
+   "pass": true,
+   "error": null,
+   "ms": 7696,
+   "prompt_tokens": 324,
+   "completion_tokens": 1166,
+   "tokens_per_sec": 151.51
+  },
+  {
+   "id": "EXT-048",
+   "pass": false,
+   "error": null,
+   "ms": 6112,
+   "prompt_tokens": 358,
+   "completion_tokens": 847,
+   "tokens_per_sec": 138.58
+  },
+  {
+   "id": "EXT-049",
+   "pass": true,
+   "error": null,
+   "ms": 7759,
+   "prompt_tokens": 323,
+   "completion_tokens": 1249,
+   "tokens_per_sec": 160.97
+  },
+  {
+   "id": "EXT-050",
+   "pass": true,
+   "error": null,
+   "ms": 6607,
+   "prompt_tokens": 343,
+   "completion_tokens": 852,
+   "tokens_per_sec": 128.95
+  },
+  {
+   "id": "SPD-32000",
+   "pass": true,
+   "prompt_tokens": 32261,
+   "ms": 2104,
+   "prefill_tps": 15333
+  },
+  {
+   "id": "SPD-64000",
+   "pass": true,
+   "prompt_tokens": 64615,
+   "ms": 1456,
+   "prefill_tps": 44378
+  },
+  {
+   "id": "SPD-128000",
+   "pass": true,
+   "prompt_tokens": 129776,
+   "ms": 1475,
+   "prefill_tps": 87984
+  },
+  {
+   "id": "SPD-160000",
+   "pass": true,
+   "prompt_tokens": 162340,
+   "ms": 1305,
+   "prefill_tps": 124398
+  },
+  {
+   "id": "SPD-192000",
+   "pass": true,
+   "prompt_tokens": 194868,
+   "ms": 1534,
+   "prefill_tps": 127033
+  }
+ ]
+}
