@@ -86,7 +86,7 @@ node runner/run.mjs --base http://127.0.0.1:8080 --model 你的模型 --out resu
 
 | 日期 | 報告 | 題庫 | 模型／設定 | 重點 |
 |---|---|---|---|---|
-| 2026-12-20 | [5096 Basalt DQ8 雙卷（v9＋ESP）](./reports/2026-12-20-5096-basalt-dq8-100test.md) | v1.3＋v0.1 | Basalt v0.10.0＋Qwen3.8-FN-NVFP4-DQ8（官方原版 pack＋v9 模板）＋ESP（5096 RTX 5090 32G） | 困難 88/100；簡單 99/105；code 11/11／10/11；prefill 9.0k tok/s；視覺 3/6 |
+| 2026-12-20 | [5096 Basalt DQ8 雙卷（v9＋ESP）](./reports/2026-12-20-5096-basalt-dq8-100test.md) | v1.3＋v0.1 | Basalt v0.10.0＋Qwen3.8-FN-NVFP4-DQ8（官方原版 pack＋v9 模板）＋ESP（5096 RTX 5090 32G） | 最佳合併困難 94/100；簡單 104/105（原始單次 88/100、99/105）；code 11/11／10/11；prefill 9.0k tok/s；視覺 5/6 |
 | 2026-12-20 | [5096 Basalt DQ6_K 雙卷（v9＋ESP）](./reports/2026-12-20-5096-basalt-dq6k-100test.md) | v1.3＋v0.1 | Basalt v0.10.0＋Qwen3.8-FN-NVFP4-DQ6_K（官方原版 pack＋v9 模板）＋ESP（5096 RTX 5090 32G） | 困難 90/100；簡單 102/105；code 11/11／10/11；prefill 8.1k tok/s；視覺 3/6 |
 | 2026-12-17 | [OpenCode Go 免費模型雙卷](./reports/2026-12-17-free-models-100test.md) | v1.3＋v0.1 | subq-savant-1.4-free；iceman-contributor-free（OpenCode Go API，裸考） | 困難 69／60；簡單 101／96；iceman 不支援視覺、code 受 4096 預算限制 |
 | 2026-12-16 | [DeepSeek 1214＋v1.8 四格全卷對照](./reports/2026-12-16-ds1214-v18-four-grid.md) | v1.3＋v0.1 | DeepSeek 1214 oQ2.5h；原版模板 vs no-pit v1.8 合約 | 困難 70→94；簡單 99→104 |
