@@ -1,0 +1,140 @@
+{
+ "ts": "2026-12-20T03:31:12.816Z",
+ "base": "http://10.0.1.28:8080",
+ "model": "qwen3.8-flash-next-unsloth-ud-q5_k_xl",
+ "pass": {
+  "ability": 5,
+  "code": 0,
+  "speed": 0
+ },
+ "summary": {
+  "rows": 11,
+  "total_ms": 45045,
+  "prompt_tokens": 22121,
+  "completion_tokens": 5084,
+  "avg_tokens_per_sec": 112.86
+ },
+ "results": [
+  {
+   "id": "HIMG-009",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 8941,
+   "prompt_tokens": 773,
+   "completion_tokens": 981,
+   "tokens_per_sec": 109.72,
+   "turns": 1
+  },
+  {
+   "id": "HOPS-004",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 1615,
+   "prompt_tokens": 615,
+   "completion_tokens": 104,
+   "tokens_per_sec": 64.4,
+   "turns": 1
+  },
+  {
+   "id": "R4T-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 6862,
+   "prompt_tokens": 12494,
+   "completion_tokens": 523,
+   "tokens_per_sec": 76.22,
+   "turns": 7
+  },
+  {
+   "id": "TOL-012",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 3851,
+   "prompt_tokens": 4001,
+   "completion_tokens": 241,
+   "tokens_per_sec": 62.58,
+   "turns": 3
+  },
+  {
+   "id": "HMATH-010",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 1689,
+   "prompt_tokens": 571,
+   "completion_tokens": 124,
+   "tokens_per_sec": 73.42,
+   "turns": 1
+  },
+  {
+   "id": "HDF-002",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 1130,
+   "prompt_tokens": 599,
+   "completion_tokens": 53,
+   "tokens_per_sec": 46.9,
+   "turns": 1
+  },
+  {
+   "id": "HDF-008",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 1010,
+   "prompt_tokens": 191,
+   "completion_tokens": 36,
+   "tokens_per_sec": 35.64,
+   "turns": 1
+  },
+  {
+   "id": "HFMT-011",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 1451,
+   "prompt_tokens": 181,
+   "completion_tokens": 90,
+   "tokens_per_sec": 62.03,
+   "turns": 1
+  },
+  {
+   "id": "IMG-006",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 8378,
+   "prompt_tokens": 773,
+   "completion_tokens": 1377,
+   "tokens_per_sec": 164.36,
+   "turns": 1
+  },
+  {
+   "id": "R9I-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 5607,
+   "prompt_tokens": 773,
+   "completion_tokens": 918,
+   "tokens_per_sec": 163.72,
+   "turns": 1
+  },
+  {
+   "id": "R9F-01",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 4511,
+   "prompt_tokens": 1150,
+   "completion_tokens": 637,
+   "tokens_per_sec": 141.21,
+   "turns": 1
+  }
+ ]
+}
