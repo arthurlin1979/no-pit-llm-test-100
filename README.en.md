@@ -86,6 +86,7 @@ All benchmark reports currently in the repo, newest first (click a report for co
 
 | Date | Report | Paper | Model / setup | Highlights |
 |---|---|---|---|---|
+| 2026-12-20 | [5096 Basalt DQ8, both papers (v9 + ESP)](./reports/2026-12-20-5096-basalt-dq8-100test.md) | v1.3 + v0.1 | Basalt v0.10.0 + Qwen3.8-FN-NVFP4-DQ8 (official pack + v9 template) + ESP (5096 RTX 5090 32G) | Hard 88/100; easy 99/105; code 11/11 / 10/11; prefill 9.0k tok/s; vision 3/6 |
 | 2026-12-20 | [5096 Basalt DQ6_K, both papers (v9 + ESP)](./reports/2026-12-20-5096-basalt-dq6k-100test.md) | v1.3 + v0.1 | Basalt v0.10.0 + Qwen3.8-FN-NVFP4-DQ6_K (official pack + v9 template) + ESP (5096 RTX 5090 32G) | Hard 90/100; easy 102/105; code 11/11 / 10/11; prefill 8.1k tok/s; vision 3/6 |
 | 2026-12-17 | [OpenCode Go free models, both papers](./reports/2026-12-17-free-models-100test.md) | v1.3 + v0.1 | subq-savant-1.4-free; iceman-contributor-free (OpenCode Go API, raw run) | Hard 69 / 60; easy 101 / 96; iceman has no vision support and hit the 4096 code budget |
 | 2026-12-16 | [DeepSeek 1214 + v1.8 four-grid comparison](./reports/2026-12-16-ds1214-v18-four-grid.md) | v1.3 + v0.1 | DeepSeek 1214 oQ2.5h; original template vs no-pit v1.8 contract | Hard 70 -> 94; easy 99 -> 104 |

@@ -137,3 +137,13 @@
 - 困難版 v1.3：**90/100**（ability 74/84＋code 11/11＋speed 5/5）。工具 37/39（TOL-012、HTOL-010 unexpected-tool）；視覺 3/6（HIMG-009、IMG-006、R9I-01 語義錯）；其他失敗：HMATH-010、R2L-05、HFMT-011、R9F-01（語義）、HDF-008（格式）。結果檔：`v1.3/results/run-20261220-5096-basalt-dq6k-v13.json`。
 - 速度：v0.1 全卷 357.5s、prompt 680,394／completion 32,174、平均 90.0 tok/s、ability 中位 98.8 tok/s（38.4–183.7）；v1.3 全卷 416.0s、prompt 832,991／completion 35,668、平均 85.75 tok/s、ability 中位 82.7 tok/s（34.9–252.4）。SPD prefill（32K→192K）：v0.1 5,755／8,636／16,058／20,013／24,031 ms（5,606→8,109 tok/s）；v1.3 5,225／8,508／15,953／19,980／24,018 ms（6,174→8,113 tok/s）；兩卷 SPD 全 PASS。
 - 報告：`reports/2026-12-20-5096-basalt-dq6k-100test.md`。備註：v0.1 102/105 與 5094 Strata Q5＋v9 的 103/105（無 ESP）相差 1 分，屬 temp 1.0 單跑噪聲；v1.2 舊卷 Q5＋v9 87/100 與 v1.3 修正卷不可直接比。
+
+## 2026-12-20 — 5096 Basalt DQ8（官方 NVFP4-DQ8＋strict-v9 模板＋ESP，pass@1）
+
+- 環境：Basalt v0.10.0（commit a4cfc94f79），5096 RTX 5090 32GB＋Ryzen 5 7500F＋188GiB RAM，Qwen3.8-FN-NVFP4-DQ8.basalt（官方原版權重，patch strict-v9 後 132,368,071,932 bytes）＋ESP cvec（layers 4–44，project，per-layer）；ctx 524288、kv int8、kv-resident 32768、vision dynamic、max-running 1、spec 8；測試期間不在 LiteLLM pool。
+- 引擎載入：loaded 85.5GiB（cuda0 27.7GiB＋RAM 57.8GiB，0 SSD）、40.8s。
+- 採樣：temp 1.0、top_p 0.95、top_k 20、seed 42、reasoning_effort low；pass@1 單次。
+- 簡單版 v0.1：**99/105**（ability 85/89＋code 10/11＋speed 4/5）。失敗：EXT-001、EXT-021、EXT-030（語義）、EXT-035（格式）、EXT-048（code）、SPD-128000（探針答案未中；重測 3/3 PASS）。結果檔：`v0.1/results/run-20261220-5096-basalt-dq8-v01.json`。
+- 困難版 v1.3：**88/100**（ability 73/84＋code 11/11＋speed 4/5）。工具 37/39（R4T-01、TOL-012 unexpected-tool）；視覺 3/6（HIMG-009、IMG-006、R9I-01 語義錯）；其他失敗：HDF-002、HDF-008（格式）、HOPS-004、HMATH-010、HFMT-011、R9F-01（語義）、SPD-160000（探針答案未中；重測 3/3 PASS）。結果檔：`v1.3/results/run-20261220-5096-basalt-dq8-v13.json`。
+- 速度：v0.1 全卷 363.6s、prompt 680,394／completion 33,293、平均 91.55 tok/s、ability weighted 106.2／中位 101.37 tok/s；v1.3 全卷 410.3s、prompt 824,501／completion 34,072、平均 83.04 tok/s、ability weighted 97.5／中位 79.68 tok/s。SPD prefill（32K→192K）：v0.1 5,315／7,785／14,503／18,159／21,557 ms（6,070→9,040 tok/s，4/5 PASS）；v1.3 4,847／7,710／14,515／17,994／21,611 ms（6,656→9,017 tok/s，4/5 PASS）。
+- 對照 DQ6_K：v0.1 102→99、v1.3 90→88；decode 略慢、SPD prefill 約快 10–11%；兩者差距在 temp 1.0 單跑噪聲範圍內，DQ8 無分數優勢。報告：`reports/2026-12-20-5096-basalt-dq8-100test.md`。
