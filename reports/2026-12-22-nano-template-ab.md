@@ -4,6 +4,7 @@
 
 - **困難卷 v1.3：71/100 → 89/100（+18）**，逐題對照 0 退步。能力 57/84 → **74/84**、code 9/11 → **10/11**、speed 5/5 不變。
 - 簡單卷 v0.1：100/105 → 99/105（−1，EXT-031，屬 temp 抖動；工具題本來就幾乎全過，模板沒發揮空間）。
+- **合併最佳（失敗題重測，2026-12-22 後續）**：困難卷 89 → **90/100**（＋R3T-02）、簡單卷 99 → **101/105**（＋EXT-021、EXT-031）；與 Qwen DQ8＋v9 合併最佳（94/100、104/105）差 3–4 題。詳見下方「失敗題重測」一節。
 - 子集先行驗證（原生模板全滅的 20 題工具題）：**16/20 翻盤**，其中 turn-limit 15 題全數翻盤；全卷複測時 R4T-04、R3T-02 又失敗（bad-args／turn-limit），顯示 temp 1.0 下約 ±2 題抖動。
 - 模板改法（重點）：**不動原生外殼**（`[THINK]...[/THINK]`、`[TOOL_CALLS]名稱[ARGS]參數`、`[MODEL_SETTINGS]` effort 注入），只在有 tools 時於 `[SYSTEM_PROMPT]` 內注入 6 條紀律規則；無 system 訊息時自動補一個 system 區塊；無工具的純文字對話完全不注入。
 
@@ -40,10 +41,19 @@
 - 答案錯類失敗（知識／推理）模板無法修；bad-args 仍剩 3 題，屬參數層細節（值格式／鍵名），後續可針對失敗樣本再收緊規則文字，但邊際效益遞減。
 - Basalt 路徑同理可套用：官方 pack 內建原生格式，紀律規則應以 pack 尾端同名區段 patch 方式注入（保留 `[THINK]`／`[TOOL_CALLS]` 外殼），並以同套子集先驗證再測全卷。
 
+## 失敗題重測與合併最佳（2026-12-22 後續）
+
+方法：比照 DQ8 合併最佳口徑，以同一紀律模板重跑主跑失敗題（`run-subset.mjs`＋`ONLY_IDS`，其餘參數相同），合併最佳 = 主跑通過 ＋ 重測翻盤。
+
+- 困難卷 v1.3：重測 11 題（R2T-09、R3L-01、R4T-04、TOL-012、R7F-01、R8T-06、HMATH-010、R2L-05、IMG-006、R3T-02、R2C-02），僅 **R3T-02 翻盤**（turn-limit→PASS），其餘仍失敗（bad-args R2T-09／R4T-04／R8T-06、unexpected-tool TOL-012、答案錯 R3L-01／R7F-01／HMATH-010／R2L-05／IMG-006、code R2C-02）。合併最佳 = **90/100**（ability 75/84、code 10/11、speed 5/5）。
+- 簡單卷 v0.1：重測 6 題（EXT-019、EXT-021、EXT-030、EXT-031、EXT-036、EXT-048），翻盤 2 題（**EXT-021、EXT-031**，後者即模板全卷的退步題、重測又過），仍失敗 EXT-019、EXT-030、EXT-036、EXT-048。合併最佳 = **101/105**（ability 86/89、code 10/11、speed 5/5）。
+- 抖動註記：R3T-02 三次結果為 FAIL（原生）→ PASS（子集）→ FAIL（全卷）→ PASS（重測），屬不穩定題；合併最佳帶有 temp 1.0 的樂觀偏差，僅供與 Qwen DQ8 合併口徑對照，正式能力仍以單次主跑（困難 89、簡單 99）為準。
+
 ## 原始結果與模板檔
 
 - 子集：`v1.3/results/run-20261222-nano-v13-tpl-subset20.json`
 - 困難卷全卷：`v1.3/results/run-20261222-nano-v13-tpl.json`
 - 簡單卷全卷：`v0.1/results/run-20261222-nano-v01-tpl.json`
+- 失敗題重測：`v1.3/results/run-20261222-nano-v13-tpl-retest.json`、`v0.1/results/run-20261222-nano-v01-tpl-retest.json`
 - 模板檔：`nano-discipline-template.jinja`（repo 根目錄，與模型目錄內寫入版逐字相同）
 - 口徑：pass@1 單次（runner 標準參數、reasoning_effort low、seed 42）；Mac oMLX／M3 Ultra；設定 512K、MTP depth 3、SpecPrefill 關（見 `2026-12-22-nano-100test.md`）。

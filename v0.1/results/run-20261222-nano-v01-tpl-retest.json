@@ -1,0 +1,118 @@
+{
+ "ts": "2026-12-21T19:36:13.198Z",
+ "base": "http://127.0.0.1:8000",
+ "model": "NemoChonk-Nano-95B-A7B-Uncensored-oQ4e-mtp",
+ "pass": {
+  "ability": 2,
+  "code": 0,
+  "speed": 5
+ },
+ "summary": {
+  "rows": 11,
+  "total_ms": 39354,
+  "prompt_tokens": 456192,
+  "completion_tokens": 2215,
+  "avg_tokens_per_sec": 56.28
+ },
+ "results": [
+  {
+   "id": "EXT-019",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 1668,
+   "prompt_tokens": 134,
+   "completion_tokens": 122,
+   "tokens_per_sec": 73.14,
+   "turns": 1
+  },
+  {
+   "id": "EXT-021",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2757,
+   "prompt_tokens": 127,
+   "completion_tokens": 279,
+   "tokens_per_sec": 101.2,
+   "turns": 1
+  },
+  {
+   "id": "EXT-030",
+   "pass": false,
+   "format": true,
+   "leakage": false,
+   "ms": 3340,
+   "prompt_tokens": 169,
+   "completion_tokens": 329,
+   "tokens_per_sec": 98.5,
+   "turns": 1
+  },
+  {
+   "id": "EXT-031",
+   "pass": true,
+   "format": true,
+   "leakage": false,
+   "ms": 2255,
+   "prompt_tokens": 142,
+   "completion_tokens": 151,
+   "tokens_per_sec": 66.96,
+   "turns": 1
+  },
+  {
+   "id": "EXT-036",
+   "pass": false,
+   "format": false,
+   "leakage": false,
+   "ms": 4454,
+   "prompt_tokens": 3112,
+   "completion_tokens": 202,
+   "tokens_per_sec": 45.35,
+   "turns": 4
+  },
+  {
+   "id": "EXT-048",
+   "pass": false,
+   "error": null,
+   "ms": 12934,
+   "prompt_tokens": 180,
+   "completion_tokens": 1132,
+   "tokens_per_sec": 87.52
+  },
+  {
+   "id": "SPD-32000",
+   "pass": true,
+   "prompt_tokens": 24722,
+   "ms": 1808,
+   "prefill_tps": 13674
+  },
+  {
+   "id": "SPD-64000",
+   "pass": true,
+   "prompt_tokens": 49855,
+   "ms": 2059,
+   "prefill_tps": 24213
+  },
+  {
+   "id": "SPD-128000",
+   "pass": true,
+   "prompt_tokens": 100553,
+   "ms": 2199,
+   "prefill_tps": 45727
+  },
+  {
+   "id": "SPD-160000",
+   "pass": true,
+   "prompt_tokens": 125901,
+   "ms": 2811,
+   "prefill_tps": 44789
+  },
+  {
+   "id": "SPD-192000",
+   "pass": true,
+   "prompt_tokens": 151297,
+   "ms": 3069,
+   "prefill_tps": 49298
+  }
+ ]
+}
