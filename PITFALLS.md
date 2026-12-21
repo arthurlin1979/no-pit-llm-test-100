@@ -13,6 +13,8 @@
 
 | LLM100-009 | code-tests 型別；本專案 | 期望值是整數值的 float（`2.0`、`0.0`）在 JS 被 `Number.isInteger` 當 int，Python 回傳 float → types 對不上（R9C-02 ref 0/5）；題面標 `-> float` 但奇數中位數期望 int（R2C-01 ref 5/6） | 測資避免整數值 float（用 1.5／5.5 等），題面明寫奇數 int／偶數 float；驗：reference 自己先跑 `gradeCode` |
 
+| LLM100-010 | code 判分映像；本機環境 | 本機缺 `node:24.18.0-bookworm` 映像時（`dockerImages --pull=never`），11 題 code 全回 `Candidate rejected or failed`，誤判成模型 code 0/11（Muse Ember 主跑實測） | 跑前先 `docker image inspect node:24.18.0-bookworm`；缺了先 pull（digest `sha256:5711a0d445a1…`），再用 `run-subset.mjs`＋`ONLY_IDS` 補跑 code 子集 |
+
 ## 使用這份表的限制
 
 - 來源層幫助選擇驗證方法，不表示每條都是模型缺陷。
